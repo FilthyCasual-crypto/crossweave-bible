@@ -139,6 +139,48 @@ if check(os.path.exists(_mp), "missing data/s/meta.json - run build/search.py"):
         check(not _stale, f"search {t}: {len(_stale)} shards are stale against the text "
                           f"(e.g. {_stale[:3]}) - run build/search.py")
 
+# threads: not stale, and the verses the thread exists for are in it while the look-alikes
+# (fear of a person, "fear other gods") are not. Membership is by phrase + a reviewed list, so
+# a careless regex edit moves it silently.
+import threads as _threads
+_tp = os.path.join(APP, 'data/threads.json')
+if check(os.path.exists(_tp), "missing data/threads.json - run build/threads.py"):
+    _tbody = open(_tp, encoding='ascii').read()
+    check(_tbody == _threads.build(), "data/threads.json is stale against the text or graph - run build/threads.py")
+    _fg = next(t for t in json.loads(_tbody)['threads'] if t['id'] == 'fear-god')
+    def _g(r):
+        b, c, v = _ref_key(r)
+        return books[b]['s'] + sum(books[b]['c'][:c-1]) + v - 1
+    _have_th = set(_fg['v'])
+    for r in ('Ecclesiastes 12:13', 'Proverbs 1:7', 'Psalms 111:10', 'Job 28:28', 'Deuteronomy 10:12',
+              'Luke 12:5', 'Acts 10:2', 'Romans 3:18', '1 Peter 2:17', 'Revelation 14:7'):
+        check(_g(r) in _have_th, f"fear-god thread lost {r}")
+    for r in ('Numbers 21:34', 'Joshua 4:14', '1 Chronicles 14:17', '2 Kings 17:35', 'Matthew 14:5'):
+        check(_g(r) not in _have_th, f"fear-god thread wrongly includes {r}")
+    check(_fg['v'] == sorted(set(_fg['v'])), "fear-god thread is not in canon order")
+    check(all(a in _have_th and b in _have_th and a < b for a, b, w in _fg['e']),
+          "fear-god link joins a verse outside the thread")
+
+# names layer (KJV names & lineage)
+_np = os.path.join(APP, 'data/names.json')
+names_list = []
+if check(os.path.exists(_np), "missing data/names.json - run build/names.py"):
+    names_list = json.load(open(_np))['p']
+    check(len(names_list) > 3000, f"expected >3000 names, found {len(names_list)}")
+    for ni, nm in enumerate(names_list):
+        check(bool(nm.get('n')), f"name {ni} missing display name")
+        check(isinstance(nm.get('v'), list) and len(nm['v']) > 0, f"name {ni} ({nm.get('n')}) has no verse refs")
+        for gv in nm.get('v', []):
+            check(0 <= gv < idx['totalVerses'], f"name {ni} ({nm.get('n')}): verse {gv} out of range")
+        for rk in ('fa', 'mo'):
+            rv = nm.get(rk)
+            if rv is not None:
+                ri = rv[0] if isinstance(rv, list) else rv
+                check(0 <= ri < len(names_list), f"name {ni}: {rk} index {ri} out of range")
+        for rk in ('sp', 'sb', 'ch'):
+            for ri in nm.get(rk, []):
+                check(0 <= ri < len(names_list), f"name {ni}: {rk} index {ri} out of range")
+
 # the ASCII rule - see CLAUDE.md invariant 2
 html = open(os.path.join(APP, 'index.html'), encoding='utf-8').read()
 bad = sorted({c for c in html if ord(c) > 127})
@@ -173,4 +215,4 @@ if fails:
     sys.exit(1)
 
 print(f"ok  {len(books)} books  {idx['totalVerses']:,} verses  {edges:,} cross-references  "
-      f"{len(places):,} places  {len(jr)} journeys  {len(idx['trans'])} translations  ASCII clean")
+      f"{len(places):,} places  {len(names_list):,} names  {len(jr)} journeys  {len(idx['trans'])} translations  ASCII clean")

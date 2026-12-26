@@ -8,9 +8,20 @@
     "serve": "cd app && python3 -m http.server 8000",
     "verify": "python3 scripts/verify.py",
     "check": "node scripts/check.mjs",
-    "shots": "node scripts/check.mjs --shots"
+    "shots": "node scripts/check.mjs --shots",
+    "mobile:assets": "node scripts/gen_mobile_assets.mjs && npx capacitor-assets generate --ios --android --iconBackgroundColor '#F4F2ED' --iconBackgroundColorDark '#121210' --splashBackgroundColor '#F4F2ED' --splashBackgroundColorDark '#121210'",
+    "mobile:sync": "npx cap sync"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/browser": "^9.0.3",
+    "@capacitor/cli": "^8.7.2",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/splash-screen": "^9.0.3",
+    "@capacitor/status-bar": "^9.0.3",
     "playwright": "1.64.1"
   },
   "license": "MIT"

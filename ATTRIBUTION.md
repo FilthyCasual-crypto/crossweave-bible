@@ -56,6 +56,15 @@ per-translation surface forms. Crossweave uses 1,335 places that carry coordinat
 
 That dataset in turn incorporates OpenStreetMap data, licensed ODbL 1.0.
 
+## Names and lineage
+
+**STEPBible TIPNR (Translators Individualised Proper Names with all References)** — CC BY 4.0.
+Data created by [STEPBible.org](https://www.stepbible.org/) based on work at Tyndale House,
+Cambridge. Crossweave extracts the 3,147 named individuals, groups and supernatural beings
+occurring in the KJV, along with their KJV spellings, verse references and recorded biblical
+family lineage.
+<https://github.com/STEPBible/STEPBible-Data>
+
 ## Modern geography
 
 **Natural Earth** — public domain.
@@ -82,5 +91,6 @@ per-verse place data, so every stop is checkable against the text.
 If you redistribute this application or its data, carry forward at minimum:
 
 > Cross-reference and place data from openBible.info, licensed CC BY 4.0.
+> Biblical names and lineage from STEPBible.org (Tyndale House, Cambridge), licensed CC BY 4.0.
 > Modern geography from Natural Earth (public domain).
 > Scripture text: Berean Standard Bible (public domain) and King James Version (public domain).

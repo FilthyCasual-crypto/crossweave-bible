@@ -216,6 +216,44 @@ for (const vp of [{ width: 1440, height: 940 }, { width: 1400, height: 920 }]) {
   await p.close();
 }
 
+// ---------- names (KJV) ----------
+{
+  const p = await page();
+  await p.click('.nav button[data-view="names"]');
+  await p.waitForTimeout(1500);
+  const cards = await p.$$('.ncard');
+  assert(cards.length > 20, `names: rendered ${cards.length} cards, expected a full first page`);
+  if (SHOTS) await p.screenshot({ path: '.shots/names.png' });
+
+  await p.fill('#nq', 'esaias');
+  await p.waitForTimeout(400);
+  const esa = await p.$$eval('.ncard .pn', e => e.map(x => x.textContent));
+  assert(esa.some(h => /Isaiah/.test(h)), 'names: searching KJV spelling "esaias" should find Isaiah');
+
+  await p.fill('#nq', 'david');
+  await p.waitForTimeout(400);
+  await p.click('.ncard');
+  await p.waitForTimeout(1200);
+  assert(await p.isVisible('#nm-detail'), 'names: clicking a name card did not open detail view');
+  const chainText = await p.textContent('.lin-chain');
+  assert(/Adam/.test(chainText) && /Jesse/.test(chainText), `names: David lineage chain missing Adam/Jesse`);
+  const refTxt = await p.textContent('.nxr .nxr-x');
+  assert(refTxt && refTxt.trim().length > 10 && !/^\u2026$/.test(refTxt.trim()), `names: KJV verse reference text failed to load`);
+  const marks = await p.$$('.nxr .nhi');
+  assert(marks.length > 0, 'names: KJV verse references did not highlight the name');
+  if (SHOTS) await p.screenshot({ path: '.shots/name-detail.png' });
+
+  await p.click('.lin-grp .lchip');
+  await p.waitForTimeout(600);
+  const nextHead = await p.textContent('.nd-head h2');
+  assert(nextHead && nextHead.trim() !== 'David', `names: clicking parent chip did not navigate`);
+
+  await p.click('.nxr');
+  await p.waitForTimeout(1200);
+  assert(await p.isVisible('#v-read'), 'names: clicking a verse reference did not open the reader');
+  await p.close();
+}
+
 // ---------- command palette ----------
 {
   const p = await page();
@@ -311,6 +349,49 @@ for (const vp of [{ width: 1440, height: 940 }, { width: 1400, height: 920 }]) {
     await search('"in the beginning"');
     await p.screenshot({ path: '.shots/fulltext.png' });
   }
+  await p.close();
+}
+
+// ---------- threads ----------
+{
+  const p = await page();
+  const open = async q => {
+    await p.click('#searchbtn');
+    await p.fill('#palq', q);
+    await p.waitForTimeout(500);
+  };
+  const ELL = String.fromCharCode(0x2026), ARR = String.fromCharCode(0x2192);
+  await open('Proverbs 1:7');
+  await p.keyboard.press('Enter');
+  await p.waitForTimeout(1400);
+  assert(await p.isVisible('.thb'), 'thread: Proverbs 1:7 shows no Fear God block');
+  assert(await p.$('.v.th[data-v="7"]'), 'thread: Proverbs 1:7 is not marked in the text');
+  assert(/in the Fear God thread/.test(await p.textContent('#chs')), 'thread: chapter line does not count thread verses');
+  assert((await p.$$('.thb .xr')).length > 0, 'thread: Proverbs 1:7 lists no linked thread verses');
+  assert(!(await p.textContent('.thb')).includes(ELL), 'thread: linked verse text never loaded');
+  const nav = await p.$$('.thb-go');
+  const next = (await nav[nav.length - 1].textContent()).replace(ARR, '').trim();
+  await nav[nav.length - 1].click();
+  await p.waitForTimeout(1400);
+  const landed = (await p.textContent('#rref')).trim();
+  assert(landed === next, `thread: next went to "${landed}", button said "${next}"`);
+
+  await p.click('.thb-all');
+  await p.waitForTimeout(1200);
+  assert(/Fear God/.test(await p.textContent('#rref')), 'thread: All did not open the thread list');
+  assert(await p.isVisible('.xr.now'), 'thread: the open verse is not highlighted in the list');
+  assert((await p.$$('#rlist .xr')).length > 100, 'thread: list is unexpectedly short');
+  const texts = await p.$$eval('.xr.now .xr-x', e => e.map(x => x.textContent));
+  assert(texts[0] && !texts[0].includes(ELL), 'thread: list text near the open verse never loaded');
+  if (SHOTS) await p.screenshot({ path: '.shots/thread.png' });
+  await p.click('.thb-back');
+  await p.waitForTimeout(300);
+  assert(await p.isVisible('.thb'), 'thread: Back did not return to the verse');
+  if (SHOTS) await p.screenshot({ path: '.shots/thread-verse.png' });
+
+  await open('fear god');
+  const kinds = await p.$$eval('.pr-k', e => e.map(x => x.textContent));
+  assert(kinds.includes('Thread'), 'thread: palette does not offer the thread');
   await p.close();
 }
 

@@ -22,8 +22,10 @@ what makes "free" structurally true rather than aspirational.
 
 ## Use it
 
-- **Online:** <https://filthycasual-crypto.github.io/crossweave-bible/> - nothing to install, works on phones.
-- **Offline download:** grab the latest `crossweave-vX.Y.Z.zip` from
+- **Online (all devices, incl. iPhone/iPad):** <https://filthycasual-crypto.github.io/crossweave-bible/> — nothing to install. On iOS Safari or Android Chrome, tap **Share / Menu -> Add to Home Screen** to install it as a standalone full-screen app.
+- **Android APK (direct offline app):** grab the latest `crossweave-vX.Y.Z-android.apk` from
+  [Releases](https://github.com/FilthyCasual-crypto/crossweave-bible/releases/latest) and open it on your Android phone to install. Works 100% offline with all 7 translations, cross-references, atlas, and search bundled inside.
+- **Offline desktop download:** grab the latest `crossweave-vX.Y.Z.zip` from
   [Releases](https://github.com/FilthyCasual-crypto/crossweave-bible/releases/latest), unzip it, then
   double-click `start.bat` (Windows) or run `sh start.sh` (macOS/Linux). Needs Python 3.
 

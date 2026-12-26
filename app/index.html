@@ -1,13 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFEFB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1A17" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Crossweave">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Crossweave Bible</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 :root{
   --paper:#F4F2ED; --sheet:#FFFEFB; --raise:#FBF9F4;
   --ink:#1C1B19; --ink-2:#4A4740; --muted:#7A766C;
   --rule:#DDD9CE; --rule-2:#E9E6DD;
-  --rubric:#A32520; --rubric-soft:rgba(163,37,32,.10); --rubric-mid:rgba(163,37,32,.22);
+  --rubric:#A32520; --rubric-hover:#8d1f1a; --on-rubric:#fff; --dens-rgb:163,37,32;
+  --rubric-soft:rgba(163,37,32,.10); --rubric-mid:rgba(163,37,32,.22);
   --sel:#F2E9D8; --accent-2:#2E4A5C; --accent-soft:rgba(46,74,92,.10);
   --arc-in:#42587A; --arc-x:#A32520; --bar:#AFA795; --bar-nt:#6C8592;
   --sea:#E4E7E6; --land:#F2EFE7; --coast:#B9B3A4;
@@ -25,7 +36,8 @@
   --paper:#121210; --sheet:#1A1A17; --raise:#201F1C;
   --ink:#E9E5DA; --ink-2:#BDB8AB; --muted:#8B857A;
   --rule:#2E2D29; --rule-2:#26251F;
-  --rubric:#E07A6E; --rubric-soft:rgba(224,122,110,.12); --rubric-mid:rgba(224,122,110,.28);
+  --rubric:#E07A6E; --rubric-hover:#ea8e83; --on-rubric:#1A1A17; --dens-rgb:224,122,110;
+  --rubric-soft:rgba(224,122,110,.12); --rubric-mid:rgba(224,122,110,.28);
   --sel:#2A2721; --accent-2:#8FB4C8; --accent-soft:rgba(143,180,200,.12);
   --arc-in:#8EA6CC; --arc-x:#E07A6E; --bar:#4A4840; --bar-nt:#5C7079;
   --sea:#15181A; --land:#23231F; --coast:#3C3A33;
@@ -37,7 +49,8 @@
   --paper:#121210; --sheet:#1A1A17; --raise:#201F1C;
   --ink:#E9E5DA; --ink-2:#BDB8AB; --muted:#8B857A;
   --rule:#2E2D29; --rule-2:#26251F;
-  --rubric:#E07A6E; --rubric-soft:rgba(224,122,110,.12); --rubric-mid:rgba(224,122,110,.28);
+  --rubric:#E07A6E; --rubric-hover:#ea8e83; --on-rubric:#1A1A17; --dens-rgb:224,122,110;
+  --rubric-soft:rgba(224,122,110,.12); --rubric-mid:rgba(224,122,110,.28);
   --sel:#2A2721; --accent-2:#8FB4C8; --accent-soft:rgba(143,180,200,.12);
   --arc-in:#8EA6CC; --arc-x:#E07A6E; --bar:#4A4840; --bar-nt:#5C7079;
   --sea:#15181A; --land:#23231F; --coast:#3C3A33;
@@ -47,7 +60,7 @@
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:14px;
-  -webkit-font-smoothing:antialiased}
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 *{box-sizing:border-box}
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer}
@@ -57,7 +70,8 @@ button{background:none;border:0;cursor:pointer}
 .app{height:100%;display:flex;flex-direction:column;min-height:0}
 
 /* ============ masthead ============ */
-.top{flex:0 0 auto;background:var(--sheet);border-bottom:1px solid var(--rule);position:relative;z-index:20}
+.top{flex:0 0 auto;background:var(--sheet);border-bottom:1px solid var(--rule);position:relative;z-index:20;
+  padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 .topin{display:flex;align-items:center;gap:10px;padding:0 14px;height:52px}
 .mark{display:flex;align-items:center;gap:9px;flex:0 0 auto;padding:4px 2px}
 .mark svg{display:block;width:21px;height:21px;flex:0 0 auto}
@@ -118,9 +132,8 @@ button{background:none;border:0;cursor:pointer}
 .btn{padding:10px 17px;border-radius:var(--rd);font-size:13px;font-weight:500;border:1px solid var(--rule);
   color:var(--ink-2);background:var(--sheet);transition:all .14s;letter-spacing:.01em}
 .btn:hover{border-color:var(--rubric-mid);color:var(--rubric)}
-.btn.pri{background:var(--rubric);border-color:var(--rubric);color:#fff}
-.btn.pri:hover{background:#8d1f1a;border-color:#8d1f1a;color:#fff}
-:root[data-theme="dark"] .btn.pri,:root:not([data-theme="light"]) .btn.pri{color:#1A1A17}
+.btn.pri{background:var(--rubric);border-color:var(--rubric);color:var(--on-rubric)}
+.btn.pri:hover{background:var(--rubric-hover);border-color:var(--rubric-hover);color:var(--on-rubric)}
 
 .figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--sheet);
   border:1px solid var(--rule);border-radius:var(--rd);margin:38px 0 34px;overflow:hidden}
@@ -202,8 +215,25 @@ button{background:none;border:0;cursor:pointer}
 .xr-v{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .xr-x{font-family:var(--f-scr);font-size:14.5px;line-height:1.5;color:var(--ink-2);margin-top:3px}
 .empty{padding:26px 17px;font-size:13px;color:var(--muted);line-height:1.65}
+.v.th .vn::before,.thk{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent-2);margin-right:3px;vertical-align:.12em}
+.thb{padding:12px 17px;border-bottom:1px solid var(--rule);background:var(--accent-soft)}
+.thb-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.thb-n{font-family:var(--f-scr);font-size:16px;font-weight:600;color:var(--accent-2)}
+.thb-c{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.thb-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.thb-go,.thb-all,.thb-back{font-size:12px;color:var(--accent-2);padding:4px 8px;border:1px solid var(--rule);border-radius:var(--rd);background:var(--sheet)}
+.thb-go:hover,.thb-all:hover,.thb-back:hover{background:var(--accent-soft)}
+.thb-all{margin-left:auto}
+.thb-back{display:block;margin:10px 17px}
+.thb-s{font-size:11px;color:var(--muted);margin-top:11px}
+.thb .xr{padding:9px 0;border-bottom:1px solid var(--rule)}
+.thb .xr:last-child{border-bottom:0}
+.thb-bk{padding:13px 17px 5px;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-2);display:flex;justify-content:space-between}
+.thb-bk span{color:var(--muted);font-variant-numeric:tabular-nums}
+.xr.now{background:var(--sel)}
+.xr-s{font-size:11px;color:var(--muted);padding:9px 17px 2px}
 .rclose{display:none}
-body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
+body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
 
 /* ============ places in text ============ */
 .pl{cursor:pointer;border-bottom:1px dotted var(--accent-2)}
@@ -237,9 +267,7 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
 .seg button{padding:6px 12px;font-size:11.5px;color:var(--muted);border-right:1px solid var(--rule);transition:all .12s}
 .seg button:last-child{border-right:0}
 .seg button:hover{color:var(--ink-2);background:var(--rule-2)}
-.seg button[aria-pressed="true"]{background:var(--rubric);color:#fff}
-:root[data-theme="dark"] .seg button[aria-pressed="true"],
-:root:not([data-theme="light"]) .seg button[aria-pressed="true"]{color:#1A1A17}
+.seg button[aria-pressed="true"]{background:var(--rubric);color:var(--on-rubric)}
 .wv-wrap{position:relative;border:1px solid var(--rule);border-radius:var(--rd);background:var(--sheet);
   overflow:hidden;box-shadow:var(--sh-1)}
 #arc{display:block;width:100%;cursor:crosshair}
@@ -321,6 +349,42 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
   font-size:12.5px;color:var(--ink-2);background:var(--sheet)}
 .more:hover{border-color:var(--rubric-mid);color:var(--rubric)}
 
+/* ============ names view ============ */
+.ncard .paka{font-size:11px;color:var(--muted);margin-top:2px;font-style:italic}
+.nd-top{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.nd-back{font-size:12px;color:var(--accent-2);padding:5px 10px;border:1px solid var(--rule);border-radius:var(--rd);background:var(--sheet)}
+.nd-back:hover{border-color:var(--rubric-mid);color:var(--rubric)}
+.nd-head{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--rd);padding:20px 22px;margin-bottom:16px;box-shadow:var(--sh-1)}
+.nd-head h2{font-family:var(--f-scr);font-size:32px;font-weight:700;margin:0;line-height:1.12;color:var(--ink)}
+.nd-aka{font-family:var(--f-scr);font-size:15px;color:var(--muted);margin-top:4px;font-style:italic}
+.nd-meta{font-size:11px;text-transform:uppercase;letter-spacing:.085em;color:var(--accent-2);margin-top:9px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.nd-sum{font-family:var(--f-scr);font-size:17.5px;line-height:1.58;color:var(--ink-2);margin:12px 0 0;max-width:64ch}
+.lin-box{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--rd);padding:18px 22px;margin-bottom:20px;box-shadow:var(--sh-1)}
+.lin-box h3{font-size:10.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);margin:0 0 12px;font-weight:600}
+.lin-chain{display:flex;flex-wrap:wrap;align-items:center;gap:5px 4px;padding:10px 12px;background:var(--raise);
+  border:1px solid var(--rule-2);border-radius:var(--rd);margin-bottom:14px}
+.lin-chain-lab{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-right:6px;white-space:nowrap}
+.lin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.lin-grp h4{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 7px;font-weight:600}
+.lin-chips{display:flex;flex-wrap:wrap;gap:5px}
+.lchip{font-family:var(--f-scr);font-size:14.5px;color:var(--ink-2);background:var(--raise);
+  border:1px solid var(--rule);border-radius:var(--rd);padding:3px 9px;transition:all .12s;line-height:1.3}
+.lchip:hover{border-color:var(--rubric-mid);color:var(--rubric);background:var(--rubric-soft)}
+.lchip.now{background:var(--rubric-soft);border-color:var(--rubric-mid);color:var(--rubric);font-weight:600;cursor:default}
+.lchip small{font-family:var(--f-ui);font-size:9.5px;color:var(--muted);margin-left:3px}
+.lin-none{font-size:13px;color:var(--muted);margin:0}
+.nr-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 11px}
+.nr-head h3{font-size:10.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);margin:0;font-weight:600}
+.nr-head select{margin-left:auto;font-size:12px;padding:5px 9px;background:var(--sheet);color:var(--ink-2);
+  border:1px solid var(--rule);border-radius:var(--rd)}
+.nr-list{border:1px solid var(--rule);border-radius:var(--rd);background:var(--sheet);overflow:hidden;box-shadow:var(--sh-1)}
+.nxr{display:block;width:100%;text-align:left;padding:12px 16px;border-bottom:1px solid var(--rule-2);transition:background .1s}
+.nxr:last-child{border-bottom:0}
+.nxr:hover{background:var(--rubric-soft)}
+.nxr-r{font-family:var(--f-scr);font-size:16px;font-weight:600;color:var(--rubric);display:block;margin-bottom:2px}
+.nxr-x{font-family:var(--f-scr);font-size:16px;line-height:1.58;color:var(--ink-2);display:block}
+.nhi{background:var(--sel);color:var(--ink);padding:0 2px;border-radius:2px}
+
 /* ============ command palette ============ */
 .pal-scrim{position:fixed;inset:0;z-index:90;background:rgba(20,18,15,.42);display:flex;
   align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
@@ -362,9 +426,9 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
 
 /* ============ mobile tabs ============ */
 .tabs{display:none;flex:0 0 auto;border-top:1px solid var(--rule);background:var(--sheet);
-  padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;
-  font-size:9.5px;color:var(--muted);letter-spacing:.02em}
+  padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabs button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 1px 7px;
+  font-size:9px;color:var(--muted);letter-spacing:.01em;min-width:0}
 .tabs button svg{width:17px;height:17px}
 .tabs button[aria-current="page"]{color:var(--rubric)}
 
@@ -379,28 +443,39 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
   .sbtn{min-width:40px}
   .sbtn span,.sbtn kbd{display:none}
 }
+.rail-scrim{display:none}
+.rail-top{display:none}
 @media (max-width:820px){
   .topin{height:48px;padding:0 10px}
   .nav{display:none}
   .tabs{display:flex}
   .cols{grid-template-columns:minmax(0,1fr)}
+  .rail-scrim{position:fixed;inset:0;background:rgba(20,18,15,.42);z-index:59}
+  body.navopen .rail-scrim{display:block}
   .rail{position:fixed;inset:0 auto 0 0;width:258px;z-index:60;transform:translateX(-101%);
-    transition:transform .2s;box-shadow:var(--sh-3)}
+    transition:transform .2s;box-shadow:var(--sh-3);padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:calc(50px + env(safe-area-inset-bottom,0px))}
   body.navopen .rail{transform:none}
+  .rail-top{display:flex;align-items:center;justify-content:space-between;padding:11px 12px 11px 16px;
+    border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--sheet);z-index:2}
+  .rail-top span{font-size:10.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);font-weight:600}
+  .rail-top button{font-size:20px;line-height:1;color:var(--muted);padding:2px 6px}
   .refs{position:fixed;inset:auto 0 0 0;max-height:74%;z-index:61;border-left:0;border-top:1px solid var(--rule);
-    border-radius:11px 11px 0 0;box-shadow:0 -6px 34px rgba(0,0,0,.22)}
+    border-radius:11px 11px 0 0;box-shadow:0 -6px 34px rgba(0,0,0,.22);padding-bottom:env(safe-area-inset-bottom,0px)}
   .rclose{display:block;position:absolute;right:11px;top:13px;font-size:19px;color:var(--muted);line-height:1;padding:4px 8px;z-index:3}
   .read{padding-top:20px}
   .hm{padding-top:26px}
   .hero h1{font-size:33px}
   .at-sel{margin-left:0;width:100%}
   .at-sel select{max-width:none;flex:1 1 auto}
-  .pal-scrim{padding-top:7vh}
-  .set{right:8px;left:8px;width:auto}
+  .pal-scrim{padding-top:calc(7vh + env(safe-area-inset-top,0px))}
+  .set{right:8px;left:8px;width:auto;top:calc(56px + env(safe-area-inset-top,0px))}
 }
 @media (min-width:821px){ .m-only{display:none!important} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+</head>
+<body>
 
 <div class="app">
   <header class="top">
@@ -422,6 +497,7 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
         <button data-view="web">The Web</button>
         <button data-view="atlas">Atlas</button>
         <button data-view="places">Places</button>
+        <button data-view="names">Names</button>
       </nav>
       <div class="spacer"></div>
       <button class="sbtn" id="searchbtn">
@@ -459,8 +535,9 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
           <div class="fig"><b id="f1">&mdash;</b><span>Verses linked</span></div>
           <div class="fig"><b id="f2">&mdash;</b><span>Cross-references</span></div>
           <div class="fig"><b id="f3">&mdash;</b><span>Places mapped</span></div>
+          <div class="fig"><b id="f6">3,147</b><span>Names in KJV</span></div>
           <div class="fig"><b id="f4">7</b><span>Journeys traced</span></div>
-          <div class="fig"><b id="f5">2</b><span>Translations</span></div>
+          <div class="fig"><b id="f5">7</b><span>Translations</span></div>
         </div>
 
         <button class="resume" id="resume" hidden>
@@ -471,7 +548,7 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
           <div class="go">Continue &rarr;</div>
         </button>
 
-        <h2 class="sect-h">Four ways in</h2>
+        <h2 class="sect-h">Five ways in</h2>
         <div class="cards">
           <button class="card" data-go="read">
             <div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -505,15 +582,25 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
             and how many verses mention it.</p>
             <div class="meta">1,335 places</div>
           </button>
+          <button class="card" data-go="names">
+            <div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="10" cy="6.5" r="3.2"/><path d="M4 17c.5-3.2 2.8-5 6-5s5.5 1.8 6 5"/></svg></div>
+            <h3>The names</h3>
+            <p>Every named person, group and being in the KJV, with all scripture references
+            and clickable family lineage.</p>
+            <div class="meta">3,147 names &middot; KJV</div>
+          </button>
         </div>
 
         <div class="prov">
           <div><b>Scripture text</b>Berean Standard Bible, dedicated to the public domain in 2023, with the
-          King James Version alongside it. Both are free to redistribute, which is what keeps this free to use.</div>
+          King James Version and five more public-domain translations alongside it. All are free to redistribute.</div>
           <div><b>Cross-references</b>openBible.info, CC&nbsp;BY. Community-voted, so each link carries a real
           strength rather than an editorial ranking.</div>
           <div><b>Places</b>openBible Bible-Geocoding-Data, CC&nbsp;BY. Modern coastlines and borders from
           <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, public domain.</div>
+          <div><b>Names &amp; lineage</b><a href="https://www.stepbible.org/" target="_blank" rel="noopener">STEPBible.org</a>
+          TIPNR (Tyndale House, Cambridge), CC&nbsp;BY&nbsp;4.0.</div>
           <div><b>On the kingdoms</b>Ancient borders were never fixed lines. Extents marked
           &ldquo;approximate&rdquo; are schematic, drawn for one moment in a kingdom&rsquo;s history &mdash; never
           survey lines.</div>
@@ -524,6 +611,7 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
     <!-- ========== READ ========== -->
     <section class="view" id="v-read">
       <div class="cols">
+        <div class="rail-scrim" id="railscrim"></div>
         <nav class="rail" id="rail"></nav>
         <main class="read" id="read">
           <div class="readin">
@@ -646,6 +734,46 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
         <button class="more" id="pmore" hidden>Show more</button>
       </div>
     </section>
+
+    <!-- ========== NAMES ========== -->
+    <section class="view plview" id="v-names" hidden>
+      <div class="pv">
+        <div id="nm-list">
+          <h2>Every name in the KJV</h2>
+          <p class="lede">Three thousand one hundred and forty-seven named people, groups and beings in
+          the King James Version. Select any name to view its recorded biblical lineage and every verse
+          where it appears.</p>
+          <div class="pv-ctl">
+            <div class="fld">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+              <input id="nq" type="text" placeholder="Search KJV names, tribes, or roles" autocomplete="off">
+            </div>
+            <div class="seg" id="ntype">
+              <button data-t="" aria-pressed="true">All</button>
+              <button data-t="m" aria-pressed="false">Men</button>
+              <button data-t="f" aria-pressed="false">Women</button>
+              <button data-t="lin" aria-pressed="false">Lineage</button>
+              <button data-t="g" aria-pressed="false">Groups</button>
+              <button data-t="s" aria-pressed="false">Beings</button>
+            </div>
+            <div class="seg" id="nsort">
+              <button data-s="v" aria-pressed="true">Most verses</button>
+              <button data-s="a" aria-pressed="false">A&ndash;Z</button>
+            </div>
+            <div class="pv-count" id="ncount"></div>
+          </div>
+          <div class="pgrid" id="ngrid"></div>
+          <button class="more" id="nmore" hidden>Show more</button>
+        </div>
+        <div id="nm-detail" hidden>
+          <div class="nd-top">
+            <button class="nd-back" id="nback">&larr; All names</button>
+          </div>
+          <div id="ndbody"></div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <nav class="tabs" id="tabs">
@@ -659,6 +787,8 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5l5.5-2 5 2L18 3v12l-5.5 2-5-2L2 17z"/></svg>Atlas</button>
     <button data-view="places" aria-label="Places">
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 18s6-5.2 6-9.5A6 6 0 004 8.5C4 12.8 10 18 10 18z"/><circle cx="10" cy="8.5" r="2"/></svg>Places</button>
+    <button data-view="names" aria-label="Names">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="6.5" r="3.2"/><path d="M4 17c.5-3.2 2.8-5 6-5s5.5 1.8 6 5"/></svg>Names</button>
   </nav>
 </div>
 
@@ -714,9 +844,9 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
 
 <script>
 (function(){
-  var IDX=null, BOOKS=[], CACHE={}, XC={}, TC={}, TRS=[], TR='bsb', PL=null, SPN={},
+  var IDX=null, BOOKS=[], CACHE={}, XC={}, TC={}, TRS=[], TR='bsb', PL=null, NM=null, SPN={},
       BASE=null, KING=null, curPlace=null, cur={b:0,c:1,v:1}, trail=[], booting=true,
-      view='read', retView=null;
+      view='read', retView=null, goSeq=0, bubGen=0;
   var $=function(id){return document.getElementById(id)};
   var LS={
     get:function(k,d){ try{var v=localStorage.getItem(k); return v===null?d:v}catch(e){return d} },
@@ -738,7 +868,7 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
     if(a.b===b.b&&a.c===b.c) return BOOKS[a.b].n+' '+a.c+':'+a.v+'\u2013'+b.v;
     return label(a)+'\u2013'+(a.b===b.b?b.c+':'+b.v:label(b));
   }
-  function jget(u){return fetch(u).then(function(r){return r.json()})}
+  function jget(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status+' '+u);return r.json()})}
   function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
   function nfm(n){ return Number(n).toLocaleString() }
 
@@ -769,7 +899,7 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
   }
 
   /* ---------- router ---------- */
-  var VIEWS=['home','read','web','atlas','places'];
+  var VIEWS=['home','read','web','atlas','places','names'];
   function setView(v, opts){
     if(VIEWS.indexOf(v)<0) v='read';
     view=v;
@@ -783,11 +913,14 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
     });
     LS.set('cw.view', v);
     $('trail').hidden = (v!=='read');
+    $('navbtn').hidden = (v!=='read');
+    if(v!=='web' && $('tip')) $('tip').classList.remove('on');
     closeBubble(); $('setpanel').hidden=true;
     document.body.classList.remove('navopen');
     if(v==='web') loadArcs();
     if(v==='atlas') openAtlasView(opts||{});
     if(v==='places') initPlaces();
+    if(v==='names') initNames(opts||{});
     if(v==='home') refreshHome();
   }
   function navClick(e){
@@ -808,6 +941,7 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
     $('f1').textContent=nfm(lk);
     $('f2').textContent=nfm(IDX.totalEdges);
     $('f3').textContent=PL?nfm(Object.keys(PL).length):'1,335';
+    $('f6').textContent=NM?nfm(NM.length):'3,147';
     $('f5').textContent=TRS.length;
     var p=null; try{p=JSON.parse(LS.get('cw.pos','null'))}catch(e){}
     if(p&&typeof p.b==='number'&&BOOKS[p.b]){
@@ -877,6 +1011,28 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
     var d=LS.get('cw.dens','0');
     document.body.classList.toggle('dens', d==='1');
     mark('densseg','d',d);
+    syncNativeChrome();
+  }
+  function isDarkNow(){
+    var th=LS.get('cw.th','system');
+    if(th==='dark') return true;
+    if(th==='light') return false;
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches);
+  }
+  function syncNativeChrome(){
+    var cap=window.Capacitor, pl=cap && cap.Plugins;
+    if(!cap || !cap.isNativePlatform || !cap.isNativePlatform() || !pl || !pl.StatusBar) return;
+    var dark=isDarkNow();
+    try{
+      pl.StatusBar.setStyle({style:dark?'DARK':'LIGHT'});
+      if(cap.getPlatform && cap.getPlatform()==='android'){
+        pl.StatusBar.setBackgroundColor({color:dark?'#1A1A17':'#FFFEFB'});
+      }
+    }catch(e){}
+  }
+  if(window.matchMedia){
+    var dm=window.matchMedia('(prefers-color-scheme:dark)');
+    if(dm.addEventListener) dm.addEventListener('change',function(){ syncNativeChrome(); redrawAll(); });
   }
   function mark(seg,attr,val){
     var bs=$(seg).querySelectorAll('button');
@@ -903,7 +1059,7 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
 
   /* ---------- rail ---------- */
   function buildRail(){
-    var r=$('rail'), h='';
+    var r=$('rail'), h='<div class="rail-top"><span>Books</span><button id="railclose" aria-label="Close">&times;</button></div>';
     h+='<div class="rgrp">Old Testament</div>';
     for(var i=0;i<66;i++){
       if(i===39) h+='<div class="rgrp">New Testament</div>';
@@ -912,11 +1068,13 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
     }
     r.innerHTML=h;
     r.addEventListener('click',function(e){
+      if(e.target.closest('#railclose')){ document.body.classList.remove('navopen'); return; }
       var bk=e.target.closest('.bk');
       if(bk){ openBook(+bk.dataset.b, true); return; }
       var cp=e.target.closest('.cp');
       if(cp){ go(+cp.dataset.b, +cp.dataset.c, null, true); document.body.classList.remove('navopen'); }
     });
+    $('railscrim').addEventListener('click',function(){ document.body.classList.remove('navopen') });
   }
   function openBook(bi, scroll){
     var all=$('rail').querySelectorAll('.chaps');
@@ -940,14 +1098,20 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
   }
 
   /* ---------- chapter ---------- */
-  function go(b,c,v,push){
+  function go(b,c,v,push,savePos){
     if(b<0||b>65) return;
     if(view!=='read') setView('read');
     var nc=BOOKS[b].c.length; if(c<1)c=1; if(c>nc)c=nc;
     cur={b:b,c:c,v:v||null};
-    openBook(b,false);
-    load(b).then(function(d){ render(d); if(v) select(b,c,v,push); else clearPanel(); });
-    LS.set('cw.pos',JSON.stringify(cur));
+    openBook(b,true);
+    var seq=++goSeq;
+    load(b).then(function(d){
+      if(seq!==goSeq) return;
+      render(d);
+      if(v) select(b,c,v,push,savePos);
+      else clearPanel();
+    });
+    if(savePos!==false) LS.set('cw.pos',JSON.stringify(cur));
   }
   function render(d){
     var verses=d.t[cur.c-1]||[], off=0;
@@ -959,13 +1123,13 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
     }
     $('chh').textContent=BOOKS[cur.b].n+' '+cur.c;
     $('chs').innerHTML=verses.length+' verses &middot; <i>'+linked+'</i> carry cross-references &middot; '
-      +nfm(edges)+' outbound links';
+      +nfm(edges)+' outbound links<span id="chth"></span>';
     var sp = SPN[TR+'_'+cur.b] || {};
     var h='';
     for(var j=0;j<verses.length;j++){
       var n2=counts[j], a=n2?(0.06+0.5*(n2/max)).toFixed(3):0;
       h+='<span class="v'+(n2?' lk':'')+'" data-v="'+(j+1)+'" data-n="'+n2+'"'
-        +(n2?' role="button" tabindex="0" style="--dz:rgba(163,37,32,'+a+')"':'')
+        +(n2?' role="button" tabindex="0" style="--dz:rgba(var(--dens-rgb),'+a+')"':'')
         +'><span class="vn">'+(j+1)+'</span>'+verseHTML(verses[j], sp[cur.c+'.'+(j+1)])+'</span> ';
     }
     $('body').innerHTML=h;
@@ -973,11 +1137,12 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
     $('next').disabled = (cur.b===65 && cur.c===BOOKS[65].c.length);
     markChaps();
     $('read').scrollTop=0;
+    thMark();
     paintSel();
   }
 
   /* ---------- selection + refs ---------- */
-  function select(b,c,v,push){
+  function select(b,c,v,push,savePos){
     cur={b:b,c:c,v:v};
     if(push){
       var l={b:b,c:c,v:v};
@@ -987,7 +1152,7 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
       drawTrail();
     }
     paintSel(); showRefs(b,c,v); revealVerse();
-    LS.set('cw.pos',JSON.stringify(cur));
+    if(savePos!==false) LS.set('cw.pos',JSON.stringify(cur));
   }
   function revealVerse(){
     // render() resets scrollTop, so a verse reached from search or a reference would
@@ -1011,12 +1176,13 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
     booting=false;
     var d=CACHE[b]; if(!d) return;
     var off=0; for(var i=0;i<c-1;i++) off+=BOOKS[b].c[i];
-    var key=String(off+v-1), xr=d.x[key]||[];
+    var key=String(off+v-1), xr=d.x[key]||[], th=thBlock(off+v-1+BOOKS[b].s);
+    $('refs').scrollTop=0;
     $('rref').textContent=BOOKS[b].n+' '+c+':'+v;
     $('rmeta').textContent = xr.length ? xr.length+' cross-references' : 'no recorded cross-references';
     $('rquote').textContent='\u201C'+(d.t[c-1][v-1]||'')+'\u201D';
-    if(!xr.length){ $('rlist').innerHTML='<div class="empty">This verse sits outside the reference web \u2014 about 3% of verses do.</div>'; return; }
-    var max=xr[0][2]||1, h='';
+    if(!xr.length){ $('rlist').innerHTML=th+'<div class="empty">This verse sits outside the reference web \u2014 about 3% of verses do.</div>'; needFill(); return; }
+    var max=xr[0][2]||1, h=th?th+'<div class="xr-s">Cross-references</div>':'';
     for(var j=0;j<xr.length;j++){
       var t=xr[j][0], sp=xr[j][1], w=xr[j][2];
       var a=locate(t), z=locate(t+sp);
@@ -1027,9 +1193,107 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
         +'<span class="xr-x" data-fill="'+t+'_'+sp+'">\u2026</span></button>';
     }
     $('rlist').innerHTML=h; $('rlist').scrollTop=0;
-    var need={};
-    for(var k=0;k<xr.length;k++) need[locate(xr[k][0]).b]=1;
+    needFill();
+  }
+  function needFill(){
+    var slots=$('rlist').querySelectorAll('[data-fill]'), need={};
+    for(var k=0;k<slots.length;k++) need[locate(+slots[k].dataset.fill.split('_')[0]).b]=1;
     Object.keys(need).forEach(function(bi){ load(+bi).then(fillText) });
+  }
+
+  /* ---------- thematic threads ----------
+     build/threads.py decides membership and writes data/threads.json; nothing here matches
+     text. A thread verse gets a dot in the reader and a block above its cross-references. */
+  var THR=[], THM={}, thIO=null;
+  function loadThreads(){
+    jget('data/threads.json').then(function(d){
+      THR=d.threads||[];
+      THR.forEach(function(t,ti){
+        var bs={}; t.nb={};
+        t.v.forEach(function(g,i){ (THM[g]=THM[g]||[]).push([ti,i]); bs[locate(g).b]=1; });
+        t.bn=Object.keys(bs).length;
+        t.e.forEach(function(e){
+          (t.nb[e[0]]=t.nb[e[0]]||[]).push([e[1],e[2]]);
+          (t.nb[e[1]]=t.nb[e[1]]||[]).push([e[0],e[2]]);
+        });
+        for(var g in t.nb) t.nb[g].sort(function(a,b){return b[1]-a[1] || a[0]-b[0]});
+      });
+      thMark();
+      // not while the panel is closed: showRefs would open it on a phone at boot
+      if(cur.v && CACHE[cur.b] && !$('refs').hidden) showRefs(cur.b,cur.c,cur.v);
+    }).catch(function(){});
+  }
+  function thMark(){
+    if(!THR.length) return;
+    var vs=$('body').querySelectorAll('.v'), n=0;
+    for(var i=0;i<vs.length;i++){
+      if(!THM[gidx(cur.b,cur.c,+vs[i].dataset.v)]) continue;
+      n++; vs[i].classList.add('th','lk');
+      vs[i].setAttribute('role','button'); vs[i].setAttribute('tabindex','0');
+    }
+    var s=$('chth');
+    if(s) s.innerHTML = n ? ' &middot; <span class="thk"></span>'+n+' in the '+esc(THR[0].n)+' thread' : '';
+  }
+  function thRow(g,attr,now){
+    return '<button class="xr'+(g===now?' now':'')+'" data-g="'+g+'"><span class="xr-t"><span class="xr-r">'
+      +label(locate(g))+'</span></span><span class="xr-x" '+attr+'>&hellip;</span></button>';
+  }
+  function thBlock(g){
+    var ms=THM[g]; if(!ms) return '';
+    var h='';
+    ms.forEach(function(m){
+      var t=THR[m[0]], i=m[1], nb=t.nb[g]||[], pv=t.v[i-1], nx=t.v[i+1];
+      h+='<section class="thb"><div class="thb-h"><span class="thb-n"><span class="thk"></span>'+esc(t.n)+'</span>'
+        +'<span class="thb-c">verse '+(i+1)+' of '+t.v.length+'</span></div><div class="thb-nav">'
+        +(pv===undefined?'':'<button class="thb-go" data-g="'+pv+'">&larr; '+label(locate(pv))+'</button>')
+        +(nx===undefined?'':'<button class="thb-go" data-g="'+nx+'">'+label(locate(nx))+' &rarr;</button>')
+        +'<button class="thb-all" data-th="'+m[0]+'">All '+t.v.length+'</button></div>';
+      if(nb.length){
+        h+='<div class="thb-s">Cross-referenced with '+nb.length+' other '+(nb.length===1?'verse':'verses')+' in this thread'
+          +(nb.length>5?', strongest 5:':':')+'</div>';
+        for(var k=0;k<Math.min(nb.length,5);k++) h+=thRow(nb[k][0],'data-fill="'+nb[k][0]+'_0"');
+      }
+      h+='</section>';
+    });
+    return h;
+  }
+  function thFillGroup(el){
+    loadText(+el.dataset.b).then(function(){
+      var slots=el.querySelectorAll('[data-tf]');
+      for(var i=0;i<slots.length;i++){
+        var s=verseText(+slots[i].dataset.tf);
+        if(s.length>240) s=s.slice(0,238).replace(/\s\S*$/,'')+'\u2026';
+        slots[i].textContent=s; slots[i].removeAttribute('data-tf');
+      }
+    });
+  }
+  function showThread(ti){
+    var t=THR[ti], now=cur.v?gidx(cur.b,cur.c,cur.v):-1, h='', open=-1;
+    $('refs').hidden=false;
+    $('rref').textContent=t.n;
+    $('rmeta').textContent=nfm(t.v.length)+' verses in '+t.bn+' books, '+nfm(t.e.length)+' cross-references between them';
+    $('rquote').textContent=t.d;
+    if(cur.v) h+='<button class="thb-back">&larr; Back to '+label(cur)+'</button>';
+    t.v.forEach(function(g,i){
+      var b=locate(g).b;
+      if(b!==open){
+        if(open>=0) h+='</div>';
+        var n=0; for(var j=i;j<t.v.length&&locate(t.v[j]).b===b;j++) n++;
+        h+='<div class="thg" data-b="'+b+'"><div class="thb-bk">'+BOOKS[b].n+'<span>'+n+'</span></div>';
+        open=b;
+      }
+      h+=thRow(g,'data-tf="'+g+'"',now);
+    });
+    $('rlist').innerHTML=h+'</div>';
+    // only the books scrolled near: the whole thread would fetch the text of 35 books
+    var gs=$('rlist').querySelectorAll('.thg');
+    if(thIO) thIO.disconnect();
+    thIO=new IntersectionObserver(function(es,o){
+      es.forEach(function(x){ if(x.isIntersecting){ o.unobserve(x.target); thFillGroup(x.target); } });
+    },{root:$('refs'),rootMargin:'500px'});
+    for(var i=0;i<gs.length;i++) thIO.observe(gs[i]);
+    var el=$('rlist').querySelector('.xr.now');
+    if(el) el.scrollIntoView({block:'center'}); else $('refs').scrollTop=0;
   }
   function fillText(){
     var slots=$('rlist').querySelectorAll('[data-fill]');
@@ -1061,7 +1325,7 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
 
   /* ================= arc view ================= */
   var AR=null, ADJ=null, base=null, cv=null, cx2=null, W=0,H=0,DPR=1,
-      arcFilt='all', hoverCh=-1, drawing=false, strongCut=0;
+      arcFilt='all', hoverCh=-1, arcGen=0, strongCut=0;
   var PAD=16, BARH=44, LABH=17, BASEY=0;
 
   function chX(i){ return PAD + (W-2*PAD) * (i+0.5) / AR.chaps.length }
@@ -1129,22 +1393,22 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
     renderArcs();
   }
   function renderArcs(){
-    if(drawing) return;
+    var myGen=++arcGen;
     var bc=base.getContext('2d'); bc.setTransform(DPR,0,0,DPR,0,0);
     bc.clearRect(0,0,W,H);
     var t=tokens(), lmax=Math.log(1+AR.max), n=AR.a.length;
-    drawing=true;
     var order=[]; for(var k=n-1;k>=0;k--) if(keep(k)) order.push(k);
     var pos=0, CH=9000;
     function step(){
+      if(myGen!==arcGen) return;
       var end=Math.min(pos+CH, order.length);
       for(;pos<end;pos++){
         var e=order[pos], w=AR.w[e], r=Math.log(1+w)/lmax;
         arcPath(bc, e, 0.30+0.55*r, 0.009+0.125*Math.pow(r,1.7), isX(e)?t.x:t.inn);
       }
-      $('prog').style.width=Math.round(100*pos/order.length)+'%';
+      $('prog').style.width=(order.length?Math.round(100*pos/order.length):100)+'%';
       if(pos<order.length){ requestAnimationFrame(step); }
-      else { drawing=false; $('prog').style.width='0%'; drawBars(bc); paintArc(); }
+      else { $('prog').style.width='0%'; drawBars(bc); paintArc(); }
     }
     requestAnimationFrame(step);
   }
@@ -1190,7 +1454,7 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
       go(AR.chaps[i][0], AR.chaps[i][1], null, false);
     });
     $('filtseg').addEventListener('click',function(e){
-      var b=e.target.closest('button'); if(!b||drawing) return;
+      var b=e.target.closest('button'); if(!b) return;
       arcFilt=b.dataset.f;
       var bs=this.querySelectorAll('button');
       for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed', bs[i]===b?'true':'false');
@@ -1615,7 +1879,8 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
       var w=JRN[curJ].w[curStop];
       MV.lon=w.c[0]; MV.lat=w.c[1]; MV.k=Math.max(MV.k, 26);
       drawStops(); drawMap();
-      b.scrollIntoView({block:'nearest',inline:'center'});
+      var nowBtn=$('atstops').querySelector('.stp.now');
+      if(nowBtn) nowBtn.scrollIntoView({block:'nearest',inline:'center'});
     });
     $('zin').addEventListener('click',function(){zoomBy(1.45)});
     $('zout').addEventListener('click',function(){zoomBy(1/1.45)});
@@ -1630,19 +1895,56 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
         this.setAttribute('aria-pressed', v?'true':'false'); drawMap();
       });
     });
-    var mcv=$('mapc');
-    mcv.addEventListener('pointerdown',function(e){ dragging={x:e.clientX,y:e.clientY}; this.classList.add('drag'); this.setPointerCapture(e.pointerId) });
+    var mcv=$('mapc'), ptrs={}, pinch=null;
+    function ptrList(){ var a=[]; for(var k in ptrs) a.push(ptrs[k]); return a }
+    mcv.addEventListener('pointerdown',function(e){
+      ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+      try{ this.setPointerCapture(e.pointerId) }catch(err){}
+      var pl=ptrList();
+      if(pl.length===1){
+        dragging={x:e.clientX,y:e.clientY}; pinch=null; this.classList.add('drag');
+      } else if(pl.length===2){
+        dragging=null;
+        var dx=pl[1].x-pl[0].x, dy=pl[1].y-pl[0].y;
+        pinch={dist:Math.hypot(dx,dy)||1, mx:(pl[0].x+pl[1].x)/2, my:(pl[0].y+pl[1].y)/2};
+      }
+    });
     mcv.addEventListener('pointermove',function(e){
+      if(!ptrs[e.pointerId]) return;
+      ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+      var pl=ptrList();
+      if(pl.length>=2 && pinch){
+        var dx=pl[1].x-pl[0].x, dy=pl[1].y-pl[0].y;
+        var dist=Math.hypot(dx,dy)||1, mx=(pl[0].x+pl[1].x)/2, my=(pl[0].y+pl[1].y)/2;
+        var f=dist/pinch.dist;
+        MV.k=Math.max(2.2, Math.min(260, MV.k*f));
+        MV.lon-=(mx-pinch.mx)/MV.k;
+        var mer=mercY(MV.lat)+(my-pinch.my)/MV.k;
+        MV.lat=Math.max(-82,Math.min(82, 360/Math.PI*Math.atan(Math.exp(mer*Math.PI/180))-90));
+        pinch={dist:dist, mx:mx, my:my};
+        drawMap();
+        return;
+      }
       if(!dragging) return;
-      var dx=e.clientX-dragging.x, dy=e.clientY-dragging.y;
+      var sx=e.clientX-dragging.x, sy=e.clientY-dragging.y;
       dragging={x:e.clientX,y:e.clientY};
-      MV.lon-=dx/MV.k;
-      var my=mercY(MV.lat)+dy/MV.k;
-      MV.lat=Math.max(-82,Math.min(82, 360/Math.PI*Math.atan(Math.exp(my*Math.PI/180))-90));
+      MV.lon-=sx/MV.k;
+      var my2=mercY(MV.lat)+sy/MV.k;
+      MV.lat=Math.max(-82,Math.min(82, 360/Math.PI*Math.atan(Math.exp(my2*Math.PI/180))-90));
       drawMap();
     });
-    ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
-      mcv.addEventListener(ev,function(){ dragging=null; this.classList.remove('drag') });
+    function endPtr(e){
+      delete ptrs[e.pointerId];
+      var pl=ptrList();
+      if(pl.length===1){
+        pinch=null; dragging={x:pl[0].x,y:pl[0].y};
+      } else if(pl.length<2){
+        pinch=null; dragging=null; mcv.classList.remove('drag');
+      }
+    }
+    ['pointerup','pointercancel'].forEach(function(ev){ mcv.addEventListener(ev, endPtr) });
+    mcv.addEventListener('pointerleave',function(e){
+      if(e.pointerType==='mouse'){ ptrs={}; pinch=null; dragging=null; this.classList.remove('drag'); }
     });
     mcv.addEventListener('wheel',function(e){ e.preventDefault(); zoomBy(e.deltaY<0?1.12:1/1.12) },{passive:false});
     window.addEventListener('resize',function(){ if(view==='atlas'){ sizeMap(); drawMap() } });
@@ -1711,11 +2013,282 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
     $('pmore').hidden = pvShown>=pvList.length;
   }
 
+  /* ================= names view (KJV) ================= */
+  var nmInit=false, nmPromise=null, nmType='', nmSort='v', nmShown=60, nmList=[],
+      curName=-1, nmBookFilt=-1, nmRefShown=40, nmDetailGen=0;
+  var NTYPE_LAB={m:'Male',f:'Female',g:'Group',s:'Supernatural'};
+
+  function loadNames(){
+    if(NM) return Promise.resolve(NM);
+    if(!nmPromise){
+      nmPromise=jget('data/names.json').then(function(d){
+        NM=d.p||[];
+        if($('f6')) $('f6').textContent=nfm(NM.length);
+        return NM;
+      });
+    }
+    return nmPromise;
+  }
+  function loadKJVBook(bi){
+    var k='kjv_'+bi;
+    if(TC[k]) return Promise.resolve(TC[k]);
+    return jget('data/kjv/'+bi+'.json').then(function(j){ TC[k]=j; return j; });
+  }
+  function parIdx(v){ return Array.isArray(v)?v[0]:v }
+  function parAnc(v){ return Array.isArray(v)&&v[1]==='a' }
+  function hasLin(p){ return p.fa!==undefined||p.mo!==undefined||(p.sp&&p.sp.length)||(p.sb&&p.sb.length)||(p.ch&&p.ch.length) }
+  function linPreview(p){
+    var bits=[];
+    if(p.fa!==undefined && NM[parIdx(p.fa)]){
+      var rel = p.t==='f' ? 'Daughter of ' : (p.t==='g' ? 'From ' : 'Son of ');
+      bits.push(rel+NM[parIdx(p.fa)].n);
+    } else if(p.mo!==undefined && NM[parIdx(p.mo)]){
+      var rel2 = p.t==='f' ? 'Daughter of ' : 'Son of ';
+      bits.push(rel2+NM[parIdx(p.mo)].n);
+    }
+    if(p.ch && p.ch.length){
+      var c0=NM[p.ch[0]];
+      if(c0) bits.push((p.t==='f'?'Mother of ':'Father of ')+c0.n+(p.ch.length>1?' +'+(p.ch.length-1):''));
+    } else if(p.sp && p.sp.length && NM[p.sp[0]]){
+      bits.push('Spouse of '+NM[p.sp[0]].n);
+    }
+    if(!bits.length && p.tr) bits.push(p.tr);
+    return bits.join(' \u00B7 ');
+  }
+  function initNames(opts){
+    if(!nmInit){
+      nmInit=true;
+      $('nq').addEventListener('input',function(){ nmShown=60; renderNames() });
+      $('ntype').addEventListener('click',function(e){
+        var b=e.target.closest('button'); if(!b) return;
+        nmType=b.dataset.t; nmShown=60;
+        var bs=this.querySelectorAll('button');
+        for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed', bs[i]===b?'true':'false');
+        renderNames();
+      });
+      $('nsort').addEventListener('click',function(e){
+        var b=e.target.closest('button'); if(!b) return;
+        nmSort=b.dataset.s; nmShown=60;
+        var bs=this.querySelectorAll('button');
+        for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed', bs[i]===b?'true':'false');
+        renderNames();
+      });
+      $('nmore').addEventListener('click',function(){ nmShown+=90; renderNames() });
+      $('ngrid').addEventListener('click',function(e){
+        var card=e.target.closest('.ncard'); if(!card) return;
+        openNameDetail(+card.dataset.ni);
+      });
+      $('nback').addEventListener('click',function(){
+        curName=-1; $('nm-detail').hidden=true; $('nm-list').hidden=false;
+      });
+      $('ndbody').addEventListener('click',function(e){
+        var chip=e.target.closest('.lchip[data-ni]');
+        if(chip){ openNameDetail(+chip.dataset.ni); return; }
+        var xr=e.target.closest('.nxr');
+        if(xr){ var l=locate(+xr.dataset.g); go(l.b,l.c,l.v,true); return; }
+        if(e.target.closest('#nrmore')){ nmRefShown+=50; renderNameRefs(); return; }
+      });
+      $('ndbody').addEventListener('change',function(e){
+        if(e.target.id==='nrbook'){ nmBookFilt=e.target.value===''?-1:+e.target.value; nmRefShown=40; renderNameRefs(); }
+      });
+    }
+    if(!NM){
+      $('ngrid').innerHTML='<div class="skel" style="grid-column:1/-1"></div><div class="skel" style="grid-column:1/-1"></div>';
+    }
+    loadNames().then(function(){
+      if(opts && opts.name!==undefined){ openNameDetail(opts.name); }
+      else if(curName>=0){ $('nm-list').hidden=true; $('nm-detail').hidden=false; }
+      else { $('nm-detail').hidden=true; $('nm-list').hidden=false; renderNames(); }
+    });
+  }
+  function renderNames(){
+    if(!NM) return;
+    var q=$('nq').value.trim().toLowerCase();
+    nmList=[];
+    for(var i=0;i<NM.length;i++){
+      var p=NM[i];
+      if(nmType==='lin'){ if(!hasLin(p)) continue; }
+      else if(nmType && p.t!==nmType) continue;
+      if(q){
+        var hit = p.n.toLowerCase().indexOf(q)>=0
+          || (p.tr && p.tr.toLowerCase().indexOf(q)>=0)
+          || (p.d && p.d.toLowerCase().indexOf(q)>=0);
+        if(!hit && p.a){
+          for(var a=0;a<p.a.length;a++){ if(p.a[a].toLowerCase().indexOf(q)>=0){ hit=true; break } }
+        }
+        if(!hit) continue;
+      }
+      nmList.push(i);
+    }
+    if(nmSort==='a'){
+      nmList.sort(function(a,b){ return NM[a].n.localeCompare(NM[b].n) || NM[b].v.length-NM[a].v.length });
+    } else {
+      nmList.sort(function(a,b){ return NM[b].v.length-NM[a].v.length || NM[a].n.localeCompare(NM[b].n) });
+    }
+    $('ncount').textContent=nfm(nmList.length)+' name'+(nmList.length===1?'':'s');
+    var h='';
+    for(var j=0;j<Math.min(nmShown,nmList.length);j++){
+      var ni=nmList[j], x=NM[ni], lp=linPreview(x);
+      var meta=(NTYPE_LAB[x.t]||x.t)+(x.tr?' \u00B7 '+x.tr:'');
+      h+='<button class="pcard ncard" data-ni="'+ni+'">'
+        +'<div class="pn">'+esc(x.n)+'</div>'
+        +(x.a&&x.a.length?'<div class="paka">'+esc(x.a.slice(0,3).join(', '))+'</div>':'')
+        +'<div class="pt">'+esc(meta)+'</div>'
+        +(lp?'<div class="pm">'+esc(lp)+'</div>':'')
+        +'<div class="pv2">'+nfm(x.v.length)+' verse'+(x.v.length===1?'':'s')+' in KJV</div></button>';
+    }
+    $('ngrid').innerHTML = h || '<div class="empty">No KJV names match that search.</div>';
+    $('nmore').hidden = nmShown>=nmList.length;
+  }
+  function ancestryChain(ni){
+    var chain=[], seen={}, curI=ni, steps=0;
+    while(curI!==undefined && !seen[curI] && steps<100){
+      seen[curI]=1;
+      var p=NM[curI]; if(!p) break;
+      chain.push({i:curI, anc:parAnc(p.fa)});
+      if(p.fa===undefined) break;
+      curI=parIdx(p.fa); steps++;
+    }
+    chain.reverse();
+    return chain;
+  }
+  function chipHTML(ni, tag){
+    var p=NM[ni]; if(!p) return '';
+    return '<button class="lchip" data-ni="'+ni+'">'+esc(p.n)+(tag?'<small>'+esc(tag)+'</small>':'')+'</button>';
+  }
+  function openNameDetail(ni){
+    if(!NM || !NM[ni]) return;
+    curName=ni; nmBookFilt=-1; nmRefShown=40;
+    $('nm-list').hidden=true; $('nm-detail').hidden=false;
+    var p=NM[ni], h='';
+    h+='<div class="nd-head"><h2>'+esc(p.n)+'</h2>';
+    if(p.a && p.a.length) h+='<div class="nd-aka">Also in KJV: '+esc(p.a.join(', '))+'</div>';
+    h+='<div class="nd-meta"><span>'+esc(NTYPE_LAB[p.t]||p.t)+'</span>';
+    if(p.tr) h+='<span>'+esc(p.tr)+'</span>';
+    if(p.d) h+='<span>'+esc(p.d)+'</span>';
+    h+='<span>'+nfm(p.v.length)+' KJV verse'+(p.v.length===1?'':'s')+'</span></div>';
+    if(p.s) h+='<p class="nd-sum">'+esc(p.s)+'</p>';
+    h+='</div>';
+
+    h+='<div class="lin-box"><h3>Biblical lineage</h3>';
+    if(hasLin(p)){
+      var chain=ancestryChain(ni);
+      if(chain.length>1){
+        h+='<div class="lin-chain"><span class="lin-chain-lab">Line of descent</span>';
+        for(var c=0;c<chain.length;c++){
+          if(c) h+='<span class="arw">\u2192</span>';
+          var ci=chain[c].i;
+          if(ci===ni) h+='<span class="lchip now">'+esc(NM[ci].n)+'</span>';
+          else h+=chipHTML(ci, '');
+        }
+        h+='</div>';
+      }
+      h+='<div class="lin-grid">';
+      if(p.fa!==undefined || p.mo!==undefined){
+        h+='<div class="lin-grp"><h4>Parents</h4><div class="lin-chips">';
+        if(p.fa!==undefined) h+=chipHTML(parIdx(p.fa), parAnc(p.fa)?'ancestor':'father');
+        if(p.mo!==undefined) h+=chipHTML(parIdx(p.mo), parAnc(p.mo)?'ancestor':'mother');
+        h+='</div></div>';
+      }
+      if(p.sp && p.sp.length){
+        h+='<div class="lin-grp"><h4>Spouse'+(p.sp.length===1?'':'s')+'</h4><div class="lin-chips">';
+        for(var s=0;s<p.sp.length;s++) h+=chipHTML(p.sp[s],'');
+        h+='</div></div>';
+      }
+      if(p.sb && p.sb.length){
+        h+='<div class="lin-grp"><h4>Siblings ('+p.sb.length+')</h4><div class="lin-chips">';
+        for(var b=0;b<p.sb.length;b++) h+=chipHTML(p.sb[b],'');
+        h+='</div></div>';
+      }
+      if(p.ch && p.ch.length){
+        h+='<div class="lin-grp"><h4>Children ('+p.ch.length+')</h4><div class="lin-chips">';
+        for(var k=0;k<p.ch.length;k++) h+=chipHTML(p.ch[k],'');
+        h+='</div></div>';
+      }
+      h+='</div>';
+    } else {
+      h+='<p class="lin-none">No family lineage is recorded for this name in scripture.</p>';
+    }
+    h+='</div>';
+
+    var bcounts={}, bkeys=[];
+    for(var vi=0;vi<p.v.length;vi++){
+      var bi=locate(p.v[vi]).b;
+      if(!bcounts[bi]){ bcounts[bi]=0; bkeys.push(bi); }
+      bcounts[bi]++;
+    }
+    h+='<div class="nr-head"><h3>References in the KJV (<span id="nrcnt">'+nfm(p.v.length)+'</span>)</h3>';
+    if(bkeys.length>1){
+      h+='<select id="nrbook" aria-label="Filter by book"><option value="">All books ('+bkeys.length+')</option>';
+      for(var bk=0;bk<bkeys.length;bk++){
+        var bidx=bkeys[bk];
+        h+='<option value="'+bidx+'">'+esc(BOOKS[bidx].n)+' ('+bcounts[bidx]+')</option>';
+      }
+      h+='</select>';
+    }
+    h+='</div><div class="nr-list" id="nrlist"></div><button class="more" id="nrmore" hidden>Show more references</button>';
+
+    $('ndbody').innerHTML=h;
+    $('v-names').scrollTop=0;
+    renderNameRefs();
+  }
+  function highlightKJV(txt, p){
+    var terms=[p.n].concat(p.a||[]).filter(function(t){return t&&t.length>=2});
+    terms.sort(function(a,b){return b.length-a.length});
+    if(!terms.length) return esc(txt);
+    var pat=terms.map(function(t){return t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|');
+    var rx=new RegExp('(^|[^A-Za-z])('+pat+')(?![A-Za-z])','gi');
+    var out='', last=0, m;
+    while((m=rx.exec(txt))!==null){
+      var mStart=m.index+m[1].length, mEnd=mStart+m[2].length;
+      out+=esc(txt.slice(last, mStart))+'<mark class="nhi">'+esc(txt.slice(mStart, mEnd))+'</mark>';
+      last=mEnd;
+    }
+    return out+esc(txt.slice(last));
+  }
+  function renderNameRefs(){
+    if(curName<0 || !NM || !NM[curName]) return;
+    var p=NM[curName], gen=++nmDetailGen, vs=[];
+    for(var i=0;i<p.v.length;i++){
+      var g=p.v[i];
+      if(nmBookFilt>=0 && locate(g).b!==nmBookFilt) continue;
+      vs.push(g);
+    }
+    if($('nrcnt')) $('nrcnt').textContent=nfm(vs.length);
+    var slice=vs.slice(0, nmRefShown), h='', need={};
+    for(var j=0;j<slice.length;j++){
+      var gv=slice[j], l=locate(gv);
+      need[l.b]=1;
+      var cached=TC['kjv_'+l.b];
+      var tx=cached?((cached[l.c-1]||[])[l.v-1]||''):'';
+      h+='<button class="nxr" data-g="'+gv+'"><span class="nxr-r">'+esc(label(l))+'</span>'
+        +'<span class="nxr-x" data-ng="'+gv+'">'+(tx?highlightKJV(tx,p):'\u2026')+'</span></button>';
+    }
+    $('nrlist').innerHTML=h || '<div class="empty">No references in this book.</div>';
+    $('nrmore').hidden = nmRefShown>=vs.length;
+    var bks=Object.keys(need);
+    bks.forEach(function(bi){
+      if(TC['kjv_'+bi]) return;
+      loadKJVBook(+bi).then(function(bookData){
+        if(gen!==nmDetailGen || curName<0) return;
+        var pp=NM[curName], slots=$('nrlist').querySelectorAll('[data-ng]');
+        for(var k=0;k<slots.length;k++){
+          var gv2=+slots[k].dataset.ng, l2=locate(gv2);
+          if(l2.b!==+bi) continue;
+          var tx2=(bookData[l2.c-1]||[])[l2.v-1]||'';
+          if(tx2) slots[k].innerHTML=highlightKJV(tx2, pp);
+        }
+      });
+    });
+  }
+
   /* ================= command palette ================= */
   var palSel=0, palItems=[], palBase=[], palVerse=[], palNote='', palTimer=0, palSeq=0;
   function openPal(){
     $('palscrim').hidden=false; $('palq').value=''; palSel=0;
     palRender(''); setTimeout(function(){$('palq').focus()},20);
+    if(!JRN) loadJourneys().then(function(){ if(!$('palscrim').hidden) palRender($('palq').value) });
+    if(!NM) loadNames().then(function(){ if(!$('palscrim').hidden) palRender($('palq').value) });
   }
   function closePal(){ $('palscrim').hidden=true; palSeq++; clearTimeout(palTimer) }
   function palRender(q){
@@ -1735,8 +2308,8 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
         for(var j=0;j<BOOKS.length;j++){
           var nb=BOOKS[j].n.toLowerCase();
           if(nb.indexOf(want)===0||nb.replace(/\s/g,'').indexOf(want.replace(/\s/g,''))===0){
-            var ch=Math.min(+m[2], BOOKS[j].c.length);
-            var vs=m[3]?Math.min(+m[3], BOOKS[j].c[ch-1]):null;
+            var ch=Math.max(1, Math.min(+m[2], BOOKS[j].c.length));
+            var vs=m[3]?Math.max(1, Math.min(+m[3], BOOKS[j].c[ch-1])):null;
             base.unshift({k:'Passage',n:BOOKS[j].n+' '+ch+(vs?':'+vs:''),
               d:vs?'open verse':'open chapter', go:{b:j,c:ch,v:vs}});
             passage=true;
@@ -1744,6 +2317,10 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
           }
         }
       }
+      THR.forEach(function(t,ti){
+        if((t.n+' '+t.q).toLowerCase().indexOf(ql)>=0)
+          base.push({k:'Thread',n:t.n,d:nfm(t.v.length)+' verses',thread:ti});
+      });
       // places
       if(PL){
         var hits=[];
@@ -1765,13 +2342,39 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
         if(JRN[jj].n.toLowerCase().indexOf(ql)>=0 || JRN[jj].s.toLowerCase().indexOf(ql)>=0)
           base.push({k:'Journey',n:JRN[jj].n,d:JRN[jj].w.length+' stops',journey:jj});
       }
+      // KJV names
+      if(NM){
+        var nhits=[];
+        for(var ni=0;ni<NM.length;ni++){
+          var np=NM[ni], nn=np.n.toLowerCase(), atn=nn.indexOf(ql), rk=-1;
+          if(atn===0) rk=0;
+          else if(atn>0) rk=1;
+          else if(np.a){
+            for(var ai=0;ai<np.a.length;ai++){
+              var aa=np.a[ai].toLowerCase().indexOf(ql);
+              if(aa===0){ rk=0; break }
+              if(aa>0){ rk=1; break }
+            }
+          }
+          if(rk<0) continue;
+          nhits.push([rk, -np.v.length, ni]);
+        }
+        nhits.sort(function(a,b){return a[0]-b[0] || a[1]-b[1]});
+        for(var nh=0;nh<Math.min(nhits.length,6);nh++){
+          var idxN=nhits[nh][2], itemN=NM[idxN], lpN=linPreview(itemN);
+          base.push({k:'Name',n:itemN.n,
+            d:(lpN?lpN+' \u00B7 ':'')+nfm(itemN.v.length)+' KJV verses', name:idxN});
+        }
+      }
     } else {
       base=[
         {k:'View',n:'The reader',d:'66 books',view:'read'},
         {k:'View',n:'The web of cross-references',d:'133,679 links',view:'web'},
         {k:'View',n:'The atlas',d:'maps and journeys',view:'atlas'},
-        {k:'View',n:'Every place in scripture',d:'1,335 places',view:'places'}
+        {k:'View',n:'Every place in scripture',d:'1,335 places',view:'places'},
+        {k:'View',n:'Every name in the KJV',d:'3,147 names & lineage',view:'names'}
       ];
+      THR.forEach(function(t,ti){ base.push({k:'Thread',n:t.n,d:nfm(t.v.length)+' verses',thread:ti}) });
     }
     palBase=base; palVerse=[]; palNote='';
     // words: async and debounced, never in the way of the reference/place matches above
@@ -1974,6 +2577,8 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
     if(it.go){ setView('read'); go(it.go.b,it.go.c,it.go.v||null,!!it.go.v); }
     else if(it.place){ retView=null; setView('atlas',{place:it.place}); }
     else if(it.journey!==undefined){ retView=null; setView('atlas',{journey:it.journey}); }
+    else if(it.name!==undefined){ setView('names',{name:it.name}); }
+    else if(it.thread!==undefined){ setView('read'); showThread(it.thread); }
     else if(it.view){ setView(it.view); }
   }
   $('searchbtn').addEventListener('click',openPal);
@@ -2006,7 +2611,9 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
     if(!e.target.closest('.bub') && !e.target.closest('.pl')) closeBubble();
   });
   $('rlist').addEventListener('click',function(e){
-    var x=e.target.closest('.xr'); if(!x) return;
+    var al=e.target.closest('[data-th]'); if(al){ showThread(+al.dataset.th); return; }
+    if(e.target.closest('.thb-back')){ showRefs(cur.b,cur.c,cur.v); return; }
+    var x=e.target.closest('.xr,.thb-go'); if(!x) return;
     var l=locate(+x.dataset.g); go(l.b,l.c,l.v,true);
   });
   $('trail').addEventListener('click',function(e){
@@ -2023,6 +2630,9 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
   });
   $('navbtn').addEventListener('click',function(e){ e.stopPropagation(); document.body.classList.toggle('navopen') });
   $('rclose').addEventListener('click',function(){ $('refs').hidden=true });
+  window.addEventListener('resize',function(){
+    if(window.innerWidth>820){ $('refs').hidden=false; document.body.classList.remove('navopen'); }
+  });
 
   document.addEventListener('keydown',function(e){
     var typing = e.target.closest('input,textarea,select');
@@ -2041,6 +2651,40 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
     if(e.key==='ArrowLeft') $('prev').click();
   });
 
+  /* ---------- native mobile shell (Capacitor, no-op on web) ---------- */
+  function hideNativeSplash(){
+    var cap=window.Capacitor, pl=cap && cap.Plugins;
+    if(cap && cap.isNativePlatform && cap.isNativePlatform() && pl && pl.SplashScreen){
+      try{ pl.SplashScreen.hide(); }catch(e){}
+    }
+  }
+  (function initNativeShell(){
+    var cap=window.Capacitor, pl=cap && cap.Plugins;
+    if(!cap || !cap.isNativePlatform || !cap.isNativePlatform()) return;
+    if(pl && pl.App && pl.App.addListener){
+      pl.App.addListener('backButton',function(){
+        if(!$('palscrim').hidden){ closePal(); return; }
+        if(!$('setpanel').hidden){ $('setpanel').hidden=true; return; }
+        if(!$('trmenu').hidden){ closeTrMenu(); return; }
+        if(!$('bub').hidden){ closeBubble(); return; }
+        if(document.body.classList.contains('navopen')){ document.body.classList.remove('navopen'); return; }
+        if(view==='read' && window.innerWidth<=820 && !$('refs').hidden){ $('refs').hidden=true; return; }
+        if(view==='names' && !$('nm-detail').hidden){ $('nback').click(); return; }
+        if(view==='atlas' && !$('atback').hidden){ $('atback').click(); return; }
+        if(view!=='read' && view!=='home'){ setView('read'); return; }
+        if(pl.App.exitApp) pl.App.exitApp();
+      });
+    }
+    if(pl && pl.Browser && pl.Browser.open){
+      document.addEventListener('click',function(e){
+        var a=e.target.closest('a[href^="http"]');
+        if(!a) return;
+        e.preventDefault();
+        pl.Browser.open({url:a.href});
+      });
+    }
+  })();
+
   /* ---------- boot ---------- */
   applyPrefs();
   $('body').innerHTML='<div class="skel" style="width:92%"></div><div class="skel" style="width:98%"></div>'
@@ -2050,7 +2694,7 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
     IDX=d; BOOKS=d.books; TRS=d.trans||[{id:'bsb',short:'BSB',name:'Berean Standard Bible',note:''}];
     var sv=LS.get('cw.tr',null);
     if(sv){ for(var q=0;q<TRS.length;q++) if(TRS[q].id===sv) TR=sv; }
-    setStat(); buildRail(); bindAtlas();
+    setStat(); buildRail(); bindAtlas(); loadThreads();
 
     jget('data/geo/places.json').then(function(g){
       PL=g.places;
@@ -2058,20 +2702,24 @@ body.dens .v.lk{background:linear-gradient(var(--dz),var(--dz))}
       for(var id in PL){ PL[id].id=id; seen[PL[id].n]=(seen[PL[id].n]||0)+1; }
       for(var id2 in PL) if(seen[PL[id2].n]>1) PL[id2].dup=true;
       if(CACHE[cur.b]) render(CACHE[cur.b]);
-      if(view==='places') renderPlaces();
+      if(view==='places') initPlaces();
       refreshHome();
     });
 
     var p=null; try{p=JSON.parse(LS.get('cw.pos','null'))}catch(e){}
     var first = LS.get('cw.seen','')!=='1';
     LS.set('cw.seen','1');
-    if(p&&typeof p.b==='number'&&p.b>=0&&p.b<66){ go(p.b,p.c,p.v||1,true); }
-    else { go(0,1,1,true); }
+    if(p&&typeof p.b==='number'&&p.b>=0&&p.b<66){ go(p.b,p.c,p.v||null,!!p.v,false); }
+    else { go(0,1,1,true,false); }
     refreshHome();
     setView(first ? 'home' : (LS.get('cw.view','read')));
+    hideNativeSplash();
   }).catch(function(){
     $('body').innerHTML='<div class="empty">Could not load the scripture files. '
       +'Check your connection and reload.</div>';
+    hideNativeSplash();
   });
 })();
 </script>
+</body>
+</html>

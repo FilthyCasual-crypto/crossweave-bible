@@ -18,3 +18,24 @@ node_modules
 
 # build pipeline handoff between geo.py and spans.py
 /.build-cache/
+
+# mobile signing secrets and build outputs (never commit)
+*.keystore
+*.jks
+*.p12
+*.p8
+*.cer
+*.csr
+*.key
+*.pem
+*.mobileprovision
+key.properties
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/public/
+ios/App/App/public/
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/

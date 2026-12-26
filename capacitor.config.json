@@ -1,0 +1,30 @@
+{
+  "appId": "com.crossweave.bible",
+  "appName": "Crossweave",
+  "webDir": "app",
+  "backgroundColor": "#F4F2ED",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#F4F2ED",
+    "preferredContentMode": "mobile"
+  },
+  "android": {
+    "backgroundColor": "#F4F2ED",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "launchShowDuration": 0,
+      "backgroundColor": "#F4F2ED",
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": false
+    },
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "LIGHT",
+      "backgroundColor": "#FFFEFB"
+    }
+  }
+}

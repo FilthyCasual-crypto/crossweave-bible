@@ -37,7 +37,8 @@ sources: ## fetch the upstream datasets into sources/ and check them against the
 	  for t in ASV YLT Darby Webster BBE; do \
 	    curl -sSL -o $$t.json https://raw.githubusercontent.com/scrollmapper/bible_databases/59b18c5af5845728c275d5b7178ad0d024172b1f/formats/json/$$t.json; \
 	  done && \
-	  curl -sSL -o ne_countries.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson
+	  curl -sSL -o ne_countries.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson && \
+	  curl -sSL -o tipnr.txt "https://raw.githubusercontent.com/STEPBible/STEPBible-Data/master/Proper%20Nouns/TIPNR%20-%20Translators%20Individualised%20Proper%20Names%20with%20all%20References%20-%20STEPBible.org%20CC%20BY.txt"
 	@$(PY) scripts/check_sources.py
 
 data: ## full data rebuild, in dependency order (needs sources/ matching the baseline)
@@ -49,9 +50,17 @@ data: ## full data rebuild, in dependency order (needs sources/ matching the bas
 	$(PY) build/kingdoms.py
 	$(PY) build/journeys.py
 	$(PY) build/search.py
+	$(PY) build/threads.py
+	$(PY) build/names.py
 	@$(MAKE) --no-print-directory verify
 
 clean: ## remove screenshots and caches
 	rm -rf .shots __pycache__ build/__pycache__
 
-.PHONY: help serve verify check shots dev-deps sources data clean
+mobile-sync: ## copy app/ into android/ and ios/ Capacitor projects
+	npx cap sync
+
+mobile-assets: ## regenerate mobile app icons and light/dark splash screens
+	npm run mobile:assets
+
+.PHONY: help serve verify check shots dev-deps sources data clean mobile-sync mobile-assets

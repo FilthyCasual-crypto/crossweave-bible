@@ -22,7 +22,7 @@ make data      # full data rebuild, in dependency order (refuses to run on drift
 `make verify` is cheap and catches the mistakes that have actually shipped. Run it. It is the
 same thing as `python3 scripts/verify.py` — use whichever.
 
-`make check` runs 50 assertions across all five views and fails on any console or page
+`make check` runs 62 assertions across all five views and fails on any console or page
 error. Two env overrides: `CW_CHROMIUM=/path/to/chromium` to use a browser Playwright did
 not install, `CW_BASE=https://host/index.html` to check a deployed build instead of
 localhost.
@@ -121,6 +121,13 @@ words kept, so `"I am"` does not match "Am I". Verse results are async and debou
 behind a sequence number; reference, place and journey matches stay synchronous and on top.
 The BSB's sixteen bracketed omission notes are not indexed.
 
+**Threads are curated at build time.** `build/threads.py` writes `data/threads.json`: each
+thread is a canon-ordered list of verse indices plus the graph edges running between its
+verses. "Fear God" takes phrase matches that name God (BSB, KJV, or at least two translations)
+and a hand-reviewed `REVIEWED` list for pronoun forms, because "fear him" is often Og or a king.
+Read a verse in context before adding it. Thread verses are clickable even with no
+cross-references.
+
 **Everything visual is canvas.** Well over 100,000 arcs and a full vector map are far past the DOM.
 The arc view draws once into an offscreen canvas in 9,000-arc chunks across animation frames,
 then composites that buffer plus the hovered subset. The map redraws wholesale on pan/zoom,
@@ -161,6 +168,7 @@ add it as a token in all three places or dark mode breaks silently.
 build.py  ->  arcs.py
           ->  geo.py  ->  spans.py  ->  journeys.py
           ->  search.py
+          ->  threads.py (reads the text and the x/ graph)
               kingdoms.py (independent)
 ```
 

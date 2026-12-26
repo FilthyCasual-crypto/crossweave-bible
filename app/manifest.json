@@ -1,0 +1,23 @@
+{
+  "name": "Crossweave Bible",
+  "short_name": "Crossweave",
+  "description": "Offline hyperlinked Bible reader with 455,832 cross-references, biblical atlas, journeys, and KJV names lineage.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F2ED",
+  "theme_color": "#FFFEFB",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
