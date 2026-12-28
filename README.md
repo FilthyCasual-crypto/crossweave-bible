@@ -22,9 +22,17 @@ what makes "free" structurally true rather than aspirational.
 
 ## Use it
 
-- **Online (all devices, incl. iPhone/iPad):** <https://filthycasual-crypto.github.io/crossweave-bible/> — nothing to install. On iOS Safari or Android Chrome, tap **Share / Menu -> Add to Home Screen** to install it as a standalone full-screen app.
-- **Android APK (direct offline app):** grab the latest `crossweave-vX.Y.Z-android.apk` from
-  [Releases](https://github.com/FilthyCasual-crypto/crossweave-bible/releases/latest) and open it on your Android phone to install. Works 100% offline with all 7 translations, cross-references, atlas, and search bundled inside.
+- **Online (all devices):** <https://filthycasual-crypto.github.io/crossweave-bible/> — nothing to install, works in any modern browser.
+- **Install on iPhone / iPad (offline web app):**
+  1. Open <https://filthycasual-crypto.github.io/crossweave-bible/> in **Safari** (not Chrome or an in-app browser).
+  2. Tap the **Share** button (the square with an up arrow), then tap **Add to Home Screen** -> **Add**.
+  3. Open **Crossweave** from your Home Screen.
+  4. Tap the **Reading Settings** icon (top right) -> **Offline reading**, and tap **Save** on the translation(s) you want (~4.5 MB each) and **Cross-refs & Atlas** (~8 MB), or **Save all** (~39 MB). Chapters you open also cache automatically.
+  5. Note: iOS Safari may clear cached web-app data if you do not open the app for about a week; reopening while online restores it.
+- **Install on Android:**
+  - **Add to Home Screen (web app):** open <https://filthycasual-crypto.github.io/crossweave-bible/> in Chrome, tap **Menu -> Add to Home screen / Install app**, then use **Reading Settings -> Offline reading** to save translations for offline use.
+  - **Direct APK (100% bundled offline app):** grab the latest `crossweave-vX.Y.Z-android.apk` from
+    [Releases](https://github.com/FilthyCasual-crypto/crossweave-bible/releases/latest) and open it on your Android phone to install. Includes all 7 translations, cross-references, atlas, and search with no separate download step.
 - **Offline desktop download:** grab the latest `crossweave-vX.Y.Z.zip` from
   [Releases](https://github.com/FilthyCasual-crypto/crossweave-bible/releases/latest), unzip it, then
   double-click `start.bat` (Windows) or run `sh start.sh` (macOS/Linux). Needs Python 3.

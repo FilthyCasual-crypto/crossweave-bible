@@ -24,6 +24,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify before publishing
         run: python3 scripts/verify.py
+      - name: Stamp service worker cache version
+        run: |
+          BUILD_ID="${GITHUB_SHA::12}"
+          sed -i "s/__CW_BUILD__/${BUILD_ID}/g" app/sw.js
+          grep -q "${BUILD_ID}" app/sw.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -417,6 +417,81 @@ for (const vp of [{ width: 1440, height: 940 }, { width: 1400, height: 920 }]) {
   await p.close();
 }
 
+// ---------- pwa + offline ----------
+{
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+  const p = await ctx.newPage();
+  p.on('pageerror', e => problems.push(`pwa pageerror: ${e.message}`));
+  await p.goto(BASE, { waitUntil: 'networkidle' });
+  await p.waitForTimeout(1200);
+
+  // manifest loads and has relative scope/start_url + required icons
+  const mInfo = await p.evaluate(async () => {
+    const link = document.querySelector('link[rel="manifest"]');
+    if (!link) return null;
+    const res = await fetch(link.href);
+    if (!res.ok) return { status: res.status };
+    return await res.json();
+  });
+  assert(mInfo && mInfo.name && mInfo.short_name, 'pwa: manifest missing name/short_name');
+  assert(mInfo && mInfo.display === 'standalone', `pwa: manifest display is "${mInfo && mInfo.display}", expected standalone`);
+  assert(mInfo && typeof mInfo.start_url === 'string' && !mInfo.start_url.startsWith('/'), 'pwa: manifest start_url must be relative');
+  assert(mInfo && typeof mInfo.scope === 'string' && !mInfo.scope.startsWith('/'), 'pwa: manifest scope must be relative');
+  const iconSizes = (mInfo && mInfo.icons || []).map(i => `${i.sizes}:${i.purpose || 'any'}`);
+  assert(iconSizes.includes('192x192:any') && iconSizes.includes('512x512:any'), 'pwa: manifest missing 192/512 any icons');
+  assert(iconSizes.includes('192x192:maskable') && iconSizes.includes('512x512:maskable'), 'pwa: manifest missing 192/512 maskable icons');
+
+  // service worker registers and controls this scope
+  const swInfo = await p.evaluate(async () => {
+    if (!('serviceWorker' in navigator)) return null;
+    const reg = await navigator.serviceWorker.ready;
+    return { active: !!(reg && reg.active), scope: reg ? reg.scope : '' };
+  });
+  const expectedScope = new URL('./', BASE).href;
+  assert(swInfo && swInfo.active, 'pwa: service worker did not become active');
+  assert(swInfo && swInfo.scope === expectedScope, `pwa: SW scope is "${swInfo && swInfo.scope}", expected "${expectedScope}"`);
+
+  // save BSB for offline via the Settings UI
+  await p.click('#setbtn');
+  await p.waitForTimeout(200);
+  assert(await p.isVisible('#offgrp'), 'pwa: offline reading controls not visible in settings');
+  await p.click('button[data-offpack="tr:bsb"]');
+  await p.waitForFunction(
+    () => {
+      const btn = document.querySelector('button[data-offpack="tr:bsb"]');
+      return btn && btn.classList.contains('saved');
+    },
+    null,
+    { timeout: 30000 }
+  );
+  assert(true, 'pwa: BSB translation saved for offline');
+
+  // go offline, reload app shell, load an unvisited book/chapter, and switch chapters
+  await ctx.setOffline(true);
+  await p.reload({ waitUntil: 'domcontentloaded' });
+  await p.waitForTimeout(1200);
+  await p.click('.nav button[data-view="read"]');
+  await p.waitForTimeout(800);
+
+  // open Exodus 1 (book index 1, chapter 1 - never visited while online)
+  await p.click('.bk[data-b="1"]');
+  await p.waitForTimeout(300);
+  await p.click('.cp[data-b="1"][data-c="1"]');
+  await p.waitForTimeout(1000);
+  const ex1Head = (await p.textContent('.ch-h')).trim();
+  const ex1Verses = await p.$$('.v');
+  assert(/Exodus\s+1\b/.test(ex1Head) && ex1Verses.length === 22, `pwa offline: Exodus 1 got "${ex1Head}" (${ex1Verses.length} verses)`);
+
+  // switch to Exodus 2 offline via Next button
+  await p.click('#next');
+  await p.waitForTimeout(800);
+  const ex2Head = (await p.textContent('.ch-h')).trim();
+  const ex2Verses = await p.$$('.v');
+  assert(/Exodus\s+2\b/.test(ex2Head) && ex2Verses.length === 25, `pwa offline: Exodus 2 got "${ex2Head}" (${ex2Verses.length} verses)`);
+
+  await ctx.close();
+}
+
 await browser.close();
 
 const failed = checks.filter(c => !c.ok).length;

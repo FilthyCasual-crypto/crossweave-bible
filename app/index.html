@@ -6,11 +6,12 @@
 <meta name="theme-color" content="#FFFEFB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1A1A17" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Crossweave">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <title>Crossweave Bible</title>
 <style>
 :root{
@@ -416,13 +417,41 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
 .pal-res > .pal-sec:first-child{border-top:0;margin-top:0}
 
 /* ============ settings sheet ============ */
-.set{position:fixed;right:12px;top:56px;z-index:80;width:252px;background:var(--sheet);border:1px solid var(--rule);
-  border-radius:5px;box-shadow:var(--sh-3);padding:13px 14px}
+.set{position:fixed;right:12px;top:56px;z-index:80;width:276px;max-height:calc(100vh - 76px);overflow-y:auto;
+  background:var(--sheet);border:1px solid var(--rule);border-radius:5px;box-shadow:var(--sh-3);padding:13px 14px}
 .set h4{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 9px;font-weight:600}
 .set .grp{margin-bottom:15px}
 .set .grp:last-child{margin-bottom:0}
 .set .seg{width:100%}
 .set .seg button{flex:1 1 0;text-align:center}
+.off-grp{border-top:1px solid var(--rule-2);padding-top:13px}
+.off-st{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);margin-bottom:8px}
+.off-dot{width:7px;height:7px;border-radius:50%;background:var(--accent-2);flex:0 0 auto}
+.off-dot.is-off{background:var(--rubric)}
+.off-prog{margin-bottom:8px}
+.off-prog-top{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--ink-2);margin-bottom:4px}
+.off-track{height:4px;border-radius:2px;background:var(--rule-2);overflow:hidden}
+.off-bar{height:100%;width:0;background:var(--rubric);transition:width .15s}
+.off-list{display:flex;flex-direction:column;gap:4px;margin-bottom:9px}
+.off-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0}
+.off-row-l{min-width:0;display:flex;align-items:baseline;gap:5px}
+.off-row-l b{font-weight:600;color:var(--ink)}
+.off-row-l span{font-size:11px;color:var(--muted)}
+.off-btn{font-size:11.5px;padding:3px 9px;border-radius:var(--rd);border:1px solid var(--rule);background:var(--raise);color:var(--ink);white-space:nowrap}
+.off-btn:hover:not(:disabled){border-color:var(--rubric);color:var(--rubric)}
+.off-btn:disabled{opacity:.55;cursor:default}
+.off-btn.saved{border-color:var(--accent-soft);background:var(--accent-soft);color:var(--accent-2)}
+.off-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.off-link{font-size:11.5px;color:var(--muted);padding:2px 4px;text-decoration:underline}
+.off-link:hover{color:var(--rubric)}
+.off-note{font-size:11px;line-height:1.45;color:var(--muted);margin-top:8px}
+.ios-hint{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 22px;padding:12px 14px;
+  background:var(--sheet);border:1px solid var(--rule);border-left:3px solid var(--rubric);border-radius:4px;box-shadow:var(--sh-1)}
+.ios-hint-t{font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.ios-hint-t b{color:var(--ink);font-weight:600}
+.ios-hint-t > b{display:block;margin-bottom:2px;font-size:13px}
+.ios-hint-x{font-size:18px;line-height:1;color:var(--muted);padding:0 4px;flex:0 0 auto}
+.ios-hint-x:hover{color:var(--ink)}
 
 /* ============ mobile tabs ============ */
 .tabs{display:none;flex:0 0 auto;border-top:1px solid var(--rule);background:var(--sheet);
@@ -547,6 +576,14 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
           </div>
           <div class="go">Continue &rarr;</div>
         </button>
+
+        <div class="ios-hint" id="ioshint" hidden>
+          <div class="ios-hint-t">
+            <b>Install on iPhone &amp; iPad</b>
+            <span>In Safari, tap <b>Share</b> then <b>Add to Home Screen</b>. Open Reading Settings to save translations for offline reading.</span>
+          </div>
+          <button class="ios-hint-x" id="ioshintx" aria-label="Dismiss">&times;</button>
+        </div>
 
         <h2 class="sect-h">Five ways in</h2>
         <div class="cards">
@@ -826,6 +863,20 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
       <button data-d="1">Shade verses</button>
     </div>
   </div>
+  <div class="grp off-grp" id="offgrp" hidden>
+    <h4>Offline reading</h4>
+    <div class="off-st"><span class="off-dot" id="offdot"></span><span id="offstx">Online</span></div>
+    <div class="off-prog" id="offprog" hidden>
+      <div class="off-prog-top"><span id="offprogtx">Saving&hellip;</span><button class="off-link" id="offcancel">Cancel</button></div>
+      <div class="off-track"><div class="off-bar" id="offbar"></div></div>
+    </div>
+    <div class="off-list" id="offlist"></div>
+    <div class="off-foot">
+      <button class="off-btn" id="offall">Save all (~39 MB)</button>
+      <button class="off-link" id="offclear">Clear</button>
+    </div>
+    <div class="off-note">Chapters you open cache automatically. On iPhone, Safari may clear unused offline data after a week away.</div>
+  </div>
 </div>
 
 <div class="pal-scrim" id="palscrim" hidden>
@@ -880,7 +931,7 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
   }
   function load(bi){
     if(CACHE[bi]) return Promise.resolve(CACHE[bi]);
-    var pX = XC[bi] ? Promise.resolve(XC[bi]) : jget('data/x/'+bi+'.json').then(function(j){XC[bi]=j;return j});
+    var pX = XC[bi] ? Promise.resolve(XC[bi]) : jget('data/x/'+bi+'.json').then(function(j){XC[bi]=j;return j}).catch(function(){return {}});
     var k = TR+'_'+bi;
     var pT = TC[k] ? Promise.resolve(TC[k]) : jget('data/'+TR+'/'+bi+'.json').then(function(j){TC[k]=j;return j});
     return Promise.all([pT,pX,loadSpans(bi)]).then(function(a){ CACHE[bi]={t:a[0],x:a[1]}; return CACHE[bi]; });
@@ -2685,6 +2736,192 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
     }
   })();
 
+  /* ---------- offline / PWA ---------- */
+  var isNativeApp=!!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  var canSW=!isNativeApp && 'serviceWorker' in navigator && (location.protocol==='https:' || location.protocol==='http:');
+  var swReg=null, offBusy=false, offCancel=false, offPacks={};
+
+  function loadOffPacks(){
+    try{ offPacks=JSON.parse(LS.get('cw.off.packs','{}'))||{}; }catch(e){ offPacks={}; }
+  }
+  function saveOffPacks(){ LS.set('cw.off.packs', JSON.stringify(offPacks)); }
+
+  function swSend(msg){
+    return navigator.serviceWorker.ready.then(function(reg){
+      var w=reg.active || navigator.serviceWorker.controller;
+      if(!w) return Promise.reject(new Error('no active worker'));
+      return new Promise(function(resolve, reject){
+        var ch=new MessageChannel();
+        var done=false;
+        var t=setTimeout(function(){ if(!done){ done=true; reject(new Error('sw timeout')); } }, 30000);
+        ch.port1.onmessage=function(ev){ if(!done){ done=true; clearTimeout(t); resolve(ev.data); } };
+        w.postMessage(msg, [ch.port2]);
+      });
+    });
+  }
+
+  function packUrls(id){
+    var urls=[], i;
+    if(id==='core'){
+      for(i=0;i<66;i++) urls.push('data/x/'+i+'.json');
+      urls.push('data/arcs.json','data/names.json','data/geo/base.json','data/geo/places.json','data/geo/kingdoms.json','data/geo/journeys.json');
+      return urls;
+    }
+    if(id.indexOf('tr:')===0){
+      var tid=id.slice(3);
+      for(i=0;i<66;i++) urls.push('data/'+tid+'/'+i+'.json');
+      for(i=0;i<66;i++) urls.push('data/geo/'+tid+'-'+i+'.json');
+      return urls;
+    }
+    return urls;
+  }
+
+  function renderOffUI(){
+    if(!canSW) return;
+    var online=navigator.onLine!==false;
+    $('offdot').className='off-dot'+(online?'':' is-off');
+    var savedTr=0;
+    for(var i=0;i<TRS.length;i++) if(offPacks['tr:'+TRS[i].id]) savedTr++;
+    var parts=[online?'Online':'Offline'];
+    if(savedTr>0) parts.push(savedTr+' of '+TRS.length+' translations saved');
+    else if(offPacks.core) parts.push('Cross-refs saved');
+    else parts.push('App shell cached');
+    $('offstx').textContent=parts.join(' \u00b7 ');
+
+    var h='';
+    for(var j=0;j<TRS.length;j++){
+      var t=TRS[j], pid='tr:'+t.id, sv=!!offPacks[pid];
+      h+='<div class="off-row"><div class="off-row-l"><b>'+esc(t.short)+'</b><span>~4.5 MB</span></div>'
+        +'<button class="off-btn'+(sv?' saved':'')+'" data-offpack="'+esc(pid)+'"'+(offBusy||sv?' disabled':'')+'>'
+        +(sv?'Saved':'Save')+'</button></div>';
+    }
+    var csv=!!offPacks.core;
+    h+='<div class="off-row"><div class="off-row-l"><b>Cross-refs &amp; Atlas</b><span>~8 MB</span></div>'
+      +'<button class="off-btn'+(csv?' saved':'')+'" data-offpack="core"'+(offBusy||csv?' disabled':'')+'>'
+      +(csv?'Saved':'Save')+'</button></div>';
+    $('offlist').innerHTML=h;
+
+    var allDone=csv && savedTr===TRS.length;
+    $('offall').disabled=offBusy || allDone || !online;
+    $('offall').textContent=allDone?'All saved':'Save all (~39 MB)';
+    $('offclear').disabled=offBusy;
+  }
+
+  function runSavePacks(ids, labels){
+    if(offBusy || !canSW) return;
+    offBusy=true; offCancel=false;
+    $('offprog').hidden=false;
+    $('offbar').style.width='0%';
+    renderOffUI();
+
+    var jobs=[], total=0, done=0, hadFail=false;
+    for(var i=0;i<ids.length;i++){
+      var u=packUrls(ids[i]);
+      jobs.push({id:ids[i], label:labels[i], urls:u});
+      total+=u.length;
+    }
+
+    var ji=0;
+    function nextJob(){
+      if(offCancel || ji>=jobs.length){
+        offBusy=false;
+        $('offprog').hidden=true;
+        renderOffUI();
+        if(hadFail && !offCancel) $('offstx').textContent='Some files could not be saved (check connection)';
+        return;
+      }
+      var job=jobs[ji++], ui=0, jobFailed=false;
+      function nextBatch(){
+        if(offCancel){ nextJob(); return; }
+        if(ui>=job.urls.length){
+          if(!jobFailed){ offPacks[job.id]=true; saveOffPacks(); }
+          nextJob();
+          return;
+        }
+        var batch=job.urls.slice(ui, ui+8);
+        ui+=batch.length;
+        $('offprogtx').textContent='Saving '+job.label+' ('+done+'/'+total+')';
+        swSend({type:'CACHE_BATCH', urls:batch}).then(function(res){
+          done+=batch.length;
+          if(!res || !res.ok){ jobFailed=true; hadFail=true; }
+          $('offbar').style.width=Math.round((done/total)*100)+'%';
+          $('offprogtx').textContent='Saving '+job.label+' ('+done+'/'+total+')';
+          nextBatch();
+        }).catch(function(){
+          done+=batch.length;
+          jobFailed=true; hadFail=true;
+          nextBatch();
+        });
+      }
+      nextBatch();
+    }
+    nextJob();
+  }
+
+  function initOffline(){
+    /* iOS Safari Add-to-Home-Screen hint */
+    if(!isNativeApp && LS.get('cw.ioshint','')!=='1'){
+      var ua=navigator.userAgent||'';
+      var isIOS=/iPad|iPhone|iPod/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+      var isSafari=/Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+      var standalone=!!window.navigator.standalone || !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+      if(isIOS && isSafari && !standalone){
+        $('ioshint').hidden=false;
+        $('ioshintx').addEventListener('click',function(){
+          LS.set('cw.ioshint','1');
+          $('ioshint').hidden=true;
+        });
+      }
+    }
+
+    if(!canSW) return;
+    loadOffPacks();
+    $('offgrp').hidden=false;
+    renderOffUI();
+
+    navigator.serviceWorker.register('sw.js').then(function(reg){
+      swReg=reg;
+      return swSend({type:'GET_STATUS'});
+    }).then(function(st){
+      if(st && st.version){
+        var prevVer=LS.get('cw.off.ver','');
+        if(prevVer && prevVer!==st.version){ offPacks={}; saveOffPacks(); }
+        else if(st.dataCount===0 && Object.keys(offPacks).length>0){ offPacks={}; saveOffPacks(); }
+        LS.set('cw.off.ver', st.version);
+        renderOffUI();
+      }
+    }).catch(function(){});
+
+    window.addEventListener('online', renderOffUI);
+    window.addEventListener('offline', renderOffUI);
+
+    $('offlist').addEventListener('click',function(e){
+      var b=e.target.closest('button[data-offpack]');
+      if(!b || b.disabled) return;
+      var pid=b.dataset.offpack;
+      var lbl=pid==='core'?'Cross-refs & Atlas':pid.slice(3).toUpperCase();
+      runSavePacks([pid],[lbl]);
+    });
+    $('offall').addEventListener('click',function(){
+      var ids=[], labels=[];
+      for(var i=0;i<TRS.length;i++){
+        var pid='tr:'+TRS[i].id;
+        if(!offPacks[pid]){ ids.push(pid); labels.push(TRS[i].short); }
+      }
+      if(!offPacks.core){ ids.push('core'); labels.push('Cross-refs & Atlas'); }
+      if(ids.length) runSavePacks(ids, labels);
+    });
+    $('offcancel').addEventListener('click',function(){ offCancel=true; });
+    $('offclear').addEventListener('click',function(){
+      if(offBusy) return;
+      swSend({type:'CLEAR_DATA'}).then(function(){
+        offPacks={}; saveOffPacks(); renderOffUI();
+      }).catch(function(){
+        offPacks={}; saveOffPacks(); renderOffUI();
+      });
+    });
+  }
+
   /* ---------- boot ---------- */
   applyPrefs();
   $('body').innerHTML='<div class="skel" style="width:92%"></div><div class="skel" style="width:98%"></div>'
@@ -2694,7 +2931,7 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
     IDX=d; BOOKS=d.books; TRS=d.trans||[{id:'bsb',short:'BSB',name:'Berean Standard Bible',note:''}];
     var sv=LS.get('cw.tr',null);
     if(sv){ for(var q=0;q<TRS.length;q++) if(TRS[q].id===sv) TR=sv; }
-    setStat(); buildRail(); bindAtlas(); loadThreads();
+    setStat(); buildRail(); bindAtlas(); loadThreads(); initOffline();
 
     jget('data/geo/places.json').then(function(g){
       PL=g.places;
