@@ -543,6 +543,70 @@ for (const vp of [{ width: 1440, height: 940 }, { width: 1400, height: 920 }]) {
   await p.close();
 }
 
+
+// ---------- pop-out verse note window ----------
+{
+  const p = await page();
+  await p.click('#nav button[data-view="read"]');
+  await p.waitForSelector('#body .v[data-v="1"]');
+
+  // 1. Click verse -> pop-out visible with correct ref; close empty -> no note saved
+  await p.click('#body .v[data-v="1"]');
+  await p.waitForSelector('#npop:not([hidden])');
+  const popRef = await p.textContent('#npop-ref');
+  assert(popRef === 'Genesis 1:1', `npop: expected "Genesis 1:1", got "${popRef}"`);
+  await p.click('#npop-x');
+  await p.waitForSelector('#npop', { state: 'hidden' });
+  const emptyCount = await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('cw.notes') || '{}')).length);
+  assert(emptyCount === 0, `npop: closing empty created ${emptyCount} notes`);
+
+  // 2. Click verse, type note -> marker appears, Esc closes, persists after reload, reopen shows text
+  await p.click('#body .v[data-v="2"]');
+  await p.waitForSelector('#npop:not([hidden])');
+  await p.fill('#npop-ta', 'Pop-out note on verse 2');
+  await p.waitForTimeout(300);
+  const marked2 = await p.$eval('#body .v[data-v="2"]', el => el.classList.contains('noted'));
+  assert(marked2, 'npop: .noted marker did not appear on Genesis 1:2');
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('#npop', { state: 'hidden' });
+  await p.reload({ waitUntil: 'networkidle' });
+  await p.waitForSelector('#body .v[data-v="2"]');
+  const markedAfter = await p.$eval('#body .v[data-v="2"]', el => el.classList.contains('noted'));
+  assert(markedAfter, 'npop: .noted marker did not persist after reload');
+  await p.click('#body .v[data-v="2"]');
+  await p.waitForSelector('#npop:not([hidden])');
+  const reloadedVal = await p.inputValue('#npop-ta');
+  assert(reloadedVal === 'Pop-out note on verse 2', `npop: expected persisted text, got "${reloadedVal}"`);
+  await p.click('#npop-del');
+  await p.click('#npop-x');
+
+  // 3. Toggle setting OFF -> clicking verse does not open pop-out
+  await p.click('#setbtn');
+  await p.waitForSelector('#npopseg');
+  await p.click('#npopseg button[data-np="0"]');
+  await p.click('#body .v[data-v="1"]');
+  await p.waitForTimeout(150);
+  const hiddenWhenOff = await p.evaluate(() => document.getElementById('npop').hidden);
+  assert(hiddenWhenOff, 'npop: pop-out opened even when setting toggled Off');
+  await p.close();
+
+  // 4. Mobile 390px: opens as bottom sheet with zero horizontal scroll
+  const mp = await page({ vp: { width: 390, height: 780 } });
+  await mp.click('#tabs button[data-view="read"]');
+  await mp.waitForSelector('#body .v[data-v="1"]');
+  await mp.click('#body .v[data-v="1"]');
+  await mp.waitForSelector('#npop.on');
+  await mp.waitForTimeout(220);
+  const mobCheck = await mp.evaluate(() => {
+    const r = document.getElementById('npop').getBoundingClientRect();
+    const hScroll = document.documentElement.scrollWidth > document.documentElement.clientWidth;
+    return { width: r.width, bottom: r.bottom, vh: window.innerHeight, hScroll };
+  });
+  assert(!mobCheck.hScroll, 'npop mobile: horizontal scroll at 390px');
+  assert(mobCheck.width >= 380 && Math.abs(mobCheck.bottom - mobCheck.vh) <= 2, `npop mobile: expected bottom sheet, got ${JSON.stringify(mobCheck)}`);
+  await mp.close();
+}
+
 // ---------- dark + mobile ----------
 {
   const p = await page({ dark: true });

@@ -562,6 +562,29 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
 .nt-body{font-size:14px;line-height:1.58;color:var(--ink-2);white-space:pre-wrap;word-break:break-word}
 @media (max-width:560px){ .th-grid{grid-template-columns:1fr} }
 
+
+/* pop-out verse note window */
+.npop{position:fixed;z-index:65;width:296px;max-width:calc(100vw - 24px);background:var(--sheet);
+  border:1px solid var(--rule);border-radius:6px;box-shadow:var(--sh-3);padding:12px 14px;
+  opacity:0;transform:translateX(8px);transition:opacity .16s ease,transform .16s ease}
+.npop.on{opacity:1;transform:none}
+.npop-h{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.npop-ref{font-family:var(--f-scr);font-size:16.5px;font-weight:700;color:var(--rubric);white-space:nowrap}
+.npop-x{font-size:20px;line-height:1;color:var(--muted);padding:2px 6px;border-radius:var(--rd);flex:0 0 auto}
+.npop-x:hover{color:var(--ink);background:var(--rule-2)}
+.npop textarea{width:100%;min-height:92px;resize:vertical;padding:8px 10px;border:1px solid var(--rule);
+  border-radius:var(--rd);background:var(--raise);color:var(--ink);font-family:var(--f-ui);
+  font-size:13.5px;line-height:1.5}
+.npop textarea:focus{outline:none;border-color:var(--rubric-mid);background:var(--sheet)}
+@media (max-width:820px){
+  .npop{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:100%;max-width:100%;
+    border-left:0;border-right:0;border-bottom:0;border-radius:12px 12px 0 0;
+    padding:13px 16px calc(14px + env(safe-area-inset-bottom,0px));
+    transform:translateY(16px)}
+  .npop.on{transform:none}
+  .npop textarea{min-height:74px}
+}
+
 /* ============ command palette ============ */
 .pal-scrim{position:fixed;inset:0;z-index:90;background:rgba(20,18,15,.42);display:flex;
   align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
@@ -1114,6 +1137,15 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
 </div>
 
 <div class="bub" id="bub" hidden></div>
+<div class="npop" id="npop" role="dialog" aria-label="Verse note" hidden>
+  <div class="npop-h">
+    <div class="npop-ref" id="npop-ref">&mdash;</div>
+    <span class="vnote-st" id="npop-st"></span>
+    <button class="vnote-del" id="npop-del" hidden>Delete</button>
+    <button class="npop-x" id="npop-x" aria-label="Close note">&times;</button>
+  </div>
+  <textarea id="npop-ta" placeholder="Write a note on this verse (saved locally)..."></textarea>
+</div>
 
 <div class="set" id="setpanel" hidden>
   <div class="grp">
@@ -1157,6 +1189,13 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
     <div class="seg" id="densseg">
       <button data-d="0" aria-pressed="true">Off</button>
       <button data-d="1">Shade verses</button>
+    </div>
+  </div>
+  <div class="grp">
+    <h4>Open note window when I click a verse</h4>
+    <div class="seg" id="npopseg">
+      <button data-np="1" aria-pressed="true">On</button>
+      <button data-np="0">Off</button>
     </div>
   </div>
 </div>
@@ -1282,7 +1321,7 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
     $('trail').hidden = (v!=='read');
     $('navbtn').hidden = (v!=='read');
     if(v!=='web' && $('tip')) $('tip').classList.remove('on');
-    closeBubble(); $('setpanel').hidden=true;
+    closeBubble(); closeNotePop(); $('setpanel').hidden=true;
     document.body.classList.remove('navopen');
     if(v==='web') loadArcs();
     if(v==='atlas') openAtlasView(opts||{});
@@ -1485,6 +1524,8 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
     var d=LS.get('cw.dens','0');
     document.body.classList.toggle('dens', d==='1');
     mark('densseg','d',d);
+    var np=LS.get('cw.npop','1');
+    mark('npopseg','np',np);
     syncNativeChrome();
   }
   function isDarkNow(){
@@ -1524,6 +1565,7 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
     if(b.dataset.sz!==undefined){ LS.set('cw.fs',b.dataset.sz); applyPrefs(); }
     if(b.dataset.lw!==undefined){ LS.set('cw.lw',b.dataset.lw); applyPrefs(); }
     if(b.dataset.d!==undefined){ LS.set('cw.dens',b.dataset.d); applyPrefs(); }
+    if(b.dataset.np!==undefined){ LS.set('cw.npop',b.dataset.np); applyPrefs(); if(b.dataset.np==='0') closeNotePop(); }
   });
   document.addEventListener('click',function(e){
     if(!e.target.closest('#setpanel') && !e.target.closest('#setbtn')) $('setpanel').hidden=true;
@@ -1755,6 +1797,7 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
     $('next').disabled = (cur.b===65 && cur.c===BOOKS[65].c.length);
     markChaps();
     $('read').scrollTop=0;
+    closeNotePop();
     thMark();
     paintNotes();
     paintSel();
@@ -3725,24 +3768,128 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
     $('vnote-st').textContent=ex?'Saved locally':'';
     $('vnote-del').hidden=!ex;
   }
-  function commitVerseNote(){
+  var npCur=null, npTimer=0;
+  function mirrorVerseUI(key, val){
+    var has=!!String(val||'').trim();
+    if(vnCurKey===key){
+      if($('vnote-ta').value!==val) $('vnote-ta').value=val;
+      $('vnote-st').textContent=has?'Saved locally':'';
+      $('vnote-del').hidden=!has;
+    }
+    if(npCur && npCur.key===key){
+      if($('npop-ta').value!==val) $('npop-ta').value=val;
+      $('npop-st').textContent=has?'Saved locally':'';
+      $('npop-del').hidden=!has;
+    }
+  }
+  function commitVerseNote(srcVal){
     if(!vnCurKey) return;
     var ta=$('vnote-ta'), b=+ta.dataset.b, c=+ta.dataset.c, v=+ta.dataset.v, g=+ta.dataset.g;
+    var val=(srcVal!==undefined)?srcVal:ta.value;
     var lab=BOOKS[b].n+' '+c+':'+v;
-    saveNoteEntry(vnCurKey, {kind:'v', g:g, b:b, c:c, v:v, label:lab}, ta.value);
-    var has=!!ta.value.trim();
-    $('vnote-st').textContent=has?'Saved locally':'';
-    $('vnote-del').hidden=!has;
+    saveNoteEntry(vnCurKey, {kind:'v', g:g, b:b, c:c, v:v, label:lab}, val);
+    mirrorVerseUI(vnCurKey, val);
   }
   $('vnote-ta').addEventListener('input', function(){
+    var val=this.value;
     $('vnote-st').textContent='Saving\u2026';
+    if(npCur && npCur.key===vnCurKey){ $('npop-ta').value=val; $('npop-st').textContent='Saving\u2026'; }
     clearTimeout(vnTimer);
-    vnTimer=setTimeout(commitVerseNote, 220);
+    vnTimer=setTimeout(function(){ commitVerseNote(val); }, 220);
   });
-  $('vnote-ta').addEventListener('blur', function(){ clearTimeout(vnTimer); commitVerseNote(); });
+  $('vnote-ta').addEventListener('blur', function(){ clearTimeout(vnTimer); commitVerseNote(this.value); });
   $('vnote-del').addEventListener('click', function(){
-    $('vnote-ta').value='';
-    clearTimeout(vnTimer); commitVerseNote();
+    clearTimeout(vnTimer); clearTimeout(npTimer);
+    commitVerseNote('');
+  });
+
+  function positionNotePop(vEl){
+    var pop=$('npop'); if(!pop || pop.hidden) return;
+    if(window.innerWidth<=820){
+      if(vEl){
+        var vr=vEl.getBoundingClientRect(), pr=pop.getBoundingClientRect();
+        if(vr.bottom > pr.top - 10){
+          $('read').scrollBy({top: vr.bottom - pr.top + 24, behavior:'smooth'});
+        }
+      }
+      return;
+    }
+    var vw=window.innerWidth, vh=window.innerHeight;
+    var popW=pop.offsetWidth||296, popH=pop.offsetHeight||165;
+    var vr2=vEl?vEl.getBoundingClientRect():{top:120,left:260,right:600};
+    var br=$('body').getBoundingClientRect();
+    var left;
+    if(br.right + 16 + popW <= vw - 12){
+      left = br.right + 16;
+    } else if(br.left - 16 - popW >= 12){
+      left = br.left - 16 - popW;
+    } else {
+      left = Math.max(12, vw - popW - 14);
+    }
+    var top = Math.max(68, Math.min(vh - popH - 14, vr2.top - 10));
+    pop.style.left = Math.round(left)+'px';
+    pop.style.top = Math.round(top)+'px';
+  }
+  function openNotePop(vEl, b, c, v){
+    var g=gidx(b,c,v), key='v:'+g, ex=loadNotesMap()[key];
+    npCur={key:key, b:b, c:c, v:v, g:g, el:vEl};
+    var pop=$('npop');
+    $('npop-ref').textContent=BOOKS[b].n+' '+c+':'+v;
+    $('npop-ta').value=ex?ex.text:'';
+    $('npop-st').textContent=ex?'Saved locally':'';
+    $('npop-del').hidden=!ex;
+    pop.hidden=false;
+    pop.classList.remove('on');
+    positionNotePop(vEl);
+    requestAnimationFrame(function(){
+      if(!pop.hidden) pop.classList.add('on');
+      if(window.innerWidth>820 && !pop.hidden) $('npop-ta').focus();
+    });
+  }
+  function closeNotePop(){
+    var pop=$('npop'); if(!pop || pop.hidden) return;
+    clearTimeout(npTimer);
+    if(npCur){
+      var val=$('npop-ta').value;
+      var ex=loadNotesMap()[npCur.key];
+      if(val.trim() || ex){
+        var lab=BOOKS[npCur.b].n+' '+npCur.c+':'+npCur.v;
+        saveNoteEntry(npCur.key, {kind:'v', g:npCur.g, b:npCur.b, c:npCur.c, v:npCur.v, label:lab}, val);
+        mirrorVerseUI(npCur.key, val);
+      }
+    }
+    npCur=null;
+    pop.classList.remove('on');
+    pop.hidden=true;
+  }
+  $('npop-x').addEventListener('click', closeNotePop);
+  $('npop-ta').addEventListener('input', function(){
+    if(!npCur) return;
+    var val=this.value, snap=npCur;
+    $('npop-st').textContent='Saving\u2026';
+    if(vnCurKey===snap.key){ $('vnote-ta').value=val; $('vnote-st').textContent='Saving\u2026'; }
+    clearTimeout(npTimer);
+    npTimer=setTimeout(function(){
+      var lab=BOOKS[snap.b].n+' '+snap.c+':'+snap.v;
+      saveNoteEntry(snap.key, {kind:'v', g:snap.g, b:snap.b, c:snap.c, v:snap.v, label:lab}, val);
+      mirrorVerseUI(snap.key, val);
+    }, 220);
+  });
+  $('npop-ta').addEventListener('blur', function(){
+    if(!npCur) return;
+    clearTimeout(npTimer);
+    var val=this.value, ex=loadNotesMap()[npCur.key];
+    if(val.trim() || ex){
+      var lab=BOOKS[npCur.b].n+' '+npCur.c+':'+npCur.v;
+      saveNoteEntry(npCur.key, {kind:'v', g:npCur.g, b:npCur.b, c:npCur.c, v:npCur.v, label:lab}, val);
+      mirrorVerseUI(npCur.key, val);
+    }
+  });
+  $('npop-del').addEventListener('click', function(){
+    if(!npCur) return;
+    clearTimeout(npTimer); clearTimeout(vnTimer);
+    saveNoteEntry(npCur.key, {}, '');
+    mirrorVerseUI(npCur.key, '');
   });
   function inlineNoteHTML(id, kind, label, extra){
     var ex=loadNotesMap()[id];
@@ -4180,13 +4327,16 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
   $('body').addEventListener('click',function(e){
     var pl=e.target.closest('.pl');
     if(pl){ e.stopPropagation(); closeBubble(); pl.classList.add('on'); openBubble(pl, pl.dataset.p); return; }
+    if(e.target.closest('a,button')) return;
     var v=e.target.closest('.v'); if(!v) return;
     closeBubble(); select(cur.b,cur.c,+v.dataset.v,true);
+    if(LS.get('cw.npop','1')==='1') openNotePop(v, cur.b, cur.c, +v.dataset.v);
   });
   $('body').addEventListener('keydown',function(e){
     if(e.key!=='Enter'&&e.key!==' ') return;
     var v=e.target.closest('.v'); if(!v) return;
     e.preventDefault(); select(cur.b,cur.c,+v.dataset.v,true);
+    if(LS.get('cw.npop','1')==='1') openNotePop(v, cur.b, cur.c, +v.dataset.v);
   });
   $('read').addEventListener('scroll', closeBubble);
   document.addEventListener('click',function(e){
@@ -4221,9 +4371,10 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
     var typing = e.target.closest('input,textarea,select');
     if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); openPal(); return; }
     if(e.key==='Escape'){
+      if(!$('npop').hidden){ closeNotePop(); return; }
       if(!$('thscrim').hidden){ closeThemeModal(); return; }
       if(!$('palscrim').hidden){ closePal(); return; }
-      closeBubble(); $('setpanel').hidden=true;
+      closeBubble(); closeNotePop(); $('setpanel').hidden=true;
       document.body.classList.remove('navopen');
       if(window.innerWidth<=820) $('refs').hidden=true;
       return;
@@ -4251,6 +4402,7 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
       if(!$('palscrim').hidden){ closePal(); return; }
         if(!$('setpanel').hidden){ $('setpanel').hidden=true; return; }
         if(!$('trmenu').hidden){ closeTrMenu(); return; }
+        if(!$('npop').hidden){ closeNotePop(); return; }
         if(!$('bub').hidden){ closeBubble(); return; }
         if(document.body.classList.contains('navopen')){ document.body.classList.remove('navopen'); return; }
         if(view==='read' && window.innerWidth<=820 && !$('refs').hidden){ $('refs').hidden=true; return; }
