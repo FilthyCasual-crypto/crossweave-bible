@@ -473,6 +473,76 @@ for (const vp of [{ width: 1440, height: 940 }, { width: 1400, height: 920 }]) {
   await p.close();
 }
 
+
+// ---------- larger tabs at 1000px, custom theme, and notes ----------
+{
+  // 1. Narrow desktop (1000px): all nav tabs incl. King David & Notes fit without clipping
+  const p = await page({ vp: { width: 1000, height: 780 } });
+  const navCheck = await p.evaluate(() => {
+    const btns = [...document.querySelectorAll('#nav button')];
+    const header = document.querySelector('.topin').getBoundingClientRect();
+    const ok = btns.every(b => {
+      const r = b.getBoundingClientRect();
+      return r.width > 20 && r.height >= 34 && r.left >= header.left && r.right <= header.right + 1;
+    });
+    const david = btns.find(b => b.dataset.view === 'david');
+    const fs = david ? parseFloat(getComputedStyle(david).fontSize) : 0;
+    return { count: btns.length, ok, hasDavid: !!david, fs };
+  });
+  assert(navCheck.count === 8 && navCheck.hasDavid && navCheck.ok, `tabs 1000px: nav clipped or missing (${JSON.stringify(navCheck)})`);
+  assert(navCheck.fs >= 13, `tabs 1000px: expected larger nav font >=13px, got ${navCheck.fs}`);
+
+  // 2. Custom theme: create, apply, verify CSS var & persistence, then delete
+  await p.click('#setbtn');
+  await p.waitForSelector('#setpanel:not([hidden])');
+  await p.click('#cth-open');
+  await p.waitForSelector('#thscrim:not([hidden])');
+  await p.fill('#cth-name', 'Test Sepia');
+  await p.evaluate(() => {
+    const el = document.getElementById('cth-paper');
+    el.value = '#e8dfc8';
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await p.click('#cth-save');
+  await p.waitForSelector('#thscrim', { state: 'hidden' });
+  const appliedPaper = await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--paper').trim().toLowerCase());
+  assert(appliedPaper === '#e8dfc8', `custom theme: expected --paper #e8dfc8, got ${appliedPaper}`);
+  // Delete custom theme
+  await p.click('#setbtn');
+  await p.click('#cth-open');
+  await p.waitForSelector('#cth-del:not([hidden])');
+  await p.click('#cth-del');
+  await p.click('#thclose');
+  const afterDel = await p.evaluate(() => JSON.parse(localStorage.getItem('cw.cthemes') || '[]').length);
+  assert(afterDel === 0, `custom theme: expected 0 saved themes after delete, got ${afterDel}`);
+
+  // 3. Notes: add note on Genesis 1:1 -> marker appears -> shows in Notes tab -> persists after reload -> delete
+  await p.click('#nav button[data-view="read"]');
+  await p.waitForSelector('#body .v[data-v="1"]');
+  await p.click('#body .v[data-v="1"]');
+  await p.waitForSelector('#vnote:not([hidden])');
+  await p.fill('#vnote-ta', 'In the beginning study note');
+  await p.dispatchEvent('#vnote-ta', 'blur');
+  await p.waitForTimeout(100);
+  const hasMarker = await p.$eval('#body .v[data-v="1"]', el => el.classList.contains('noted'));
+  assert(hasMarker, 'notes: .noted marker did not appear on Genesis 1:1');
+  await p.click('#nav button[data-view="notes"]');
+  await p.waitForSelector('#v-notes:not([hidden])');
+  const ntText = await p.textContent('#nt-list');
+  assert(ntText && ntText.includes('In the beginning study note'), 'notes: saved note not listed in Notes tab');
+  // Reload and verify persistence
+  await p.reload({ waitUntil: 'networkidle' });
+  await p.waitForSelector('#v-notes:not([hidden])');
+  const ntTextAfter = await p.textContent('#nt-list');
+  assert(ntTextAfter && ntTextAfter.includes('In the beginning study note'), 'notes: note did not persist across reload');
+  // Delete note
+  await p.click('#nt-list .nt-del');
+  await p.waitForTimeout(100);
+  const ntCountAfter = await p.textContent('#nt-count');
+  assert(ntCountAfter && ntCountAfter.startsWith('0 '), `notes: expected 0 notes after delete, got "${ntCountAfter}"`);
+  await p.close();
+}
+
 // ---------- dark + mobile ----------
 {
   const p = await page({ dark: true });

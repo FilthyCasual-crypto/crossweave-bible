@@ -15,6 +15,7 @@ cross-references.
 | King David | 9-era chronological timeline (48 events, 102 passages) + interactive 3D lineage (172 people, Adam to Jesus) |
 | Translations | 7, all public domain: BSB, KJV, ASV, Young's Literal, Darby, Webster, Bible in Basic English |
 | Search | Every word of every translation, phrases in quotes, ranked rarest first |
+| Custom themes & notes | Built-in Light/Dark/System + custom theme editor (with contrast check & JSON export/import), and offline personal notes (JSON/Markdown export) |
 
 Everything is static. No backend, no accounts, no database, nothing to pay for — which is
 what makes "free" structurally true rather than aspirational.
