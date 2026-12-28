@@ -385,6 +385,53 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
 .nxr-x{font-family:var(--f-scr);font-size:16px;line-height:1.58;color:var(--ink-2);display:block}
 .nhi{background:var(--sel);color:var(--ink);padding:0 2px;border-radius:2px}
 
+/* ============ king david chronology ============ */
+.dv-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.dv-toggle{font-size:12px;color:var(--muted);border:1px solid var(--rule);border-radius:var(--rd);
+  padding:5px 10px;background:var(--sheet);transition:all .12s}
+.dv-toggle:hover{border-color:var(--rubric-mid);color:var(--rubric)}
+.dv-eras{display:flex;flex-direction:column;gap:12px}
+.dv-era{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--rd);overflow:hidden;box-shadow:var(--sh-1)}
+.dv-era-h{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px 18px;transition:background .12s}
+.dv-era-h:hover{background:var(--raise)}
+.dv-era-m{flex:1 1 auto;min-width:0}
+.dv-era-t{font-family:var(--f-scr);font-size:19px;font-weight:700;color:var(--ink);line-height:1.2}
+.dv-era-s{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-2);margin-top:4px}
+.dv-era-d{font-family:var(--f-scr);font-size:15px;line-height:1.48;color:var(--ink-2);margin-top:5px}
+.dv-era-ct{font-size:11px;color:var(--muted);white-space:nowrap;flex:0 0 auto}
+.dv-chev{width:16px;height:16px;color:var(--muted);flex:0 0 auto;transition:transform .15s}
+.dv-era-h[aria-expanded="true"] .dv-chev{transform:rotate(180deg);color:var(--rubric)}
+.dv-ev-list{border-top:1px solid var(--rule-2);padding:4px 0}
+.dv-ev{display:flex;align-items:flex-start;gap:13px;width:100%;text-align:left;padding:12px 18px;
+  border-bottom:1px solid var(--rule-2);transition:background .1s}
+.dv-ev:last-child{border-bottom:0}
+.dv-ev:hover{background:var(--rubric-soft)}
+.dv-num{font-family:var(--f-ui);font-size:10.5px;font-weight:600;color:var(--rubric);
+  background:var(--rubric-soft);border:1px solid var(--rubric-mid);border-radius:var(--rd);
+  padding:2px 6px;margin-top:3px;flex:0 0 auto;min-width:28px;text-align:center}
+.dv-ev-b{flex:1 1 auto;min-width:0}
+.dv-ev-t{font-family:var(--f-scr);font-size:17px;font-weight:600;color:var(--ink);line-height:1.25}
+.dv-ev-s{font-family:var(--f-scr);font-size:15px;line-height:1.48;color:var(--ink-2);margin-top:3px}
+.dv-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.dv-tag{font-family:var(--f-ui);font-size:10.5px;color:var(--muted);background:var(--raise);
+  border:1px solid var(--rule-2);border-radius:var(--rd);padding:2px 7px;line-height:1.3}
+.dv-tag.ps{color:var(--rubric);background:var(--rubric-soft);border-color:var(--rubric-mid)}
+.dv-tag.x{color:var(--accent-2);border-color:var(--rule)}
+.dv-navrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.dv-step{display:flex;gap:6px}
+.dv-step button{font-size:12px;color:var(--ink-2);border:1px solid var(--rule);border-radius:var(--rd);
+  padding:5px 10px;background:var(--sheet);transition:all .12s}
+.dv-step button:hover:not(:disabled){border-color:var(--rubric-mid);color:var(--rubric)}
+.dv-step button:disabled{opacity:.38;cursor:default}
+.dv-note{margin-top:14px;padding:11px 14px;background:var(--raise);border-left:2px solid var(--accent-2);
+  border-radius:0 var(--rd) var(--rd) 0;font-size:13px;line-height:1.52;color:var(--ink-2)}
+.dv-note b{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent-2);display:block;margin-bottom:3px}
+.dv-rtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.dv-rkind{font-family:var(--f-ui);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.dv-rkind.ps{color:var(--rubric)}
+.dv-rkind.x{color:var(--accent-2)}
+.dv-rnote{font-family:var(--f-ui);font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+
 /* ============ command palette ============ */
 .pal-scrim{position:fixed;inset:0;z-index:90;background:rgba(20,18,15,.42);display:flex;
   align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
@@ -498,6 +545,7 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
         <button data-view="atlas">Atlas</button>
         <button data-view="places">Places</button>
         <button data-view="names">Names</button>
+        <button data-view="david">King David</button>
       </nav>
       <div class="spacer"></div>
       <button class="sbtn" id="searchbtn">
@@ -548,7 +596,7 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
           <div class="go">Continue &rarr;</div>
         </button>
 
-        <h2 class="sect-h">Five ways in</h2>
+        <h2 class="sect-h">Six ways in</h2>
         <div class="cards">
           <button class="card" data-go="read">
             <div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -589,6 +637,14 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
             <p>Every named person, group and being in the KJV, with all scripture references
             and clickable family lineage.</p>
             <div class="meta">3,147 names &middot; KJV</div>
+          </button>
+          <button class="card" data-go="david">
+            <div class="ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 15l1.5-8 4 4L10 5l1.5 6 4-4L17 15z"/><path d="M3 17h14"/></svg></div>
+            <h3>King David</h3>
+            <p>David&rsquo;s entire life in chronological order, weaving 1&ndash;2 Samuel, 1 Kings,
+            1 Chronicles, and the Psalms tied to each event.</p>
+            <div class="meta">9 eras &middot; 48 events &middot; 102 passages</div>
           </button>
         </div>
 
@@ -774,6 +830,45 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
         </div>
       </div>
     </section>
+    <!-- ========== KING DAVID ========== -->
+    <section class="view plview" id="v-david" hidden>
+      <div class="pv">
+        <div id="dv-list">
+          <h2>King David, in order</h2>
+          <p class="lede">The entire life of David, son of Jesse, arranged chronologically from his
+          anointing in Bethlehem to his burial in the City of David. Select any era to expand its
+          events, then select an event to open its hyperlinked passages across Samuel, Kings,
+          Chronicles, and the Psalms.</p>
+          <div class="pv-ctl">
+            <div class="fld">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+              <input id="dq" type="text" placeholder="Filter events, Psalms, places, or books" autocomplete="off">
+            </div>
+            <div class="seg" id="dkind">
+              <button data-k="" aria-pressed="true">All</button>
+              <button data-k="ps" aria-pressed="false">With Psalms</button>
+              <button data-k="x" aria-pressed="false">Chronicles</button>
+            </div>
+          </div>
+          <div class="dv-bar">
+            <div class="pcount" id="dcount" style="margin-bottom:0">&mdash;</div>
+            <button class="dv-toggle" id="dvexp">Expand all eras</button>
+          </div>
+          <div class="dv-eras" id="dv-eras"></div>
+        </div>
+        <div id="dv-detail" hidden>
+          <div class="dv-navrow">
+            <button class="nd-back" id="dvback" style="margin-bottom:0">&larr; All events</button>
+            <div class="dv-step">
+              <button id="dvprev">&larr; Previous</button>
+              <button id="dvnext">Next &rarr;</button>
+            </div>
+          </div>
+          <div id="dvbody"></div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <nav class="tabs" id="tabs">
@@ -789,6 +884,8 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 18s6-5.2 6-9.5A6 6 0 004 8.5C4 12.8 10 18 10 18z"/><circle cx="10" cy="8.5" r="2"/></svg>Places</button>
     <button data-view="names" aria-label="Names">
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="6.5" r="3.2"/><path d="M4 17c.5-3.2 2.8-5 6-5s5.5 1.8 6 5"/></svg>Names</button>
+    <button data-view="david" aria-label="King David">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 15l1.5-8 4 4L10 5l1.5 6 4-4L17 15z"/><path d="M3 17h14"/></svg>David</button>
   </nav>
 </div>
 
@@ -899,7 +996,7 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
   }
 
   /* ---------- router ---------- */
-  var VIEWS=['home','read','web','atlas','places','names'];
+  var VIEWS=['home','read','web','atlas','places','names','david'];
   function setView(v, opts){
     if(VIEWS.indexOf(v)<0) v='read';
     view=v;
@@ -921,6 +1018,7 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
     if(v==='atlas') openAtlasView(opts||{});
     if(v==='places') initPlaces();
     if(v==='names') initNames(opts||{});
+    if(v==='david') initDavid(opts||{});
     if(v==='home') refreshHome();
   }
   function navClick(e){
@@ -967,6 +1065,7 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
     LS.set('cw.tr',id);
     setStat();
     load(cur.b).then(function(d){ render(d); if(cur.v) showRefs(cur.b,cur.c,cur.v); });
+    if(curDavidIdx>=0) renderDavidRefs();
   }
   function closeTrMenu(){ $('trmenu').hidden=true; $('trbtn').setAttribute('aria-expanded','false') }
   function openTrMenu(){
@@ -2282,6 +2381,212 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
     });
   }
 
+
+  /* ================= king david chronology ================= */
+  var DV=null, dvPromise=null, dvInit=false, dvFlat=[], dvOpen={}, dvKind='', curDavidIdx=-1, dvDetailGen=0;
+  var DV_KIND_LAB={p:'Primary narrative', x:'1 Chronicles parallel', ps:'Psalm', c:'Cross-reference'};
+  function loadDavid(){
+    if(DV) return Promise.resolve(DV);
+    if(!dvPromise){
+      dvPromise=jget('data/david.json').then(function(d){
+        DV=d; dvFlat=[];
+        var seq=0;
+        for(var i=0;i<d.eras.length;i++){
+          var era=d.eras[i];
+          if(i===0) dvOpen[era.id]=true;
+          for(var j=0;j<era.events.length;j++){
+            seq++;
+            dvFlat.push({idx:seq-1, num:seq, era:era, ev:era.events[j]});
+          }
+        }
+        return DV;
+      });
+    }
+    return dvPromise;
+  }
+  function initDavid(opts){
+    if(!dvInit){
+      dvInit=true;
+      $('dq').addEventListener('input', function(){ renderDavidList(); });
+      $('dkind').addEventListener('click', function(e){
+        var b=e.target.closest('button'); if(!b) return;
+        dvKind=b.dataset.k;
+        var bs=this.querySelectorAll('button');
+        for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed', bs[i]===b?'true':'false');
+        renderDavidList();
+      });
+      $('dvexp').addEventListener('click', function(){
+        if(!DV) return;
+        var allOpen=true;
+        for(var i=0;i<DV.eras.length;i++) if(!dvOpen[DV.eras[i].id]) allOpen=false;
+        for(var j=0;j<DV.eras.length;j++) dvOpen[DV.eras[j].id]=!allOpen;
+        renderDavidList();
+      });
+      $('dv-eras').addEventListener('click', function(e){
+        var evBtn=e.target.closest('.dv-ev');
+        if(evBtn){ openDavidEvent(+evBtn.dataset.di); return; }
+        var hBtn=e.target.closest('.dv-era-h');
+        if(hBtn){
+          var eid=hBtn.dataset.era;
+          dvOpen[eid]=!dvOpen[eid];
+          renderDavidList();
+        }
+      });
+      $('dvback').addEventListener('click', function(){
+        curDavidIdx=-1; $('dv-detail').hidden=true; $('dv-list').hidden=false;
+      });
+      $('dvprev').addEventListener('click', function(){
+        if(curDavidIdx>0) openDavidEvent(curDavidIdx-1);
+      });
+      $('dvnext').addEventListener('click', function(){
+        if(curDavidIdx>=0 && curDavidIdx<dvFlat.length-1) openDavidEvent(curDavidIdx+1);
+      });
+      $('dvbody').addEventListener('click', function(e){
+        var plChip=e.target.closest('.lchip[data-pid]');
+        if(plChip){ setView('atlas', {place:plChip.dataset.pid}); return; }
+        var xr=e.target.closest('.nxr[data-b]');
+        if(xr){ go(+xr.dataset.b, +xr.dataset.c, +xr.dataset.v, true); return; }
+      });
+    }
+    if(!DV){
+      $('dv-eras').innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+    }
+    loadDavid().then(function(){
+      if(opts && opts.event!==undefined){ openDavidEvent(opts.event); }
+      else if(curDavidIdx>=0){ $('dv-list').hidden=true; $('dv-detail').hidden=false; renderDavidRefs(); }
+      else { $('dv-detail').hidden=true; $('dv-list').hidden=false; renderDavidList(); }
+    });
+  }
+  function davidMatches(item, q){
+    var ev=item.ev, era=item.era;
+    if(dvKind){
+      var hasK=false;
+      for(var r=0;r<ev.refs.length;r++) if(ev.refs[r].k===dvKind){ hasK=true; break; }
+      if(!hasK) return false;
+    }
+    if(!q) return true;
+    if(ev.t.toLowerCase().indexOf(q)>=0 || ev.s.toLowerCase().indexOf(q)>=0) return true;
+    if(era.n.toLowerCase().indexOf(q)>=0 || era.span.toLowerCase().indexOf(q)>=0) return true;
+    if(ev.note && ev.note.toLowerCase().indexOf(q)>=0) return true;
+    for(var i=0;i<ev.refs.length;i++){
+      var rf=ev.refs[i];
+      if(rf.l.toLowerCase().indexOf(q)>=0 || (rf.n && rf.n.toLowerCase().indexOf(q)>=0)) return true;
+    }
+    if(ev.p && PL){
+      for(var j=0;j<ev.p.length;j++){
+        var pl=PL[ev.p[j]];
+        if(pl && pl.n.toLowerCase().indexOf(q)>=0) return true;
+      }
+    }
+    return false;
+  }
+  function renderDavidList(){
+    if(!DV) return;
+    var q=$('dq').value.trim().toLowerCase(), filtering=!!(q || dvKind);
+    var totalShown=0, erasShown=0, h='', allOpen=true;
+    for(var i=0;i<DV.eras.length;i++){
+      var era=DV.eras[i], items=[];
+      for(var j=0;j<dvFlat.length;j++){
+        if(dvFlat[j].era===era && davidMatches(dvFlat[j], q)) items.push(dvFlat[j]);
+      }
+      if(!items.length) continue;
+      erasShown++; totalShown+=items.length;
+      var expanded = filtering ? true : !!dvOpen[era.id];
+      if(!dvOpen[era.id]) allOpen=false;
+      h+='<div class="dv-era">';
+      h+='<button class="dv-era-h" data-era="'+esc(era.id)+'" aria-expanded="'+(expanded?'true':'false')+'">';
+      h+='<div class="dv-era-m"><div class="dv-era-t">'+esc(era.n)+'</div>';
+      h+='<div class="dv-era-s">'+esc(era.span)+'</div>';
+      h+='<div class="dv-era-d">'+esc(era.d)+'</div></div>';
+      h+='<span class="dv-era-ct">'+items.length+' event'+(items.length===1?'':'s')+'</span>';
+      h+='<svg class="dv-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg>';
+      h+='</button>';
+      if(expanded){
+        h+='<div class="dv-ev-list">';
+        for(var k=0;k<items.length;k++){
+          var it=items[k], ev=it.ev;
+          var numStr=(it.num<10?'0':'')+it.num;
+          h+='<button class="dv-ev" data-di="'+it.idx+'">';
+          h+='<span class="dv-num">'+numStr+'</span>';
+          h+='<div class="dv-ev-b"><div class="dv-ev-t">'+esc(ev.t)+'</div>';
+          h+='<div class="dv-ev-s">'+esc(ev.s)+'</div>';
+          h+='<div class="dv-tags">';
+          for(var r=0;r<ev.refs.length;r++){
+            var rf=ev.refs[r], cls='dv-tag'+(rf.k==='ps'?' ps':(rf.k==='x'?' x':''));
+            h+='<span class="'+cls+'">'+esc(rf.l)+'</span>';
+          }
+          h+='</div></div></button>';
+        }
+        h+='</div>';
+      }
+      h+='</div>';
+    }
+    $('dcount').textContent=totalShown+' event'+(totalShown===1?'':'s')+' across '+erasShown+' era'+(erasShown===1?'':'s');
+    $('dvexp').textContent=allOpen?'Collapse all eras':'Expand all eras';
+    $('dvexp').hidden=filtering;
+    $('dv-eras').innerHTML=h || '<div class="empty">No events in David\u2019s life match that filter.</div>';
+  }
+  function openDavidEvent(idx){
+    if(!DV || idx<0 || idx>=dvFlat.length) return;
+    curDavidIdx=idx;
+    var it=dvFlat[idx], ev=it.ev, era=it.era;
+    $('dv-list').hidden=true; $('dv-detail').hidden=false;
+    $('dvprev').disabled=(idx<=0);
+    $('dvnext').disabled=(idx>=dvFlat.length-1);
+    var h='<div class="nd-head">';
+    h+='<div class="nd-meta"><span>'+esc(era.n)+'</span><span>Event '+it.num+' of '+dvFlat.length+'</span><span>'+ev.refs.length+' passage'+(ev.refs.length===1?'':'s')+'</span></div>';
+    h+='<h2 style="margin-top:6px">'+esc(ev.t)+'</h2>';
+    h+='<p class="nd-sum">'+esc(ev.s)+'</p>';
+    if(ev.note){
+      h+='<div class="dv-note"><b>Chronological note</b>'+esc(ev.note)+'</div>';
+    }
+    h+='</div>';
+    if(ev.p && ev.p.length && PL){
+      var chips='';
+      for(var pi=0;pi<ev.p.length;pi++){
+        var pl=PL[ev.p[pi]];
+        if(pl) chips+='<button class="lchip" data-pid="'+esc(ev.p[pi])+'">'+esc(pl.n)+'<small>Atlas</small></button>';
+      }
+      if(chips) h+='<div class="lin-box"><h3>Places in this event</h3><div class="lin-chips">'+chips+'</div></div>';
+    }
+    h+='<div class="nr-head"><h3>Hyperlinked passages (<span id="dvrtr">'+esc(trMeta().short)+'</span>)</h3></div>';
+    h+='<div class="nr-list" id="dvrlist"></div>';
+    $('dvbody').innerHTML=h;
+    $('v-david').scrollTop=0;
+    renderDavidRefs();
+  }
+  function renderDavidRefs(){
+    if(curDavidIdx<0 || !DV || !dvFlat[curDavidIdx]) return;
+    var ev=dvFlat[curDavidIdx].ev, gen=++dvDetailGen, tr=TR, h='', need={};
+    if($('dvrtr')) $('dvrtr').textContent=trMeta().short;
+    for(var i=0;i<ev.refs.length;i++){
+      var rf=ev.refs[i];
+      need[rf.b]=1;
+      var cached=TC[tr+'_'+rf.b];
+      var tx=cached?((cached[rf.c-1]||[])[rf.v-1]||''):'';
+      var kcls='dv-rkind'+(rf.k==='ps'?' ps':(rf.k==='x'?' x':''));
+      h+='<button class="nxr" data-b="'+rf.b+'" data-c="'+rf.c+'" data-v="'+rf.v+'">';
+      h+='<div class="dv-rtop"><span class="nxr-r">'+esc(rf.l)+'</span><span class="'+kcls+'">'+esc(DV_KIND_LAB[rf.k]||rf.k)+'</span></div>';
+      if(rf.n) h+='<span class="dv-rnote">'+esc(rf.n)+'</span>';
+      h+='<span class="nxr-x" data-dr="'+i+'">'+(tx?esc(tx):'\u2026')+'</span></button>';
+    }
+    $('dvrlist').innerHTML=h;
+    var bks=Object.keys(need);
+    bks.forEach(function(bi){
+      if(TC[tr+'_'+bi]) return;
+      loadText(+bi).then(function(bookData){
+        if(gen!==dvDetailGen || curDavidIdx<0 || tr!==TR) return;
+        var curEv=dvFlat[curDavidIdx].ev, slots=$('dvrlist').querySelectorAll('[data-dr]');
+        for(var k=0;k<slots.length;k++){
+          var rf2=curEv.refs[+slots[k].dataset.dr];
+          if(!rf2 || rf2.b!==+bi) continue;
+          var tx2=(bookData[rf2.c-1]||[])[rf2.v-1]||'';
+          if(tx2) slots[k].textContent=tx2;
+        }
+      });
+    });
+  }
+
   /* ================= command palette ================= */
   var palSel=0, palItems=[], palBase=[], palVerse=[], palNote='', palTimer=0, palSeq=0;
   function openPal(){
@@ -2670,6 +2975,7 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
         if(document.body.classList.contains('navopen')){ document.body.classList.remove('navopen'); return; }
         if(view==='read' && window.innerWidth<=820 && !$('refs').hidden){ $('refs').hidden=true; return; }
         if(view==='names' && !$('nm-detail').hidden){ $('nback').click(); return; }
+        if(view==='david' && !$('dv-detail').hidden){ $('dvback').click(); return; }
         if(view==='atlas' && !$('atback').hidden){ $('atback').click(); return; }
         if(view!=='read' && view!=='home'){ setView('read'); return; }
         if(pl.App.exitApp) pl.App.exitApp();

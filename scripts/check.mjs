@@ -395,6 +395,41 @@ for (const vp of [{ width: 1440, height: 940 }, { width: 1400, height: 920 }]) {
   await p.close();
 }
 
+
+// ---------- king david chronology ----------
+{
+  const p = await page();
+  await p.click('#nav button[data-view="david"]');
+  await p.waitForSelector('.dv-era-h');
+  const eraCount = await p.$$eval('.dv-era', e => e.length);
+  assert(eraCount === 9, `david: expected 9 eras, got ${eraCount}`);
+  const dcount = await p.textContent('#dcount');
+  assert(dcount.includes('48 events'), `david: unexpected count "${dcount}"`);
+  if (SHOTS) await p.screenshot({ path: '.shots/david.png' });
+
+  // Filter to an event with a Psalm superscription and open it
+  await p.fill('#dq', 'Bathsheba');
+  await p.waitForTimeout(150);
+  const filteredEvs = await p.$$eval('.dv-ev', e => e.length);
+  assert(filteredEvs >= 2, `david: expected >=2 events for "Bathsheba", got ${filteredEvs}`);
+  await p.click('.dv-ev:has-text("Nathan")');
+  await p.waitForSelector('#dv-detail:not([hidden])');
+  await p.waitForFunction((ell) => {
+    const xs = [...document.querySelectorAll('#dvrlist .nxr-x')];
+    return xs.length >= 2 && xs.every(el => el.textContent.trim().length > 10 && !el.textContent.includes(ell));
+  }, '\u2026');
+  const refLabels = await p.$$eval('#dvrlist .nxr-r', e => e.map(x => x.textContent));
+  assert(refLabels.some(l => l.includes('Psalms 51')), `david: expected Psalms 51 in refs, got ${refLabels.join(', ')}`);
+
+  // Click the Psalm 51 hyperlink and verify reader opens at Psalms 51:1
+  await p.click('#dvrlist .nxr:has-text("Psalms 51")');
+  await p.waitForSelector('#v-read:not([hidden])');
+  await p.waitForFunction(() => document.querySelector('#chh').textContent === 'Psalms 51');
+  const selV = await p.$eval('.v.on', el => el.dataset.v);
+  assert(selV === '1', `david: expected verse 1 selected in Psalms 51, got ${selV}`);
+  await p.close();
+}
+
 // ---------- dark + mobile ----------
 {
   const p = await page({ dark: true });

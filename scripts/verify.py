@@ -181,6 +181,30 @@ if check(os.path.exists(_np), "missing data/names.json - run build/names.py"):
             for ri in nm.get(rk, []):
                 check(0 <= ri < len(names_list), f"name {ni}: {rk} index {ri} out of range")
 
+
+# King David chronology
+david_path = os.path.join(APP, 'data', 'david.json')
+check(os.path.exists(david_path), 'missing data/david.json')
+david_events = 0
+if os.path.exists(david_path):
+    dv = json.load(open(david_path, encoding='utf-8'))
+    check(isinstance(dv.get('eras'), list) and len(dv['eras']) >= 5, 'david.json missing eras')
+    for era in dv.get('eras', []):
+        for ev in era.get('events', []):
+            david_events += 1
+            check(ev.get('refs'), f"david.json event {ev.get('id')} has no refs")
+            for r in ev.get('refs', []):
+                bi, ch, vs, ve = r['b'], r['c'], r['v'], r['e']
+                check(0 <= bi < len(books), f"david.json bad book {bi} in {ev.get('id')}")
+                if 0 <= bi < len(books):
+                    ch_counts = books[bi]['c']
+                    check(1 <= ch <= len(ch_counts), f"david.json bad chapter {r.get('l')}")
+                    if 1 <= ch <= len(ch_counts):
+                        clen = ch_counts[ch - 1]
+                        check(1 <= vs <= ve <= clen, f"david.json bad verse range {r.get('l')} (max {clen})")
+            for pid in ev.get('p', []):
+                check(pid in places, f"david.json unknown place {pid} in {ev.get('id')}")
+
 # the ASCII rule - see CLAUDE.md invariant 2
 html = open(os.path.join(APP, 'index.html'), encoding='utf-8').read()
 bad = sorted({c for c in html if ord(c) > 127})
@@ -215,4 +239,4 @@ if fails:
     sys.exit(1)
 
 print(f"ok  {len(books)} books  {idx['totalVerses']:,} verses  {edges:,} cross-references  "
-      f"{len(places):,} places  {len(names_list):,} names  {len(jr)} journeys  {len(idx['trans'])} translations  ASCII clean")
+      f"{len(places):,} places  {len(names_list):,} names  {len(jr)} journeys  {david_events} david events  {len(idx['trans'])} translations  ASCII clean")

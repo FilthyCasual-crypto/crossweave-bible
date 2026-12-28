@@ -1,0 +1,1511 @@
+{
+  "title": "King David",
+  "subtitle": "The life of David, son of Jesse, in chronological order",
+  "eras": [
+    {
+      "id": "shepherd",
+      "n": "1. Shepherd & Anointing",
+      "span": "Bethlehem & Valley of Elah",
+      "d": "From the line of Judah through Boaz and Jesse to Samuel's secret anointing of the youngest son and the defeat of Goliath.",
+      "events": [
+        {
+          "id": "ancestry",
+          "t": "Ancestry & family in Bethlehem",
+          "s": "David is born as the youngest son of Jesse of Bethlehem in the line of Judah, Boaz, and Obed.",
+          "refs": [
+            {
+              "k": "c",
+              "b": 7,
+              "c": 4,
+              "v": 17,
+              "e": 22,
+              "l": "Ruth 4:17–22",
+              "n": "Lineage from Perez and Boaz to Jesse and David"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 2,
+              "v": 13,
+              "e": 17,
+              "l": "1 Chronicles 2:13–17",
+              "n": "Jesse's sons and daughters"
+            }
+          ],
+          "p": [
+            "a112427"
+          ],
+          "note": "1 Samuel 16:10-11 and 17:12 speak of eight sons of Jesse; 1 Chronicles 2:13-15 lists seven."
+        },
+        {
+          "id": "anointed",
+          "t": "Samuel anoints David at Bethlehem",
+          "s": "Rejected Saul is bypassed as the LORD sends Samuel to Bethlehem to anoint Jesse's youngest son, and the Spirit rushes upon David.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 16,
+              "v": 1,
+              "e": 13,
+              "l": "1 Samuel 16:1–13",
+              "n": "Samuel anoints David in the presence of his brothers"
+            }
+          ],
+          "p": [
+            "a112427"
+          ]
+        },
+        {
+          "id": "harp-court",
+          "t": "David plays the harp in Saul's court",
+          "s": "David enters Saul's service as his armor-bearer and musician, soothing the king's distressing spirit with his harp.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 16,
+              "v": 14,
+              "e": 23,
+              "l": "1 Samuel 16:14–23",
+              "n": "David summoned to play for Saul"
+            }
+          ],
+          "p": [
+            "ac24f5f"
+          ],
+          "note": "Readers have long noted the tension between 1 Samuel 16:14-23 (David already serving Saul) and 1 Samuel 17:55-58 (Saul asking Abner whose son David is); the narrative may group thematic episodes rather than strict sequence."
+        },
+        {
+          "id": "goliath",
+          "t": "David defeats Goliath",
+          "s": "In the Valley of Elah, David refuses Saul's armor and brings down the Philistine champion with a sling and a stone.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 17,
+              "v": 1,
+              "e": 58,
+              "l": "1 Samuel 17:1–58",
+              "n": "The battle in the Valley of Elah"
+            }
+          ],
+          "p": [
+            "ab183f8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sauls-court",
+      "n": "2. Saul's Court & Growing Jealousy",
+      "span": "Gibeah & Ramah",
+      "d": "Covenant friendship with Jonathan, marriage to Michal, and Saul's escalating attempts to kill David.",
+      "events": [
+        {
+          "id": "jonathan-michal",
+          "t": "Covenant with Jonathan & marriage to Michal",
+          "s": "Jonathan binds himself to David in covenant, Israel's women sing of David's ten thousands, and Saul grows jealous even as David marries Michal.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 18,
+              "v": 1,
+              "e": 30,
+              "l": "1 Samuel 18:1–30",
+              "n": "Jonathan's covenant, Saul's spear, and David's marriage to Michal"
+            }
+          ],
+          "p": [
+            "ac24f5f"
+          ]
+        },
+        {
+          "id": "michal-escape",
+          "t": "Saul sends men to David's house; Michal helps him flee",
+          "s": "After Saul again tries to pin David to the wall, Michal lowers David through a window and deceives Saul's guards.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 19,
+              "v": 1,
+              "e": 17,
+              "l": "1 Samuel 19:1–17",
+              "n": "Jonathan intercedes; Michal lowers David through the window"
+            },
+            {
+              "k": "ps",
+              "b": 18,
+              "c": 59,
+              "v": 1,
+              "e": 17,
+              "l": "Psalms 59:1–17",
+              "n": "Superscription: when Saul sent men to watch David's house in order to kill him"
+            }
+          ],
+          "p": [
+            "ac24f5f"
+          ]
+        },
+        {
+          "id": "ramah-samuel",
+          "t": "Flight to Samuel at Ramah",
+          "s": "David flees to Samuel at Naioth in Ramah, where the Spirit of God overtakes Saul's messengers and Saul himself.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 19,
+              "v": 18,
+              "e": 24,
+              "l": "1 Samuel 19:18–24",
+              "n": "David with Samuel at Naioth in Ramah"
+            }
+          ],
+          "p": [
+            "a6d57ed",
+            "ae1c9ea"
+          ]
+        },
+        {
+          "id": "jonathan-farewell",
+          "t": "Jonathan's covenant & farewell in the field",
+          "s": "Using the prearranged signal of arrows, Jonathan confirms Saul's deadly intent and parts from David in tears.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 20,
+              "v": 1,
+              "e": 42,
+              "l": "1 Samuel 20:1–42",
+              "n": "The New Moon test, arrows in the field, and sworn covenant"
+            }
+          ],
+          "p": [
+            "ac24f5f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fugitive",
+      "n": "3. The Fugitive Years",
+      "span": "Judah, Philistia & Moab",
+      "d": "Years on the run from Saul across Nob, Gath, Adullam, the wilderness of Judah, and Ziklag until Saul's death on Mount Gilboa.",
+      "events": [
+        {
+          "id": "nob-bread",
+          "t": "Consecrated bread & Goliath's sword at Nob",
+          "s": "Fleeing without provisions, David receives consecrated bread and Goliath's sword from Ahimelech the priest while Doeg watches.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 21,
+              "v": 1,
+              "e": 9,
+              "l": "1 Samuel 21:1–9",
+              "n": "Ahimelech gives David the bread of the Presence and Goliath's sword"
+            }
+          ],
+          "p": [
+            "afdda14"
+          ]
+        },
+        {
+          "id": "gath-madness",
+          "t": "Feigned madness before Achish in Gath",
+          "s": "Recognized by the Philistines in Gath, David pretends to be insane at the city gates until King Achish drives him away.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 21,
+              "v": 10,
+              "e": 15,
+              "l": "1 Samuel 21:10–15",
+              "n": "David flees to Achish king of Gath"
+            },
+            {
+              "k": "ps",
+              "b": 18,
+              "c": 56,
+              "v": 1,
+              "e": 13,
+              "l": "Psalms 56:1–13",
+              "n": "Superscription: when the Philistines seized him in Gath"
+            },
+            {
+              "k": "ps",
+              "b": 18,
+              "c": 34,
+              "v": 1,
+              "e": 22,
+              "l": "Psalms 34:1–22",
+              "n": "Superscription: when he pretended to be insane before Abimelech"
+            }
+          ],
+          "p": [
+            "a18873f"
+          ],
+          "note": "Psalm 34's superscription uses the title/name Abimelech for the Philistine king named Achish in 1 Samuel 21."
+        },
+        {
+          "id": "adullam",
+          "t": "Cave of Adullam & refuge for his parents in Moab",
+          "s": "Four hundred distressed and indebted men gather to David at the cave of Adullam, and he entrusts his parents to the king of Moab.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 22,
+              "v": 1,
+              "e": 5,
+              "l": "1 Samuel 22:1–5",
+              "n": "The cave of Adullam, Mizpah of Moab, and Gad's warning"
+            },
+            {
+              "k": "ps",
+              "b": 18,
+              "c": 57,
+              "v": 1,
+              "e": 11,
+              "l": "Psalms 57:1–11",
+              "n": "Superscription: when he fled from Saul into the cave"
+            },
+            {
+              "k": "ps",
+              "b": 18,
+              "c": 142,
+              "v": 1,
+              "e": 7,
+              "l": "Psalms 142:1–7",
+              "n": "Superscription: when he was in the cave"
+            }
+          ],
+          "p": [
+            "af82614",
+            "aa0b1d6"
+          ],
+          "note": "Psalms 57 and 142 refer simply to 'the cave,' which could point either to Adullam (1 Samuel 22:1) or En-gedi (1 Samuel 24:3)."
+        },
+        {
+          "id": "doeg-nob",
+          "t": "Doeg's report & the slaughter of the priests at Nob",
+          "s": "After Doeg the Edomite informs Saul, eighty-five priests at Nob are killed and only Abiathar escapes to join David.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 22,
+              "v": 6,
+              "e": 23,
+              "l": "1 Samuel 22:6–23",
+              "n": "Saul's purge at Nob and Abiathar's escape"
+            },
+            {
+              "k": "ps",
+              "b": 18,
+              "c": 52,
+              "v": 1,
+              "e": 9,
+              "l": "Psalms 52:1–9",
+              "n": "Superscription: after Doeg the Edomite told Saul that David went to Ahimelech"
+            }
+          ],
+          "p": [
+            "afdda14"
+          ]
+        },
+        {
+          "id": "keilah-ziph",
+          "t": "Rescue of Keilah & betrayal by the Ziphites",
+          "s": "David delivers Keilah from the Philistines, meets Jonathan one last time at Horesh, and narrowly escapes Saul after the Ziphites betray him.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 23,
+              "v": 1,
+              "e": 29,
+              "l": "1 Samuel 23:1–29",
+              "n": "Keilah, Jonathan at Horesh, the Ziphites, and Rock of Escape"
+            },
+            {
+              "k": "ps",
+              "b": 18,
+              "c": 54,
+              "v": 1,
+              "e": 7,
+              "l": "Psalms 54:1–7",
+              "n": "Superscription: when the Ziphites told Saul, 'Is David not hiding among us?'"
+            },
+            {
+              "k": "ps",
+              "b": 18,
+              "c": 63,
+              "v": 1,
+              "e": 11,
+              "l": "Psalms 63:1–11",
+              "n": "Superscription: when he was in the Wilderness of Judah"
+            }
+          ],
+          "p": [
+            "ad9df93",
+            "a9b852f",
+            "a51df0e"
+          ],
+          "note": "Psalm 63 ('in the Wilderness of Judah') fits either David's fugitive years in Judah (1 Samuel 23-24) or his later flight from Absalom (2 Samuel 15-16)."
+        },
+        {
+          "id": "engedi",
+          "t": "David spares Saul's life in the cave at En-gedi",
+          "s": "Rather than strike the LORD's anointed, David cuts only the corner of Saul's robe and proves his loyalty outside the cave.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 24,
+              "v": 1,
+              "e": 22,
+              "l": "1 Samuel 24:1–22",
+              "n": "David spares Saul at En-gedi"
+            }
+          ],
+          "p": [
+            "a51df0e"
+          ]
+        },
+        {
+          "id": "nabal-abigail",
+          "t": "Samuel's death; Nabal & Abigail at Carmel",
+          "s": "After Samuel dies, Abigail's wisdom keeps David from shedding blood over Nabal's insult; after Nabal's death, David marries Abigail.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 25,
+              "v": 1,
+              "e": 44,
+              "l": "1 Samuel 25:1–44",
+              "n": "Death of Samuel, Nabal's refusal, and Abigail's intervention"
+            }
+          ],
+          "p": [
+            "a053f15",
+            "a6845b1"
+          ]
+        },
+        {
+          "id": "hachilah",
+          "t": "David spares Saul a second time at Hachilah",
+          "s": "Betrayed again by the Ziphites, David sneaks into Saul's sleeping camp with Abishai and takes only Saul's spear and water jug.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 26,
+              "v": 1,
+              "e": 25,
+              "l": "1 Samuel 26:1–25",
+              "n": "Saul's spear and jug taken at the hill of Hachilah"
+            }
+          ],
+          "p": [
+            "a9b852f"
+          ]
+        },
+        {
+          "id": "ziklag-settlement",
+          "t": "Service under Achish & settlement at Ziklag",
+          "s": "David takes his six hundred men into Philistine territory, receives Ziklag from Achish, and lives there a year and four months.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 27,
+              "v": 1,
+              "e": 12,
+              "l": "1 Samuel 27:1–12",
+              "n": "David receives Ziklag and dwells in Philistine territory (1 Sam 27:7)"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 12,
+              "v": 1,
+              "e": 22,
+              "l": "1 Chronicles 12:1–22",
+              "n": "Warriors from Benjamin, Gad, and Manasseh who join David at Ziklag"
+            }
+          ],
+          "p": [
+            "a18873f",
+            "a0ed7ff"
+          ]
+        },
+        {
+          "id": "ziklag-rescue",
+          "t": "Dismissed from the Philistine army & rescue of Ziklag",
+          "s": "Philistine commanders refuse to let David march against Israel; returning to find Ziklag burned by Amalekites, David pursues and recovers all.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 29,
+              "v": 1,
+              "e": 11,
+              "l": "1 Samuel 29:1–11",
+              "n": "Philistine rulers send David back from Aphek"
+            },
+            {
+              "k": "p",
+              "b": 8,
+              "c": 30,
+              "v": 1,
+              "e": 31,
+              "l": "1 Samuel 30:1–31",
+              "n": "Pursuit of the Amalekites and recovery of captives and plunder"
+            }
+          ],
+          "p": [
+            "a0ed7ff"
+          ]
+        },
+        {
+          "id": "gilboa-lament",
+          "t": "Deaths of Saul and Jonathan on Mount Gilboa",
+          "s": "Saul and his sons fall in battle against the Philistines; David executes the Amalekite messenger and composes his lament, the Song of the Bow.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 8,
+              "c": 31,
+              "v": 1,
+              "e": 13,
+              "l": "1 Samuel 31:1–13",
+              "n": "The battle of Mount Gilboa and deaths of Saul and Jonathan"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 10,
+              "v": 1,
+              "e": 14,
+              "l": "1 Chronicles 10:1–14",
+              "n": "Chronicles account of Saul's death"
+            },
+            {
+              "k": "p",
+              "b": 9,
+              "c": 1,
+              "v": 1,
+              "e": 27,
+              "l": "2 Samuel 1:1–27",
+              "n": "News reaches David at Ziklag; his lament over Saul and Jonathan"
+            }
+          ],
+          "p": [
+            "acf57c5",
+            "a0ed7ff"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hebron",
+      "n": "4. King over Judah at Hebron",
+      "span": "Hebron (age 30; 7 years and 6 months)",
+      "d": "David is anointed king over Judah at thirty years old and reigns in Hebron through a long civil war with the house of Saul.",
+      "events": [
+        {
+          "id": "anointed-judah",
+          "t": "Anointed king of Judah at Hebron",
+          "s": "Inquiring of the LORD, David moves to Hebron, where the men of Judah anoint him king over the house of Judah.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 2,
+              "v": 1,
+              "e": 7,
+              "l": "2 Samuel 2:1–7",
+              "n": "David anointed at Hebron and blesses Jabesh-gilead"
+            },
+            {
+              "k": "c",
+              "b": 9,
+              "c": 5,
+              "v": 4,
+              "e": 5,
+              "l": "2 Samuel 5:4–5",
+              "n": "Age 30 at accession; 7 years and 6 months reigning in Hebron"
+            }
+          ],
+          "p": [
+            "a85151a"
+          ]
+        },
+        {
+          "id": "civil-war",
+          "t": "Civil war with the house of Saul",
+          "s": "Abner installs Ish-bosheth at Mahanaim; fighting breaks out at the pool of Gibeon, and six sons are born to David in Hebron.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 2,
+              "v": 8,
+              "e": 32,
+              "l": "2 Samuel 2:8–32",
+              "n": "Ish-bosheth made king; battle at Gibeon and death of Asahel"
+            },
+            {
+              "k": "p",
+              "b": 9,
+              "c": 3,
+              "v": 1,
+              "e": 5,
+              "l": "2 Samuel 3:1–5",
+              "n": "David's house grows stronger; sons born in Hebron"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 3,
+              "v": 1,
+              "e": 4,
+              "l": "1 Chronicles 3:1–4",
+              "n": "List of David's six sons born in Hebron"
+            }
+          ],
+          "p": [
+            "a85151a",
+            "aede336",
+            "ae5bfe9"
+          ]
+        },
+        {
+          "id": "abner-ishbosheth",
+          "t": "Abner's defection, murder & death of Ish-bosheth",
+          "s": "Abner negotiates to bring all Israel to David, Joab murders Abner in revenge, and David executes the assassins of Ish-bosheth.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 3,
+              "v": 6,
+              "e": 39,
+              "l": "2 Samuel 3:6–39",
+              "n": "Abner's covenant with David, Joab's murder of Abner, and David's lament"
+            },
+            {
+              "k": "p",
+              "b": 9,
+              "c": 4,
+              "v": 1,
+              "e": 12,
+              "l": "2 Samuel 4:1–12",
+              "n": "Assassination of Ish-bosheth and David's judgment on his killers"
+            }
+          ],
+          "p": [
+            "a85151a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jerusalem",
+      "n": "5. King over All Israel in Jerusalem",
+      "span": "Jerusalem (33 years over all Israel and Judah)",
+      "d": "Unification of the twelve tribes, capture of Zion, arrival of the Ark, the Davidic Covenant, and decisive military victories.",
+      "events": [
+        {
+          "id": "anointed-israel",
+          "t": "Anointed king over all Israel",
+          "s": "All the tribes of Israel gather at Hebron to make a covenant with David and anoint him king over the entire nation.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 5,
+              "v": 1,
+              "e": 5,
+              "l": "2 Samuel 5:1–5",
+              "n": "All Israel anoints David king; summary of his 40-year reign"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 11,
+              "v": 1,
+              "e": 3,
+              "l": "1 Chronicles 11:1–3",
+              "n": "Elders of Israel anoint David at Hebron"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 12,
+              "v": 23,
+              "e": 40,
+              "l": "1 Chronicles 12:23–40",
+              "n": "Numbers of armed men from every tribe gathered at Hebron"
+            }
+          ],
+          "p": [
+            "a85151a"
+          ]
+        },
+        {
+          "id": "capture-jerusalem",
+          "t": "Capture of Jerusalem (Zion) & palace built",
+          "s": "David takes the fortress of Zion from the Jebusites, names it the City of David, and builds his cedar palace with Hiram's help.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 5,
+              "v": 6,
+              "e": 16,
+              "l": "2 Samuel 5:6–16",
+              "n": "Conquest of Zion, Hiram's palace builders, and sons born in Jerusalem"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 11,
+              "v": 4,
+              "e": 9,
+              "l": "1 Chronicles 11:4–9",
+              "n": "Joab leads the assault on Jebus (Jerusalem)"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 14,
+              "v": 1,
+              "e": 7,
+              "l": "1 Chronicles 14:1–7",
+              "n": "Hiram's envoys and David's household in Jerusalem"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 3,
+              "v": 5,
+              "e": 9,
+              "l": "1 Chronicles 3:5–9",
+              "n": "Sons born to David in Jerusalem"
+            }
+          ],
+          "p": [
+            "a15257a",
+            "a403c45",
+            "a84f426"
+          ]
+        },
+        {
+          "id": "rephaim",
+          "t": "Philistines defeated in the Valley of Rephaim",
+          "s": "Inquiring of the LORD twice, David breaks through the Philistines at Baal-perazim and drives them from Geba to Gezer.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 5,
+              "v": 17,
+              "e": 25,
+              "l": "2 Samuel 5:17–25",
+              "n": "Two victories in the Valley of Rephaim"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 14,
+              "v": 8,
+              "e": 17,
+              "l": "1 Chronicles 14:8–17",
+              "n": "Chronicles account of Baal-perazim and the balsam trees"
+            }
+          ],
+          "p": [
+            "a7559e6",
+            "a6bf059"
+          ]
+        },
+        {
+          "id": "ark-uzzah",
+          "t": "First attempt to move the Ark; Uzzah struck down",
+          "s": "Moving the Ark on a new cart from Kiriath-jearim ends in tragedy when Uzzah touches it; the Ark stays three months with Obed-edom.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 6,
+              "v": 1,
+              "e": 11,
+              "l": "2 Samuel 6:1–11",
+              "n": "Perez-uzzah and the house of Obed-edom"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 13,
+              "v": 1,
+              "e": 14,
+              "l": "1 Chronicles 13:1–14",
+              "n": "David consults the assembly and fetches the Ark from Kiriath-jearim"
+            }
+          ],
+          "p": [
+            "a9bba61",
+            "ae67841"
+          ]
+        },
+        {
+          "id": "ark-jerusalem",
+          "t": "The Ark brought into Jerusalem with rejoicing",
+          "s": "Carried by the Levites according to the law, the Ark enters the City of David with music, sacrifice, and David dancing before the LORD.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 6,
+              "v": 12,
+              "e": 23,
+              "l": "2 Samuel 6:12–23",
+              "n": "David dances before the Ark; Michal's contempt"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 15,
+              "v": 1,
+              "e": 29,
+              "l": "1 Chronicles 15:1–29",
+              "n": "Levites consecrated to carry the Ark into Jerusalem"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 16,
+              "v": 1,
+              "e": 43,
+              "l": "1 Chronicles 16:1–43",
+              "n": "The Ark placed in the tent and David's psalm of thanksgiving"
+            },
+            {
+              "k": "ps",
+              "b": 18,
+              "c": 105,
+              "v": 1,
+              "e": 15,
+              "l": "Psalms 105:1–15",
+              "n": "Quoted directly in David's song of thanksgiving (1 Chr 16:8-22)"
+            },
+            {
+              "k": "ps",
+              "b": 18,
+              "c": 96,
+              "v": 1,
+              "e": 13,
+              "l": "Psalms 96:1–13",
+              "n": "Quoted directly in David's song of thanksgiving (1 Chr 16:23-33)"
+            },
+            {
+              "k": "ps",
+              "b": 18,
+              "c": 30,
+              "v": 1,
+              "e": 12,
+              "l": "Psalms 30:1–12",
+              "n": "Superscription: A song for the dedication of the house/temple. Of David"
+            }
+          ],
+          "p": [
+            "a15257a",
+            "a84f426"
+          ],
+          "note": "1 Chronicles 16:8-36 weaves together Psalm 105:1-15, Psalm 96:1-13, and Psalm 106:1,47-48. Psalm 30's superscription ('dedication of the house') is linked by various readers to David's palace or the future temple site."
+        },
+        {
+          "id": "davidic-covenant",
+          "t": "The Davidic Covenant",
+          "s": "David desires to build a house for the LORD; through Nathan, God promises instead to establish David's house, kingdom, and throne forever.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 7,
+              "v": 1,
+              "e": 29,
+              "l": "2 Samuel 7:1–29",
+              "n": "God's covenant promise through Nathan and David's prayer"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 17,
+              "v": 1,
+              "e": 27,
+              "l": "1 Chronicles 17:1–27",
+              "n": "Chronicles account of the Davidic Covenant"
+            }
+          ],
+          "p": [
+            "a15257a"
+          ]
+        },
+        {
+          "id": "victories",
+          "t": "Military victories over surrounding nations",
+          "s": "David subdues the Philistines, Moab, Zobah, Aram-Damascus, and Edom, dedicating captured gold and bronze to the LORD.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 8,
+              "v": 1,
+              "e": 18,
+              "l": "2 Samuel 8:1–18",
+              "n": "Summary of David's campaigns and royal officials"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 18,
+              "v": 1,
+              "e": 17,
+              "l": "1 Chronicles 18:1–17",
+              "n": "Chronicles summary of David's victories and officials"
+            },
+            {
+              "k": "ps",
+              "b": 18,
+              "c": 60,
+              "v": 1,
+              "e": 12,
+              "l": "Psalms 60:1–12",
+              "n": "Superscription: when he fought Aram-naharaim and Aram-zobah, and Joab struck Edom in the Valley of Salt"
+            }
+          ],
+          "p": [
+            "aa0b1d6",
+            "a4aa78a",
+            "a69c1d4",
+            "a2735ff",
+            "af936bd"
+          ]
+        },
+        {
+          "id": "mephibosheth",
+          "t": "Kindness to Mephibosheth, son of Jonathan",
+          "s": "Remembering his covenant with Jonathan, David restores Saul's land to Mephibosheth and welcomes him to eat always at the king's table.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 9,
+              "v": 1,
+              "e": 13,
+              "l": "2 Samuel 9:1–13",
+              "n": "David shows covenant kindness to Mephibosheth"
+            }
+          ],
+          "p": [
+            "a15257a"
+          ]
+        },
+        {
+          "id": "ammon-aram-war",
+          "t": "War with Ammon and Aram",
+          "s": "After Hanun king of Ammon humiliates David's envoys, Joab and David defeat the combined armies of Ammon and the Arameans.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 10,
+              "v": 1,
+              "e": 19,
+              "l": "2 Samuel 10:1–19",
+              "n": "Humiliation of David's envoys and defeat of Ammon and Aram"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 19,
+              "v": 1,
+              "e": 19,
+              "l": "1 Chronicles 19:1–19",
+              "n": "Chronicles account of the Ammonite-Aramean war"
+            }
+          ],
+          "p": [
+            "ae067b5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bathsheba",
+      "n": "6. Bathsheba, Repentance & Family Tragedy",
+      "span": "Jerusalem & Rabbah",
+      "d": "David's sin with Bathsheba and Uriah, Nathan's confrontation, deep repentance, and the sword entering David's own house.",
+      "events": [
+        {
+          "id": "bathsheba-uriah",
+          "t": "Sin with Bathsheba & murder of Uriah",
+          "s": "Remaining in Jerusalem during the siege of Rabbah, David commits adultery with Bathsheba and arranges for Uriah the Hittite to die in battle.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 11,
+              "v": 1,
+              "e": 27,
+              "l": "2 Samuel 11:1–27",
+              "n": "Bathsheba, Uriah's loyalty, and Joab's fatal order at Rabbah"
+            }
+          ],
+          "p": [
+            "a15257a",
+            "ae067b5"
+          ]
+        },
+        {
+          "id": "nathan-repentance",
+          "t": "Nathan's rebuke, David's repentance & birth of Solomon",
+          "s": "Confronted by Nathan's parable of the ewe lamb, David confesses his sin; the first child dies, and Bathsheba later bears Solomon.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 12,
+              "v": 1,
+              "e": 25,
+              "l": "2 Samuel 12:1–25",
+              "n": "Nathan's parable, David's confession, grief, and birth of Solomon"
+            },
+            {
+              "k": "ps",
+              "b": 18,
+              "c": 51,
+              "v": 1,
+              "e": 19,
+              "l": "Psalms 51:1–19",
+              "n": "Superscription: when Nathan the prophet came to him after his adultery with Bathsheba"
+            }
+          ],
+          "p": [
+            "a15257a"
+          ]
+        },
+        {
+          "id": "capture-rabbah",
+          "t": "Capture of Rabbah",
+          "s": "Joab takes the royal city of Rabbah and summons David to complete the conquest and claim the Ammonite crown.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 12,
+              "v": 26,
+              "e": 31,
+              "l": "2 Samuel 12:26–31",
+              "n": "David captures Rabbah of the Ammonites"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 20,
+              "v": 1,
+              "e": 3,
+              "l": "1 Chronicles 20:1–3",
+              "n": "Chronicles account of the fall of Rabbah"
+            }
+          ],
+          "p": [
+            "ae067b5"
+          ]
+        },
+        {
+          "id": "amnon-tamar-absalom",
+          "t": "Amnon, Tamar & Absalom's exile and return",
+          "s": "Amnon violates his sister Tamar; two years later Absalom kills Amnon, flees to Geshur for three years, and is eventually brought back by Joab.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 13,
+              "v": 1,
+              "e": 39,
+              "l": "2 Samuel 13:1–39",
+              "n": "Amnon and Tamar; Absalom's revenge and three-year exile in Geshur"
+            },
+            {
+              "k": "p",
+              "b": 9,
+              "c": 14,
+              "v": 1,
+              "e": 33,
+              "l": "2 Samuel 14:1–33",
+              "n": "The wise woman of Tekoa and Absalom's uneasy return to Jerusalem"
+            }
+          ],
+          "p": [
+            "a15257a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "absalom",
+      "n": "7. Absalom's Revolt & Return to the Throne",
+      "span": "Jerusalem, Jordan & Mahanaim",
+      "d": "Absalom's coup drives David weeping across the Mount of Olives until the decisive battle east of the Jordan and Sheba's aftermath.",
+      "events": [
+        {
+          "id": "absalom-flight",
+          "t": "Absalom's conspiracy & David's flight from Jerusalem",
+          "s": "Absalom steals the hearts of Israel and declares himself king in Hebron; David flees barefoot across the Kidron and Mount of Olives while Shimei curses him.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 15,
+              "v": 1,
+              "e": 37,
+              "l": "2 Samuel 15:1–37",
+              "n": "Absalom's conspiracy at Hebron and David's departure from Jerusalem"
+            },
+            {
+              "k": "p",
+              "b": 9,
+              "c": 16,
+              "v": 1,
+              "e": 23,
+              "l": "2 Samuel 16:1–23",
+              "n": "Ziba, Shimei's curses at Bahurim, and Absalom entering Jerusalem"
+            },
+            {
+              "k": "ps",
+              "b": 18,
+              "c": 3,
+              "v": 1,
+              "e": 8,
+              "l": "Psalms 3:1–8",
+              "n": "Superscription: when he fled from his son Absalom"
+            }
+          ],
+          "p": [
+            "a85151a",
+            "a553110",
+            "ac2c4c5",
+            "a9ed5a4"
+          ]
+        },
+        {
+          "id": "ahithophel-mahanaim",
+          "t": "Counsel of Ahithophel defeated; crossing to Mahanaim",
+          "s": "Hushai's counter-advice buys David time to cross the Jordan by night; Ahithophel takes his own life, and allies provision David at Mahanaim.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 17,
+              "v": 1,
+              "e": 29,
+              "l": "2 Samuel 17:1–29",
+              "n": "Hushai foils Ahithophel; David crosses the Jordan to Mahanaim"
+            }
+          ],
+          "p": [
+            "ae686c9",
+            "ae5bfe9"
+          ]
+        },
+        {
+          "id": "absalom-death",
+          "t": "Battle in the Forest of Ephraim & death of Absalom",
+          "s": "David's forces defeat Absalom's army; against David's orders, Joab kills Absalom, and the king weeps bitterly over his son.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 18,
+              "v": 1,
+              "e": 33,
+              "l": "2 Samuel 18:1–33",
+              "n": "The battle, Joab's strike, and David's grief over Absalom"
+            }
+          ],
+          "p": [
+            "ae5bfe9"
+          ]
+        },
+        {
+          "id": "david-return",
+          "t": "David's return to Jerusalem",
+          "s": "Rebuked by Joab, David resumes leadership, shows mercy to Shimei, honors Barzillai, and crosses back over the Jordan amid tension between Judah and Israel.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 19,
+              "v": 1,
+              "e": 43,
+              "l": "2 Samuel 19:1–43",
+              "n": "Joab's rebuke, Shimei pardoned, Mephibosheth, Barzillai, and the crossing"
+            }
+          ],
+          "p": [
+            "ae686c9",
+            "a15257a"
+          ]
+        },
+        {
+          "id": "sheba-rebellion",
+          "t": "Sheba's rebellion crushed at Abel-beth-maacah",
+          "s": "Sheba son of Bichri leads a northern breakaway; Joab murders Amasa and besieges Abel-beth-maacah until a wise woman ends the revolt.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 20,
+              "v": 1,
+              "e": 26,
+              "l": "2 Samuel 20:1–26",
+              "n": "Sheba's revolt, Amasa's death, and the wise woman of Abel-beth-maacah"
+            }
+          ],
+          "p": [
+            "a15257a",
+            "abffcaa"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "later-reign",
+      "n": "8. Later Reign, Appendix & Temple Preparations",
+      "span": "2 Samuel 21-24 Appendix & 1 Chronicles 21-27",
+      "d": "The thematic closing chapters of 2 Samuel alongside David's census, purchase of the temple site, and organization of Israel's worship.",
+      "events": [
+        {
+          "id": "gibeonite-famine",
+          "t": "Three-year famine & the Gibeonites",
+          "s": "Seeking the cause of a three-year famine, David makes atonement for Saul's breach of Israel's oath to the Gibeonites and buries the bones of Saul and Jonathan.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 21,
+              "v": 1,
+              "e": 14,
+              "l": "2 Samuel 21:1–14",
+              "n": "The famine, Rizpah's vigil, and burial of Saul and Jonathan"
+            }
+          ],
+          "p": [
+            "aede336"
+          ],
+          "note": "2 Samuel 21-24 is arranged as a thematic appendix rather than strict chronological order; this famine likely occurred earlier in David's reign."
+        },
+        {
+          "id": "mighty-men",
+          "t": "Philistine giants & David's mighty men",
+          "s": "David's warriors strike down four descendants of Rapha in Gath, and the deeds of the Three and the Thirty are recorded.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 21,
+              "v": 15,
+              "e": 22,
+              "l": "2 Samuel 21:15–22",
+              "n": "Four Philistine giants defeated by David's men"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 20,
+              "v": 4,
+              "e": 8,
+              "l": "1 Chronicles 20:4–8",
+              "n": "Chronicles account of the Philistine giants"
+            },
+            {
+              "k": "p",
+              "b": 9,
+              "c": 23,
+              "v": 8,
+              "e": 39,
+              "l": "2 Samuel 23:8–39",
+              "n": "The roster and exploits of David's mighty men"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 11,
+              "v": 10,
+              "e": 47,
+              "l": "1 Chronicles 11:10–47",
+              "n": "Chronicles roster of David's mighty men"
+            }
+          ],
+          "p": [
+            "a18873f"
+          ],
+          "note": "Part of the 2 Samuel 21-24 appendix; these exploits span David's career (Uriah the Hittite appears in 2 Samuel 23:39)."
+        },
+        {
+          "id": "song-last-words",
+          "t": "David's song of deliverance & last words",
+          "s": "David praises the LORD for delivering him from Saul and all his enemies, followed by his final poetic oracle on righteous rule.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 22,
+              "v": 1,
+              "e": 51,
+              "l": "2 Samuel 22:1–51",
+              "n": "David's song of deliverance"
+            },
+            {
+              "k": "ps",
+              "b": 18,
+              "c": 18,
+              "v": 1,
+              "e": 50,
+              "l": "Psalms 18:1–50",
+              "n": "Parallel to 2 Samuel 22; superscription: when the LORD delivered him from all his enemies and from Saul"
+            },
+            {
+              "k": "p",
+              "b": 9,
+              "c": 23,
+              "v": 1,
+              "e": 7,
+              "l": "2 Samuel 23:1–7",
+              "n": "The last words of David son of Jesse"
+            }
+          ],
+          "note": "2 Samuel 22 / Psalm 18 looks back over David's whole deliverance from Saul and his enemies; 2 Samuel 23:1-7 preserves his final oracle."
+        },
+        {
+          "id": "census-threshing-floor",
+          "t": "The census, plague & altar on Araunah's threshing floor",
+          "s": "David's numbering of Israel brings a three-day plague; at the threshing floor of Araunah (Ornan), David buys the site, builds an altar, and the plague stops.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 9,
+              "c": 24,
+              "v": 1,
+              "e": 25,
+              "l": "2 Samuel 24:1–25",
+              "n": "The census, Gad's three choices, and Araunah's threshing floor"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 21,
+              "v": 1,
+              "e": 30,
+              "l": "1 Chronicles 21:1–30",
+              "n": "Chronicles account of the census and Ornan's threshing floor"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 22,
+              "v": 1,
+              "e": 1,
+              "l": "1 Chronicles 22:1",
+              "n": "David declares the site to be the house of the LORD God"
+            }
+          ],
+          "p": [
+            "a15257a"
+          ],
+          "note": "Part of the 2 Samuel 21-24 appendix; 1 Chronicles 22:1 explicitly links this threshing floor to the site of Solomon's temple."
+        },
+        {
+          "id": "temple-preparations",
+          "t": "Temple preparations & organization of Israel's worship",
+          "s": "Though forbidden to build the temple himself, David gathers vast materials and organizes the Levites, priests, musicians, gatekeepers, and military divisions.",
+          "refs": [
+            {
+              "k": "x",
+              "b": 12,
+              "c": 22,
+              "v": 2,
+              "e": 19,
+              "l": "1 Chronicles 22:2–19",
+              "n": "Materials gathered and private charge to Solomon and the leaders"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 23,
+              "v": 1,
+              "e": 32,
+              "l": "1 Chronicles 23:1–32",
+              "n": "Divisions and duties of the Levites"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 24,
+              "v": 1,
+              "e": 31,
+              "l": "1 Chronicles 24:1–31",
+              "n": "Twenty-four divisions of the priests"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 25,
+              "v": 1,
+              "e": 31,
+              "l": "1 Chronicles 25:1–31",
+              "n": "Temple musicians and singers"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 26,
+              "v": 1,
+              "e": 32,
+              "l": "1 Chronicles 26:1–32",
+              "n": "Gatekeepers, treasurers, and officials"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 27,
+              "v": 1,
+              "e": 34,
+              "l": "1 Chronicles 27:1–34",
+              "n": "Monthly military divisions and royal stewards"
+            }
+          ],
+          "p": [
+            "a15257a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "succession",
+      "n": "9. Succession & Death",
+      "span": "Jerusalem (end of 40-year reign)",
+      "d": "Adonijah's bid for the throne, Solomon's anointing at Gihon, David's public prayer and final charge, and his burial in the City of David.",
+      "events": [
+        {
+          "id": "solomon-anointed",
+          "t": "Adonijah's bid & Solomon anointed king at Gihon",
+          "s": "In David's old age, Adonijah exalts himself as king; prompted by Nathan and Bathsheba, David has Zadok and Nathan anoint Solomon at the spring of Gihon.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 10,
+              "c": 1,
+              "v": 1,
+              "e": 53,
+              "l": "1 Kings 1:1–53",
+              "n": "Adonijah's feast, Nathan and Bathsheba, and Solomon anointed at Gihon"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 23,
+              "v": 1,
+              "e": 1,
+              "l": "1 Chronicles 23:1",
+              "n": "When David was old and full of years, he made Solomon king"
+            }
+          ],
+          "p": [
+            "a15257a",
+            "a2a303c"
+          ]
+        },
+        {
+          "id": "public-charge",
+          "t": "David's public charge to Israel & prayer of thanksgiving",
+          "s": "Before the assembled leaders of Israel, David hands Solomon the plans for the temple, gives freely from his own treasury, and blesses the LORD.",
+          "refs": [
+            {
+              "k": "x",
+              "b": 12,
+              "c": 28,
+              "v": 1,
+              "e": 21,
+              "l": "1 Chronicles 28:1–21",
+              "n": "David's assembly address and temple plans given to Solomon"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 29,
+              "v": 1,
+              "e": 25,
+              "l": "1 Chronicles 29:1–25",
+              "n": "Offerings for the temple, David's prayer, and Solomon's second anointing"
+            },
+            {
+              "k": "ps",
+              "b": 18,
+              "c": 72,
+              "v": 20,
+              "e": 20,
+              "l": "Psalms 72:20",
+              "n": "Closing note of Book II of Psalms: 'Thus conclude the prayers of David son of Jesse'"
+            }
+          ],
+          "p": [
+            "a15257a"
+          ]
+        },
+        {
+          "id": "death",
+          "t": "Final charge to Solomon & death of David",
+          "s": "Charging Solomon to keep the LORD's commands and settle unfinished justice, David rests with his fathers after reigning forty years and is buried in the City of David.",
+          "refs": [
+            {
+              "k": "p",
+              "b": 10,
+              "c": 2,
+              "v": 1,
+              "e": 12,
+              "l": "1 Kings 2:1–12",
+              "n": "David's dying charge, 40-year reign summary, and burial in the City of David"
+            },
+            {
+              "k": "x",
+              "b": 12,
+              "c": 29,
+              "v": 26,
+              "e": 30,
+              "l": "1 Chronicles 29:26–30",
+              "n": "Summary of David's 40-year reign and death at a ripe old age"
+            }
+          ],
+          "p": [
+            "a15257a",
+            "a84f426"
+          ],
+          "note": "1 Kings 2:11 and 1 Chronicles 29:27 summarize his 40-year reign as 7 years in Hebron (7 years and 6 months in 2 Samuel 5:5) and 33 years in Jerusalem."
+        }
+      ]
+    }
+  ]
+}
