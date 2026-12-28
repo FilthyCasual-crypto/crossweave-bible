@@ -205,6 +205,56 @@ if os.path.exists(david_path):
             for pid in ev.get('p', []):
                 check(pid in places, f"david.json unknown place {pid} in {ev.get('id')}")
 
+
+# King David 3D lineage
+dvl_path = os.path.join(APP, 'data', 'david-lineage.json')
+check(os.path.exists(dvl_path), 'missing data/david-lineage.json')
+dvl_people = 0
+if os.path.exists(dvl_path):
+    dvl = json.load(open(dvl_path, encoding='utf-8'))
+    plist = dvl.get('people', [])
+    dvl_people = len(plist)
+    check(dvl_people >= 100, f'david-lineage.json too small: {dvl_people}')
+    by_id = {}
+    for p in plist:
+        pid = p.get('id')
+        check(pid and pid not in by_id, f'david-lineage.json duplicate/empty id {pid}')
+        by_id[pid] = p
+    check(dvl.get('root') in by_id, 'david-lineage.json root missing')
+    for p in plist:
+        for par in p.get('p', []):
+            check(par in by_id, f"david-lineage.json missing parent {par} on {p['id']}")
+        for sp in p.get('sp', []):
+            check(sp in by_id, f"david-lineage.json missing spouse {sp} on {p['id']}")
+        check(p.get('refs'), f"david-lineage.json person {p['id']} has no refs")
+        for r in p.get('refs', []):
+            bi, ch, vs, ve = r['b'], r['c'], r['v'], r['e']
+            check(0 <= bi < len(books), f"david-lineage.json bad book {bi} on {p['id']}")
+            if 0 <= bi < len(books):
+                ch_counts = books[bi]['c']
+                check(1 <= ch <= len(ch_counts), f"david-lineage.json bad chapter {r.get('l')}")
+                if 1 <= ch <= len(ch_counts):
+                    clen = ch_counts[ch - 1]
+                    check(1 <= vs <= ve <= clen, f"david-lineage.json bad verse range {r.get('l')}")
+        if 'ni' in p:
+            check(0 <= p['ni'] < len(names_list), f"david-lineage.json bad names index {p['ni']} on {p['id']}")
+    # Cycle detection (3-color DFS)
+    col = {}
+    def _has_cycle(uid):
+        c = col.get(uid, 0)
+        if c == 1:
+            return True
+        if c == 2:
+            return False
+        col[uid] = 1
+        for par in by_id[uid].get('p', []):
+            if par in by_id and _has_cycle(par):
+                return True
+        col[uid] = 2
+        return False
+    for pid in by_id:
+        check(not _has_cycle(pid), f'david-lineage.json cycle detected at {pid}')
+
 # the ASCII rule - see CLAUDE.md invariant 2
 html = open(os.path.join(APP, 'index.html'), encoding='utf-8').read()
 bad = sorted({c for c in html if ord(c) > 127})
@@ -239,4 +289,4 @@ if fails:
     sys.exit(1)
 
 print(f"ok  {len(books)} books  {idx['totalVerses']:,} verses  {edges:,} cross-references  "
-      f"{len(places):,} places  {len(names_list):,} names  {len(jr)} journeys  {david_events} david events  {len(idx['trans'])} translations  ASCII clean")
+      f"{len(places):,} places  {len(names_list):,} names  {len(jr)} journeys  {david_events} david events  {dvl_people} lineage people  {len(idx['trans'])} translations  ASCII clean")

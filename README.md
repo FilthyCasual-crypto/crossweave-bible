@@ -12,7 +12,7 @@ cross-references.
 | Chapter-to-chapter links | 133,679, of which 29.6% cross between the Testaments |
 | Places mapped | 1,335, with modern site names and coordinates |
 | Journey routes | 7, each stop keyed to the verse that names it |
-| King David chronology | 9 eras, 48 events, 102 passages across Samuel, Kings, Chronicles, and Psalms |
+| King David | 9-era chronological timeline (48 events, 102 passages) + interactive 3D lineage (172 people, Adam to Jesus) |
 | Translations | 7, all public domain: BSB, KJV, ASV, Young's Literal, Darby, Webster, Bible in Basic English |
 | Search | Every word of every translation, phrases in quotes, ranked rarest first |
 
@@ -67,6 +67,7 @@ app/
     x/<0-65>.json       cross-reference graph, keyed by verse offset within the book
     arcs.json           chapter-level aggregate for the whole-canon arc view
     david.json          King David's life in chronological order (9 eras, 48 events)
+    david-lineage.json  King David's 3D lineage from Adam to Jesus (172 people, 336 refs)
     geo/
       base.json         Natural Earth coastlines and national borders, simplified
       places.json       the gazetteer: 1,335 places with coordinates and modern names

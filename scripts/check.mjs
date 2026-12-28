@@ -430,6 +430,49 @@ for (const vp of [{ width: 1440, height: 940 }, { width: 1400, height: 920 }]) {
   await p.close();
 }
 
+
+// ---------- king david 3d lineage ----------
+{
+  const p = await page();
+  await p.click('#nav button[data-view="david"]');
+  await p.waitForSelector('#dv-mode button[data-m="lin"]');
+  await p.click('#dv-mode button[data-m="lin"]');
+  await p.waitForSelector('#dv-lineage:not([hidden])');
+  await p.waitForTimeout(350);
+  const nonBlank = await p.evaluate(() => {
+    const c = document.getElementById('dvl-c');
+    if (!c || c.width === 0 || c.height === 0) return false;
+    const ctx = c.getContext('2d');
+    const data = ctx.getImageData(0, 0, c.width, c.height).data;
+    let firstR = data[0], firstG = data[1], firstB = data[2], diff = 0;
+    for (let i = 0; i < data.length; i += 16) {
+      if (Math.abs(data[i] - firstR) + Math.abs(data[i+1] - firstG) + Math.abs(data[i+2] - firstB) > 20) {
+        diff++;
+        if (diff > 40) return true;
+      }
+    }
+    return false;
+  });
+  assert(nonBlank, 'david lineage: 3D canvas rendered blank');
+  if (SHOTS) await p.screenshot({ path: '.shots/david-lineage.png' });
+
+  // Search "Jesse", select him, verify detail panel & verse preview, then navigate to reader
+  await p.fill('#dvl-q', 'Jesse');
+  await p.waitForSelector('#dvl-dd:not([hidden]) button[data-sid]');
+  await p.press('#dvl-q', 'Enter');
+  await p.waitForSelector('#dvl-panel:not([hidden])');
+  const pname = await p.textContent('.dvl-pname');
+  assert(pname && pname.includes('Jesse'), `david lineage: expected Jesse in panel, got "${pname}"`);
+  await p.waitForFunction(() => {
+    const xs = [...document.querySelectorAll('#dvl-refs .nxr-x')];
+    return xs.length >= 2 && xs.every(el => el.textContent.trim().length > 10 && !el.textContent.includes('\u2026'));
+  });
+  await p.click('#dvl-refs .nxr:has-text("1 Samuel 16")');
+  await p.waitForSelector('#v-read:not([hidden])');
+  await p.waitForFunction(() => document.querySelector('#chh').textContent === '1 Samuel 16');
+  await p.close();
+}
+
 // ---------- dark + mobile ----------
 {
   const p = await page({ dark: true });

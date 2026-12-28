@@ -432,6 +432,65 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
 .dv-rkind.x{color:var(--accent-2)}
 .dv-rnote{font-family:var(--f-ui);font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
 
+
+/* ============ king david 3d lineage ============ */
+.dv-subbar{flex:0 0 auto;border-bottom:1px solid var(--rule);background:var(--sheet);padding:9px 16px;
+  display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.dv-subbar .seg{background:var(--raise)}
+#v-david.dv-lin-on{overflow:hidden}
+#dv-timeline{flex:1 1 auto;min-height:0;overflow-y:auto}
+#dv-lineage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;position:relative;overflow:hidden}
+#dv-lineage[hidden]{display:none}
+.dvl-ctl{flex:0 0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 14px;
+  border-bottom:1px solid var(--rule);background:var(--sheet);z-index:5}
+.dvl-swrap{position:relative;flex:1 1 210px;max-width:300px;min-width:140px}
+.dvl-swrap .fld{width:100%}
+.dvl-dd{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:40;background:var(--sheet);
+  border:1px solid var(--rule);border-radius:var(--rd);box-shadow:var(--sh-2);max-height:240px;overflow-y:auto}
+.dvl-dd[hidden]{display:none}
+.dvl-dd button{display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%;
+  text-align:left;padding:7px 11px;font-size:13px;color:var(--ink);border-bottom:1px solid var(--rule-2)}
+.dvl-dd button:last-child{border-bottom:0}
+.dvl-dd button:hover{background:var(--rubric-soft);color:var(--rubric)}
+.dvl-dd small{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.dvl-btns{display:flex;gap:5px;flex-wrap:wrap}
+.dvl-btn{font-size:12px;color:var(--ink-2);border:1px solid var(--rule);border-radius:var(--rd);
+  padding:5px 9px;background:var(--raise);transition:all .12s;white-space:nowrap}
+.dvl-btn:hover{border-color:var(--rubric-mid);color:var(--rubric)}
+.dvl-hint{font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.dvl-body{flex:1 1 auto;min-height:0;display:flex;position:relative;overflow:hidden}
+.dvl-stage{flex:1 1 auto;min-width:0;min-height:0;position:relative;overflow:hidden;background:var(--paper)}
+#dvl-c{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#dvl-c:active{cursor:grabbing}
+.dvl-leg{position:absolute;left:12px;bottom:12px;z-index:4;display:flex;flex-wrap:wrap;gap:5px;
+  max-width:calc(100% - 24px);pointer-events:auto}
+.dvl-lpill{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--ink-2);
+  background:var(--sheet);border:1px solid var(--rule);border-radius:99px;padding:3px 9px;
+  opacity:.92;box-shadow:var(--sh-1);transition:all .12s}
+.dvl-lpill:hover,.dvl-lpill[aria-pressed="true"]{border-color:var(--rubric-mid);color:var(--rubric);opacity:1}
+.dvl-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.dvl-panel{width:356px;max-width:100%;flex:0 0 auto;border-left:1px solid var(--rule);background:var(--sheet);
+  overflow-y:auto;padding:16px 18px 28px;position:relative;z-index:6}
+.dvl-panel[hidden]{display:none}
+.dvl-pclose{position:absolute;right:10px;top:10px;font-size:20px;line-height:1;color:var(--muted);
+  padding:4px 8px;border-radius:var(--rd)}
+.dvl-pclose:hover{color:var(--ink);background:var(--rule-2)}
+.dvl-pname{font-family:var(--f-scr);font-size:24px;font-weight:700;color:var(--ink);margin:0 28px 4px 0;line-height:1.15}
+.dvl-prole{font-size:12px;color:var(--accent-2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.dvl-pgen{font-size:12px;color:var(--muted);margin-bottom:12px}
+.dvl-sec{margin-top:15px}
+.dvl-sec h4{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 7px;font-weight:600}
+.dvl-nlink{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--rubric);
+  margin-top:8px;padding:3px 0}
+.dvl-nlink:hover{text-decoration:underline}
+@media (max-width:820px){
+  .dvl-hint{display:none}
+  .dvl-panel{position:absolute;inset:auto 0 0 0;width:100%;max-height:62%;border-left:0;
+    border-top:1px solid var(--rule);border-radius:11px 11px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.22)}
+  .dvl-leg{left:8px;bottom:8px;gap:4px}
+  .dvl-lpill{font-size:9.5px;padding:2px 7px}
+}
+
 /* ============ command palette ============ */
 .pal-scrim{position:fixed;inset:0;z-index:90;background:rgba(20,18,15,.42);display:flex;
   align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
@@ -644,7 +703,7 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
             <h3>King David</h3>
             <p>David&rsquo;s entire life in chronological order, weaving 1&ndash;2 Samuel, 1 Kings,
             1 Chronicles, and the Psalms tied to each event.</p>
-            <div class="meta">9 eras &middot; 48 events &middot; 102 passages</div>
+            <div class="meta">9 eras &middot; 48 events &middot; 3D lineage</div>
           </button>
         </div>
 
@@ -832,6 +891,13 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
     </section>
     <!-- ========== KING DAVID ========== -->
     <section class="view plview" id="v-david" hidden>
+      <div class="dv-subbar">
+        <div class="seg" id="dv-mode">
+          <button data-m="tl" aria-pressed="true">Chronology</button>
+          <button data-m="lin" aria-pressed="false">3D Lineage</button>
+        </div>
+      </div>
+      <div id="dv-timeline">
       <div class="pv">
         <div id="dv-list">
           <h2>King David, in order</h2>
@@ -866,6 +932,36 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
             </div>
           </div>
           <div id="dvbody"></div>
+        </div>
+      </div>
+      </div>
+      <div id="dv-lineage" hidden>
+        <div class="dvl-ctl">
+          <div class="dvl-swrap">
+            <div class="fld">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+              <input id="dvl-q" type="text" placeholder="Fly to person (e.g. Jesse, Ruth, Jesus)" autocomplete="off">
+            </div>
+            <div class="dvl-dd" id="dvl-dd" hidden></div>
+          </div>
+          <div class="dvl-btns">
+            <button class="dvl-btn" id="dvl-david">Focus David</button>
+            <button class="dvl-btn" id="dvl-zin" aria-label="Zoom in">+</button>
+            <button class="dvl-btn" id="dvl-zout" aria-label="Zoom out">&minus;</button>
+            <button class="dvl-btn" id="dvl-reset">Reset view</button>
+          </div>
+          <span class="dvl-hint">Drag to rotate &middot; Scroll/pinch to zoom &middot; Tap a person</span>
+        </div>
+        <div class="dvl-body">
+          <div class="dvl-stage" id="dvl-stage">
+            <canvas id="dvl-c" aria-label="Interactive 3D lineage of King David"></canvas>
+            <div class="dvl-leg" id="dvl-leg"></div>
+          </div>
+          <aside class="dvl-panel" id="dvl-panel" hidden>
+            <button class="dvl-pclose" id="dvl-pclose" aria-label="Close">&times;</button>
+            <div id="dvl-pbody"></div>
+          </aside>
         </div>
       </div>
     </section>
@@ -1066,6 +1162,7 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
     setStat();
     load(cur.b).then(function(d){ render(d); if(cur.v) showRefs(cur.b,cur.c,cur.v); });
     if(curDavidIdx>=0) renderDavidRefs();
+    if(dvlSel) renderDvlRefs();
   }
   function closeTrMenu(){ $('trmenu').hidden=true; $('trbtn').setAttribute('aria-expanded','false') }
   function openTrMenu(){
@@ -1154,6 +1251,7 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
   function redrawAll(){
     if(AR && view==='web') setTimeout(resizeArc,40);
     if(view==='atlas') setTimeout(function(){ sizeMap(); drawMap() },40);
+    if(view==='david' && dvMode==='lin') setTimeout(function(){ sizeDvl(); drawDvl() },40);
   }
 
   /* ---------- rail ---------- */
@@ -2587,6 +2685,581 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
     });
   }
 
+
+  /* ================= king david 3d lineage ================= */
+  var dvMode='tl', DVL=null, dvlPromise=null, dvlInit=false, dvlNodes=[], dvlById={}, dvlEdges=[];
+  var dvlSel=null, dvlPathNodes={}, dvlPathEdges={}, dvlBranchFilt='', dvlProj=[], dvlRefGen=0;
+  var dvlCam={yaw:-0.36, pitch:0.20, dist:680, tx:0, ty:20, tz:0};
+  var dvlGoal=null, dvlAnim=0, dvlW=0, dvlH=0, dvlDpr=1, dvlDrag=null, dvlPinch=null;
+  var DVL_COL={
+    anc:  {l:'#b87a1c', d:'#e0a84b', n:'Ancestors'},
+    david:{l:'#a23426', d:'#e0634f', n:'David & Jesus'},
+    house:{l:'#b85b52', d:'#dc8379', n:'Wives & children'},
+    judah:{l:'#2d6a6a', d:'#56a8a8', n:'Kings of Judah'},
+    chr:  {l:'#5a6b82', d:'#8ea3bf', n:'Post-exile (1 Chr 3)'},
+    matt: {l:'#3a56a8', d:'#7393f0', n:'Via Solomon (Matt 1)'},
+    luke: {l:'#2c7a4b', d:'#5bc282', n:'Via Nathan (Luke 3)'}
+  };
+  function setDavidMode(m){
+    dvMode = (m==='lin') ? 'lin' : 'tl';
+    var bs=$('dv-mode').querySelectorAll('button');
+    for(var i=0;i<bs.length;i++) bs[i].setAttribute('aria-pressed', bs[i].dataset.m===dvMode?'true':'false');
+    $('dv-timeline').hidden=(dvMode!=='tl');
+    $('dv-lineage').hidden=(dvMode!=='lin');
+    $('v-david').classList.toggle('dv-lin-on', dvMode==='lin');
+    if(dvMode==='lin') initDavidLineage();
+  }
+  $('dv-mode').addEventListener('click', function(e){
+    var b=e.target.closest('button[data-m]');
+    if(b) setDavidMode(b.dataset.m);
+  });
+  function loadDavidLineage(){
+    if(DVL) return Promise.resolve(DVL);
+    if(!dvlPromise){
+      dvlPromise=jget('data/david-lineage.json').then(function(d){
+        DVL=d; buildLineageLayout(d); return DVL;
+      });
+    }
+    return dvlPromise;
+  }
+  function buildLineageLayout(d){
+    dvlNodes=[]; dvlById={}; dvlEdges=[];
+    var ps=d.people, i, p;
+    for(i=0;i<ps.length;i++){
+      p=ps[i];
+      var node={id:p.id, p:p, x:0, y:p.g*28, z:0, ch:[]};
+      dvlNodes.push(node); dvlById[p.id]=node;
+    }
+    for(i=0;i<dvlNodes.length;i++){
+      var nd=dvlNodes[i], pr=nd.p.p||[];
+      for(var j=0;j<pr.length;j++){
+        if(dvlById[pr[j]]){
+          dvlById[pr[j]].ch.push(nd.id);
+          dvlEdges.push({a:pr[j], b:nd.id, kind:'par', br:nd.p.br});
+        }
+      }
+      var sps=nd.p.sp||[];
+      for(var s=0;s<sps.length;s++){
+        if(nd.id < sps[s] && dvlById[sps[s]]){
+          dvlEdges.push({a:nd.id, b:sps[s], kind:'sp', br:nd.p.br});
+        }
+      }
+    }
+    // Group by (branch, rounded gen) to fan siblings cleanly in 3D space
+    var houseWives=[], houseKids=[], judahByG={}, chrByG={};
+    for(i=0;i<dvlNodes.length;i++){
+      var n=dvlNodes[i], br=n.p.br, g=n.p.g;
+      if(br==='david'){
+        n.x=0; n.z=0;
+      } else if(br==='anc'){
+        if(n.p.id==='tamar-anc' || n.p.id==='rahab' || n.p.id==='ruth'){
+          n.x=-62; n.z=34;
+        } else {
+          n.x=Math.sin(g*0.24)*22;
+          n.z=Math.cos(g*0.24)*18;
+        }
+      } else if(br==='house'){
+        if(g===0) houseWives.push(n);
+        else houseKids.push(n);
+      } else if(br==='judah'){
+        if(!judahByG[g]) judahByG[g]=[];
+        judahByG[g].push(n);
+      } else if(br==='chr'){
+        if(!chrByG[g]) chrByG[g]=[];
+        chrByG[g].push(n);
+      } else if(br==='matt'){
+        var tm=(g-20)/10; // 0..1 from gen 20 to 30
+        if(n.p.id==='joseph'){ n.x=-24; n.z=24; }
+        else {
+          n.x = -112*(1-tm*0.75) + Math.sin(tm*Math.PI)*(-22);
+          n.z = 84*(1-tm*0.65) + Math.sin(tm*Math.PI)*24;
+        }
+      } else if(br==='luke'){
+        if(n.p.id==='cainan-luke'){
+          n.x=64; n.z=-36;
+        } else if(n.p.id==='mary'){
+          n.x=26; n.z=-22;
+        } else if(n.p.id==='nathan-son'){
+          n.x=108; n.z=-58;
+        } else {
+          var tl=(g-1)/29;
+          var arch=Math.sin(tl*Math.PI);
+          n.x = 32 + arch*118;
+          n.z = -24 - arch*88;
+        }
+      }
+    }
+    // Fan David's wives in an arc at gen 0
+    for(i=0;i<houseWives.length;i++){
+      var angW = -0.75 + (i/(Math.max(1,houseWives.length-1))) * 3.85;
+      houseWives[i].x = Math.cos(angW)*94;
+      houseWives[i].z = Math.sin(angW)*94;
+    }
+    // Fan David's other children in a wider outer ring at gen 1
+    for(i=0;i<houseKids.length;i++){
+      var angK = 0.25 + (i/(Math.max(1,houseKids.length-1))) * 4.25;
+      var radK = 148 + (i%2)*28;
+      houseKids[i].x = Math.cos(angK)*radK;
+      houseKids[i].z = Math.sin(angK)*radK;
+    }
+    // Fan Kings of Judah along left-front corridor
+    for(var gk in judahByG){
+      var arr=judahByG[gk], gn=+gk, baseX=-98-Math.sin((gn/18)*Math.PI)*22, baseZ=64+Math.sin((gn/18)*Math.PI)*24;
+      for(i=0;i<arr.length;i++){
+        var off=(i-(arr.length-1)/2)*34;
+        arr[i].x = baseX + off*0.6;
+        arr[i].z = baseZ + off*0.8;
+      }
+    }
+    // Fan Post-exile Chronicles branch to far-left-back
+    for(var ck in chrByG){
+      var carr=chrByG[ck], cgn=+ck, step=cgn-18;
+      var cbx = -148 - step*16, cbz = 26 - step*22;
+      for(i=0;i<carr.length;i++){
+        var coff=(i-(carr.length-1)/2)*30;
+        carr[i].x = cbx + coff*0.45;
+        carr[i].z = cbz + coff*0.92;
+      }
+    }
+  }
+  function computePathToDavid(targetId){
+    dvlPathNodes={}; dvlPathEdges={};
+    if(!targetId || !dvlById[targetId]) return;
+    if(targetId==='david'){ dvlPathNodes['david']=1; return; }
+    // Undirected BFS over parent/child + spouse edges to find shortest path to David
+    var adj={}, i, e;
+    for(i=0;i<dvlEdges.length;i++){
+      e=dvlEdges[i];
+      if(!adj[e.a]) adj[e.a]=[];
+      if(!adj[e.b]) adj[e.b]=[];
+      adj[e.a].push(e.b); adj[e.b].push(e.a);
+    }
+    var q=[targetId], prev={}; prev[targetId]='';
+    while(q.length){
+      var u=q.shift();
+      if(u==='david') break;
+      var nb=adj[u]||[];
+      for(i=0;i<nb.length;i++){
+        var v=nb[i];
+        if(prev[v]===undefined){ prev[v]=u; q.push(v); }
+      }
+    }
+    if(prev['david']===undefined){ dvlPathNodes[targetId]=1; return; }
+    var curId='david';
+    while(curId){
+      dvlPathNodes[curId]=1;
+      var nxt=prev[curId];
+      if(nxt){
+        dvlPathEdges[curId+'|'+nxt]=1;
+        dvlPathEdges[nxt+'|'+curId]=1;
+      }
+      curId=nxt;
+    }
+  }
+  function flyDvlTo(tx, ty, tz, dist){
+    dvlGoal={tx:tx, ty:ty, tz:tz, dist:dist||dvlCam.dist};
+    if(!dvlAnim) dvlAnim=requestAnimationFrame(stepDvlAnim);
+  }
+  function stepDvlAnim(){
+    dvlAnim=0;
+    if(!dvlGoal) return;
+    var k=0.18;
+    dvlCam.tx += (dvlGoal.tx-dvlCam.tx)*k;
+    dvlCam.ty += (dvlGoal.ty-dvlCam.ty)*k;
+    dvlCam.tz += (dvlGoal.tz-dvlCam.tz)*k;
+    dvlCam.dist += (dvlGoal.dist-dvlCam.dist)*k;
+    drawDvl();
+    if(Math.abs(dvlGoal.tx-dvlCam.tx)+Math.abs(dvlGoal.ty-dvlCam.ty)+Math.abs(dvlGoal.tz-dvlCam.tz)+Math.abs(dvlGoal.dist-dvlCam.dist) > 1.2){
+      dvlAnim=requestAnimationFrame(stepDvlAnim);
+    } else {
+      dvlCam.tx=dvlGoal.tx; dvlCam.ty=dvlGoal.ty; dvlCam.tz=dvlGoal.tz; dvlCam.dist=dvlGoal.dist;
+      dvlGoal=null; drawDvl();
+    }
+  }
+  function sizeDvl(){
+    var st=$('dvl-stage'), c=$('dvl-c');
+    if(!st || !c) return;
+    var r=st.getBoundingClientRect();
+    dvlW=Math.max(1, Math.floor(r.width));
+    dvlH=Math.max(1, Math.floor(r.height));
+    dvlDpr=Math.min(2, window.devicePixelRatio||1);
+    c.width=Math.floor(dvlW*dvlDpr);
+    c.height=Math.floor(dvlH*dvlDpr);
+  }
+  function drawDvl(){
+    var c=$('dvl-c'); if(!c || !DVL || !dvlW || !dvlH) return;
+    var ctx=c.getContext('2d');
+    ctx.setTransform(dvlDpr,0,0,dvlDpr,0,0);
+    var cs=getComputedStyle(document.documentElement);
+    var dark=isDarkNow();
+    var bg=cs.getPropertyValue('--paper').trim() || (dark?'#181815':'#f7f4ed');
+    var ink=cs.getPropertyValue('--ink').trim() || (dark?'#ece9e0':'#1e1b18');
+    var muted=cs.getPropertyValue('--muted').trim() || (dark?'#9a958b':'#787167');
+    var rule=cs.getPropertyValue('--rule').trim() || (dark?'#2f2e29':'#ded8cc');
+    ctx.fillStyle=bg;
+    ctx.fillRect(0,0,dvlW,dvlH);
+
+    var cy=Math.cos(dvlCam.yaw), sy=Math.sin(dvlCam.yaw);
+    var cp=Math.cos(dvlCam.pitch), sp=Math.sin(dvlCam.pitch);
+    var fov=Math.min(dvlW, dvlH)*0.92;
+    var cx0=dvlW*0.5, cy0=dvlH*0.5;
+    var projMap={}; dvlProj=[];
+
+    // Subtle 3D generation axis guide line (Adam -> David -> Jesus)
+    function projectPt(wx, wy, wz){
+      var dx=wx-dvlCam.tx, dy=wy-dvlCam.ty, dz=wz-dvlCam.tz;
+      var rx = dx*cy - dz*sy;
+      var rz1 = dx*sy + dz*cy;
+      var ry = dy*cp - rz1*sp;
+      var rz = dy*sp + rz1*cp + dvlCam.dist;
+      if(rz < 25) return null;
+      var sc = fov / rz;
+      return {sx:cx0 + rx*sc, sy:cy0 + ry*sc, z:rz, sc:sc};
+    }
+
+    var pTop=projectPt(0, -32*28, 0), pBot=projectPt(0, 31*28, 0);
+    if(pTop && pBot){
+      ctx.save();
+      ctx.strokeStyle=rule; ctx.lineWidth=1; ctx.setLineDash([3,5]);
+      ctx.beginPath(); ctx.moveTo(pTop.sx, pTop.sy); ctx.lineTo(pBot.sx, pBot.sy); ctx.stroke();
+      ctx.restore();
+    }
+
+    var i, nd, pr;
+    for(i=0;i<dvlNodes.length;i++){
+      nd=dvlNodes[i];
+      pr=projectPt(nd.x, nd.y, nd.z);
+      if(!pr) continue;
+      pr.node=nd;
+      projMap[nd.id]=pr;
+      dvlProj.push(pr);
+    }
+
+    // Draw edges
+    var hasPath = !!dvlSel;
+    for(i=0;i<dvlEdges.length;i++){
+      var e=dvlEdges[i], pa=projMap[e.a], pb=projMap[e.b];
+      if(!pa || !pb) continue;
+      var onPath = !!(dvlPathEdges[e.a+'|'+e.b]);
+      var brMatch = !dvlBranchFilt || e.br===dvlBranchFilt;
+      var colObj=DVL_COL[e.br]||DVL_COL.anc;
+      var col=dark?colObj.d:colObj.l;
+      ctx.save();
+      if(onPath){
+        ctx.strokeStyle=dark?'#f07560':'#a23426';
+        ctx.lineWidth=Math.max(2, Math.min(4.2, (pa.sc+pb.sc)*1.4));
+        ctx.globalAlpha=0.95;
+      } else {
+        ctx.strokeStyle=col;
+        ctx.lineWidth=Math.max(0.7, Math.min(2.0, (pa.sc+pb.sc)*0.55));
+        ctx.globalAlpha = hasPath ? 0.14 : (brMatch ? 0.38 : 0.08);
+      }
+      if(e.kind==='sp') ctx.setLineDash([3,3]);
+      ctx.beginPath(); ctx.moveTo(pa.sx, pa.sy); ctx.lineTo(pb.sx, pb.sy); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Depth sort nodes back-to-front
+    dvlProj.sort(function(a,b){ return b.z - a.z });
+
+    var keyLabels={adam:1,noah:1,abraham:1,judah:1,ruth:1,jesse:1,david:1,bathsheba:1,solomon:1,'nathan-son':1,hezekiah:1,josiah:1,jeconiah:1,zerubbabel:1,joseph:1,mary:1,jesus:1};
+    for(i=0;i<dvlProj.length;i++){
+      var item=dvlProj[i], n=item.node, id=n.id, br=n.p.br;
+      var isDavid=(id==='david'), isJesus=(id==='jesus'), isSel=(id===dvlSel);
+      var onP=!!dvlPathNodes[id];
+      var brOk=!dvlBranchFilt || br===dvlBranchFilt;
+      var baseR = isDavid ? 11 : (isJesus ? 9.5 : (keyLabels[id] ? 6.2 : 4.6));
+      var r = Math.max(2.6, Math.min(18, baseR * item.sc * 0.95));
+      var colObj2=DVL_COL[br]||DVL_COL.anc;
+      var fill=dark?colObj2.d:colObj2.l;
+      var alpha = (isSel || isDavid || onP) ? 1 : (hasPath ? 0.22 : (brOk ? Math.max(0.32, Math.min(0.96, 620/item.z)) : 0.12));
+
+      ctx.save();
+      ctx.globalAlpha=alpha;
+      if(isDavid || isSel || isJesus){
+        ctx.beginPath();
+        ctx.arc(item.sx, item.sy, r*1.75, 0, Math.PI*2);
+        ctx.fillStyle=fill;
+        ctx.globalAlpha=alpha*0.20;
+        ctx.fill();
+        ctx.globalAlpha=alpha;
+      }
+      ctx.beginPath();
+      ctx.arc(item.sx, item.sy, r, 0, Math.PI*2);
+      ctx.fillStyle=fill;
+      ctx.fill();
+      if(isDavid || isSel || onP){
+        ctx.lineWidth = (isSel||isDavid) ? 2 : 1.2;
+        ctx.strokeStyle = dark ? '#faf8f2' : '#ffffff';
+        ctx.stroke();
+      }
+
+      // Draw crisp label for focal, selected, path, or close nodes
+      var showLab = isDavid || isJesus || isSel || onP || (keyLabels[id] && item.sc > 0.35) || (brOk && item.sc > 1.15);
+      if(showLab){
+        var fsz = (isDavid||isSel) ? 13 : (isJesus||keyLabels[id] ? 11.5 : 10.5);
+        ctx.font = ((isDavid||isSel||isJesus)?'600 ':'400 ') + fsz + 'px Georgia, serif';
+        ctx.textBaseline='middle';
+        ctx.fillStyle = (isDavid||isSel) ? ink : (onP ? ink : muted);
+        ctx.fillText(n.p.n, item.sx + r + 5, item.sy);
+      }
+      ctx.restore();
+    }
+  }
+  function pickDvlNode(px, py){
+    var best=null, bestD=26;
+    for(var i=dvlProj.length-1;i>=0;i--){
+      var it=dvlProj[i], dx=it.sx-px, dy=it.sy-py, d=Math.sqrt(dx*dx+dy*dy);
+      if(d<bestD){ bestD=d; best=it.node; }
+    }
+    return best;
+  }
+  function selectDvlPerson(id, fly){
+    var nd=dvlById[id]; if(!nd) return;
+    dvlSel=id;
+    computePathToDavid(id);
+    openDvlPanel(nd);
+    if(fly!==false) flyDvlTo(nd.x, nd.y, nd.z, Math.min(dvlCam.dist, 440));
+    else drawDvl();
+  }
+  function closeDvlPanel(){
+    dvlSel=null; dvlPathNodes={}; dvlPathEdges={};
+    $('dvl-panel').hidden=true;
+    setTimeout(function(){ sizeDvl(); drawDvl(); }, 20);
+  }
+  function genLabel(g){
+    if(g===0) return 'Generation 0 \u00B7 Focal center';
+    var ag=Math.abs(Math.round(g));
+    return g<0 ? (ag+' generation'+(ag===1?'':'s')+' before David')
+               : (ag+' generation'+(ag===1?'':'s')+' after David');
+  }
+  function openDvlPanel(nd){
+    var p=nd.p, colObj=DVL_COL[p.br]||DVL_COL.anc;
+    var h='<h3 class="dvl-pname">'+esc(p.n)+'</h3>';
+    h+='<div class="dvl-prole">'+esc(p.r || colObj.n)+'</div>';
+    h+='<div class="dvl-pgen">'+esc(colObj.n)+' \u00B7 '+esc(genLabel(p.g))+'</div>';
+    if(p.ni!==undefined){
+      h+='<button class="dvl-nlink" data-open-ni="'+p.ni+'">View in KJV Names \u2192</button>';
+    }
+    if(p.note){
+      h+='<div class="dv-note"><b>Genealogy note</b>'+esc(p.note)+'</div>';
+    }
+    function relChips(ids, title){
+      if(!ids || !ids.length) return '';
+      var out='<div class="dvl-sec"><h4>'+title+'</h4><div class="lin-chips">';
+      for(var i=0;i<ids.length;i++){
+        var r=dvlById[ids[i]];
+        if(r) out+='<button class="lchip" data-lid="'+esc(r.id)+'">'+esc(r.p.n)+'</button>';
+      }
+      return out+'</div></div>';
+    }
+    h+=relChips(p.p, 'Parents');
+    h+=relChips(p.sp, 'Spouse'+(p.sp&&p.sp.length>1?'s':''));
+    h+=relChips(nd.ch, 'Children ('+nd.ch.length+')');
+    h+='<div class="dvl-sec"><h4>Scripture references (<span id="dvl-tr">'+esc(trMeta().short)+'</span>)</h4><div class="nr-list" id="dvl-refs"></div></div>';
+    $('dvl-pbody').innerHTML=h;
+    $('dvl-panel').hidden=false;
+    $('dvl-panel').scrollTop=0;
+    sizeDvl();
+    renderDvlRefs();
+  }
+  function renderDvlRefs(){
+    if(!dvlSel || !dvlById[dvlSel]) return;
+    var p=dvlById[dvlSel].p, gen=++dvlRefGen, tr=TR, h='', need={};
+    if($('dvl-tr')) $('dvl-tr').textContent=trMeta().short;
+    for(var i=0;i<p.refs.length;i++){
+      var rf=p.refs[i]; need[rf.b]=1;
+      var cached=TC[tr+'_'+rf.b];
+      var tx=cached?((cached[rf.c-1]||[])[rf.v-1]||''):'';
+      h+='<button class="nxr" data-b="'+rf.b+'" data-c="'+rf.c+'" data-v="'+rf.v+'">'
+        +'<span class="nxr-r">'+esc(rf.l)+'</span>'
+        +'<span class="nxr-x" data-lr="'+i+'">'+(tx?esc(tx):'\u2026')+'</span></button>';
+    }
+    $('dvl-refs').innerHTML=h;
+    Object.keys(need).forEach(function(bi){
+      if(TC[tr+'_'+bi]) return;
+      loadText(+bi).then(function(bookData){
+        if(gen!==dvlRefGen || !dvlSel || tr!==TR) return;
+        var cp=dvlById[dvlSel].p, slots=$('dvl-refs').querySelectorAll('[data-lr]');
+        for(var k=0;k<slots.length;k++){
+          var rf2=cp.refs[+slots[k].dataset.lr];
+          if(!rf2 || rf2.b!==+bi) continue;
+          var tx2=(bookData[rf2.c-1]||[])[rf2.v-1]||'';
+          if(tx2) slots[k].textContent=tx2;
+        }
+      });
+    });
+  }
+  function buildDvlLegend(){
+    var dark=isDarkNow(), h='', keys=['anc','david','house','judah','chr','matt','luke'];
+    for(var i=0;i<keys.length;i++){
+      var k=keys[i], c=DVL_COL[k];
+      h+='<button class="dvl-lpill" data-br="'+k+'" aria-pressed="'+(dvlBranchFilt===k?'true':'false')+'">'
+        +'<span class="dvl-dot" style="background:'+(dark?c.d:c.l)+'"></span>'+esc(c.n)+'</button>';
+    }
+    $('dvl-leg').innerHTML=h;
+  }
+  function initDavidLineage(){
+    if(!dvlInit){
+      dvlInit=true;
+      var c=$('dvl-c');
+      // Mouse orbit / pan / click
+      c.addEventListener('mousedown', function(e){
+        dvlGoal=null;
+        dvlDrag={x:e.clientX, y:e.clientY, sx:e.clientX, sy:e.clientY, pan:e.shiftKey||e.button===2};
+      });
+      window.addEventListener('mousemove', function(e){
+        if(!dvlDrag) return;
+        var dx=e.clientX-dvlDrag.x, dy=e.clientY-dvlDrag.y;
+        dvlDrag.x=e.clientX; dvlDrag.y=e.clientY;
+        if(dvlDrag.pan){
+          var sp2=dvlCam.dist*0.0014;
+          dvlCam.tx -= dx*Math.cos(dvlCam.yaw)*sp2;
+          dvlCam.tz += dx*Math.sin(dvlCam.yaw)*sp2;
+          dvlCam.ty -= dy*sp2;
+        } else {
+          dvlCam.yaw -= dx*0.0075;
+          dvlCam.pitch = Math.max(-1.25, Math.min(1.25, dvlCam.pitch + dy*0.0065));
+        }
+        drawDvl();
+      });
+      window.addEventListener('mouseup', function(e){
+        if(!dvlDrag) return;
+        var moved=Math.hypot(e.clientX-dvlDrag.sx, e.clientY-dvlDrag.sy);
+        dvlDrag=null;
+        if(moved < 6){
+          var r=c.getBoundingClientRect();
+          var hit=pickDvlNode(e.clientX-r.left, e.clientY-r.top);
+          if(hit) selectDvlPerson(hit.id, true);
+        }
+      });
+      c.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+      c.addEventListener('wheel', function(e){
+        e.preventDefault(); dvlGoal=null;
+        dvlCam.dist = Math.max(160, Math.min(2400, dvlCam.dist * (1 + e.deltaY*0.0011)));
+        drawDvl();
+      }, {passive:false});
+      // Touch 1-finger orbit + tap, 2-finger pinch-zoom & pan
+      c.addEventListener('touchstart', function(e){
+        dvlGoal=null;
+        if(e.touches.length===1){
+          var t=e.touches[0];
+          dvlDrag={x:t.clientX, y:t.clientY, sx:t.clientX, sy:t.clientY, pan:false};
+          dvlPinch=null;
+        } else if(e.touches.length===2){
+          var a=e.touches[0], b=e.touches[1];
+          dvlDrag=null;
+          dvlPinch={d:Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY),
+            mx:(a.clientX+b.clientX)/2, my:(a.clientY+b.clientY)/2};
+        }
+      }, {passive:true});
+      c.addEventListener('touchmove', function(e){
+        e.preventDefault();
+        if(e.touches.length===1 && dvlDrag){
+          var t=e.touches[0], dx=t.clientX-dvlDrag.x, dy=t.clientY-dvlDrag.y;
+          dvlDrag.x=t.clientX; dvlDrag.y=t.clientY;
+          dvlCam.yaw -= dx*0.008;
+          dvlCam.pitch = Math.max(-1.25, Math.min(1.25, dvlCam.pitch + dy*0.007));
+          drawDvl();
+        } else if(e.touches.length===2 && dvlPinch){
+          var a=e.touches[0], b=e.touches[1];
+          var nd=Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY);
+          var mx=(a.clientX+b.clientX)/2, my=(a.clientY+b.clientY)/2;
+          if(nd>0 && dvlPinch.d>0){
+            dvlCam.dist = Math.max(160, Math.min(2400, dvlCam.dist*(dvlPinch.d/nd)));
+          }
+          var sp3=dvlCam.dist*0.0014;
+          dvlCam.ty -= (my-dvlPinch.my)*sp3;
+          dvlPinch={d:nd, mx:mx, my:my};
+          drawDvl();
+        }
+      }, {passive:false});
+      c.addEventListener('touchend', function(e){
+        if(dvlDrag && e.changedTouches.length===1 && e.touches.length===0){
+          var t=e.changedTouches[0];
+          if(Math.hypot(t.clientX-dvlDrag.sx, t.clientY-dvlDrag.sy) < 8){
+            var r=c.getBoundingClientRect();
+            var hit=pickDvlNode(t.clientX-r.left, t.clientY-r.top);
+            if(hit) selectDvlPerson(hit.id, true);
+          }
+        }
+        dvlDrag=null; dvlPinch=null;
+      });
+      // Controls
+      $('dvl-reset').addEventListener('click', function(){
+        dvlBranchFilt=''; buildDvlLegend();
+        dvlCam.yaw=-0.36; dvlCam.pitch=0.20;
+        flyDvlTo(0, 20, 0, 680);
+      });
+      $('dvl-david').addEventListener('click', function(){ selectDvlPerson('david', true); });
+      $('dvl-zin').addEventListener('click', function(){
+        flyDvlTo(dvlCam.tx, dvlCam.ty, dvlCam.tz, Math.max(160, dvlCam.dist*0.75));
+      });
+      $('dvl-zout').addEventListener('click', function(){
+        flyDvlTo(dvlCam.tx, dvlCam.ty, dvlCam.tz, Math.min(2400, dvlCam.dist*1.32));
+      });
+      $('dvl-pclose').addEventListener('click', closeDvlPanel);
+      $('dvl-leg').addEventListener('click', function(e){
+        var b=e.target.closest('.dvl-lpill'); if(!b) return;
+        dvlBranchFilt = (dvlBranchFilt===b.dataset.br) ? '' : b.dataset.br;
+        buildDvlLegend(); drawDvl();
+      });
+      $('dvl-pbody').addEventListener('click', function(e){
+        var lc=e.target.closest('.lchip[data-lid]');
+        if(lc){ selectDvlPerson(lc.dataset.lid, true); return; }
+        var nl=e.target.closest('[data-open-ni]');
+        if(nl){ setView('names', {name:+nl.dataset.openNi}); return; }
+        var xr=e.target.closest('.nxr[data-b]');
+        if(xr){ go(+xr.dataset.b, +xr.dataset.c, +xr.dataset.v, true); return; }
+      });
+      // Search fly-to
+      function updateDvlSearch(){
+        if(!DVL) return;
+        var q=$('dvl-q').value.trim().toLowerCase(), dd=$('dvl-dd');
+        if(!q){ dd.hidden=true; dd.innerHTML=''; return; }
+        var hits=[];
+        for(var i=0;i<dvlNodes.length;i++){
+          var p=dvlNodes[i].p;
+          if(p.n.toLowerCase().indexOf(q)>=0 || (p.r && p.r.toLowerCase().indexOf(q)>=0)){
+            hits.push(p);
+          }
+        }
+        hits.sort(function(a,b){
+          var as=a.n.toLowerCase().indexOf(q)===0?0:1, bs=b.n.toLowerCase().indexOf(q)===0?0:1;
+          return as-bs || a.n.length-b.n.length;
+        });
+        if(!hits.length){ dd.innerHTML='<div style="padding:8px 11px;font-size:12px;color:var(--muted)">No match</div>'; dd.hidden=false; return; }
+        var h='';
+        for(var j=0;j<Math.min(10,hits.length);j++){
+          var x=hits[j], co=DVL_COL[x.br]||DVL_COL.anc;
+          h+='<button data-sid="'+esc(x.id)+'"><span>'+esc(x.n)+'</span><small>'+esc(co.n)+'</small></button>';
+        }
+        dd.innerHTML=h; dd.hidden=false;
+      }
+      $('dvl-q').addEventListener('input', updateDvlSearch);
+      $('dvl-q').addEventListener('keydown', function(e){
+        if(e.key==='Enter'){
+          var first=$('dvl-dd').querySelector('button[data-sid]');
+          if(first){ e.preventDefault(); selectDvlPerson(first.dataset.sid, true); $('dvl-dd').hidden=true; }
+        } else if(e.key==='Escape'){ $('dvl-dd').hidden=true; }
+      });
+      $('dvl-dd').addEventListener('click', function(e){
+        var b=e.target.closest('button[data-sid]'); if(!b) return;
+        selectDvlPerson(b.dataset.sid, true);
+        $('dvl-q').value=dvlById[b.dataset.sid].p.n;
+        $('dvl-dd').hidden=true;
+      });
+      document.addEventListener('click', function(e){
+        if(!e.target.closest('.dvl-swrap')) $('dvl-dd').hidden=true;
+      });
+    }
+    loadDavidLineage().then(function(){
+      buildDvlLegend();
+      sizeDvl();
+      drawDvl();
+    });
+  }
+
   /* ================= command palette ================= */
   var palSel=0, palItems=[], palBase=[], palVerse=[], palNote='', palTimer=0, palSeq=0;
   function openPal(){
@@ -2937,6 +3610,7 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
   $('rclose').addEventListener('click',function(){ $('refs').hidden=true });
   window.addEventListener('resize',function(){
     if(window.innerWidth>820){ $('refs').hidden=false; document.body.classList.remove('navopen'); }
+    if(view==='david' && dvMode==='lin'){ sizeDvl(); drawDvl(); }
   });
 
   document.addEventListener('keydown',function(e){
@@ -2975,7 +3649,8 @@ body.dens .v.lk:not(.on){background:linear-gradient(var(--dz),var(--dz))}
         if(document.body.classList.contains('navopen')){ document.body.classList.remove('navopen'); return; }
         if(view==='read' && window.innerWidth<=820 && !$('refs').hidden){ $('refs').hidden=true; return; }
         if(view==='names' && !$('nm-detail').hidden){ $('nback').click(); return; }
-        if(view==='david' && !$('dv-detail').hidden){ $('dvback').click(); return; }
+        if(view==='david' && dvMode==='lin' && !$('dvl-panel').hidden){ closeDvlPanel(); return; }
+        if(view==='david' && dvMode==='tl' && !$('dv-detail').hidden){ $('dvback').click(); return; }
         if(view==='atlas' && !$('atback').hidden){ $('atback').click(); return; }
         if(view!=='read' && view!=='home'){ setView('read'); return; }
         if(pl.App.exitApp) pl.App.exitApp();

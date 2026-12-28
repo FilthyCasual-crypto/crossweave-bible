@@ -1,0 +1,4675 @@
+{
+  "title": "Lineage of King David",
+  "root": "david",
+  "branches": [
+    {
+      "id": "anc",
+      "n": "Ancestors (Adam → Jesse)"
+    },
+    {
+      "id": "david",
+      "n": "King David & Jesus"
+    },
+    {
+      "id": "house",
+      "n": "David's wives & children"
+    },
+    {
+      "id": "judah",
+      "n": "Kings of Judah"
+    },
+    {
+      "id": "chr",
+      "n": "Post-exile (1 Chr 3)"
+    },
+    {
+      "id": "matt",
+      "n": "To Jesus via Solomon (Matt 1)"
+    },
+    {
+      "id": "luke",
+      "n": "To Jesus via Nathan (Luke 3)"
+    }
+  ],
+  "people": [
+    {
+      "id": "adam",
+      "n": "Adam",
+      "g": -32,
+      "br": "anc",
+      "r": "First man",
+      "p": [],
+      "refs": [
+        {
+          "b": 0,
+          "c": 5,
+          "v": 1,
+          "e": 5,
+          "l": "Genesis 5:1–5"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 1,
+          "e": 1,
+          "l": "1 Chronicles 1:1"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 38,
+          "e": 38,
+          "l": "Luke 3:38"
+        }
+      ],
+      "ni": 95
+    },
+    {
+      "id": "seth",
+      "n": "Seth",
+      "g": -31,
+      "br": "anc",
+      "r": "Son of Adam",
+      "p": [
+        "adam"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 5,
+          "v": 3,
+          "e": 8,
+          "l": "Genesis 5:3–8"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 1,
+          "e": 1,
+          "l": "1 Chronicles 1:1"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 38,
+          "e": 38,
+          "l": "Luke 3:38"
+        }
+      ],
+      "ni": 268
+    },
+    {
+      "id": "enosh",
+      "n": "Enosh",
+      "g": -30,
+      "br": "anc",
+      "r": "Patriarch",
+      "p": [
+        "seth"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 5,
+          "v": 6,
+          "e": 11,
+          "l": "Genesis 5:6–11"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 1,
+          "e": 1,
+          "l": "1 Chronicles 1:1"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 38,
+          "e": 38,
+          "l": "Luke 3:38"
+        }
+      ],
+      "ni": 303
+    },
+    {
+      "id": "kenan",
+      "n": "Kenan",
+      "g": -29,
+      "br": "anc",
+      "r": "Patriarch",
+      "p": [
+        "enosh"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 5,
+          "v": 9,
+          "e": 14,
+          "l": "Genesis 5:9–14"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 2,
+          "e": 2,
+          "l": "1 Chronicles 1:2"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 37,
+          "e": 37,
+          "l": "Luke 3:37"
+        }
+      ],
+      "ni": 332
+    },
+    {
+      "id": "mahalalel",
+      "n": "Mahalalel",
+      "g": -28,
+      "br": "anc",
+      "r": "Patriarch",
+      "p": [
+        "kenan"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 5,
+          "v": 12,
+          "e": 17,
+          "l": "Genesis 5:12–17"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 2,
+          "e": 2,
+          "l": "1 Chronicles 1:2"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 37,
+          "e": 37,
+          "l": "Luke 3:37"
+        }
+      ],
+      "ni": 344
+    },
+    {
+      "id": "jared",
+      "n": "Jared",
+      "g": -27,
+      "br": "anc",
+      "r": "Patriarch",
+      "p": [
+        "mahalalel"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 5,
+          "v": 15,
+          "e": 20,
+          "l": "Genesis 5:15–20"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 2,
+          "e": 2,
+          "l": "1 Chronicles 1:2"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 37,
+          "e": 37,
+          "l": "Luke 3:37"
+        }
+      ],
+      "ni": 339
+    },
+    {
+      "id": "enoch",
+      "n": "Enoch",
+      "g": -26,
+      "br": "anc",
+      "r": "Walked with God",
+      "p": [
+        "jared"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 5,
+          "v": 18,
+          "e": 24,
+          "l": "Genesis 5:18–24"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 3,
+          "e": 3,
+          "l": "1 Chronicles 1:3"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 37,
+          "e": 37,
+          "l": "Luke 3:37"
+        }
+      ],
+      "ni": 258
+    },
+    {
+      "id": "methuselah",
+      "n": "Methuselah",
+      "g": -25,
+      "br": "anc",
+      "r": "Patriarch",
+      "p": [
+        "enoch"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 5,
+          "v": 21,
+          "e": 27,
+          "l": "Genesis 5:21–27"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 3,
+          "e": 3,
+          "l": "1 Chronicles 1:3"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 37,
+          "e": 37,
+          "l": "Luke 3:37"
+        }
+      ],
+      "ni": 346
+    },
+    {
+      "id": "lamech",
+      "n": "Lamech",
+      "g": -24,
+      "br": "anc",
+      "r": "Father of Noah",
+      "p": [
+        "methuselah"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 5,
+          "v": 25,
+          "e": 31,
+          "l": "Genesis 5:25–31"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 3,
+          "e": 3,
+          "l": "1 Chronicles 1:3"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 36,
+          "e": 36,
+          "l": "Luke 3:36"
+        }
+      ],
+      "ni": 342
+    },
+    {
+      "id": "noah",
+      "n": "Noah",
+      "g": -23,
+      "br": "anc",
+      "r": "Builder of the ark",
+      "p": [
+        "lamech"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 5,
+          "v": 28,
+          "e": 32,
+          "l": "Genesis 5:28–32"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 3,
+          "e": 4,
+          "l": "1 Chronicles 1:3–4"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 36,
+          "e": 36,
+          "l": "Luke 3:36"
+        }
+      ],
+      "ni": 54
+    },
+    {
+      "id": "shem",
+      "n": "Shem",
+      "g": -22,
+      "br": "anc",
+      "r": "Son of Noah",
+      "p": [
+        "noah"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 5,
+          "v": 32,
+          "e": 32,
+          "l": "Genesis 5:32"
+        },
+        {
+          "b": 0,
+          "c": 11,
+          "v": 10,
+          "e": 11,
+          "l": "Genesis 11:10–11"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 4,
+          "e": 4,
+          "l": "1 Chronicles 1:4"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 36,
+          "e": 36,
+          "l": "Luke 3:36"
+        }
+      ],
+      "ni": 157
+    },
+    {
+      "id": "arphaxad",
+      "n": "Arphaxad",
+      "g": -21,
+      "br": "anc",
+      "r": "Son of Shem",
+      "p": [
+        "shem"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 11,
+          "v": 10,
+          "e": 13,
+          "l": "Genesis 11:10–13"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 24,
+          "e": 24,
+          "l": "1 Chronicles 1:24"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 36,
+          "e": 36,
+          "l": "Luke 3:36"
+        }
+      ],
+      "ni": 252
+    },
+    {
+      "id": "cainan-luke",
+      "n": "Cainan (Luke 3:36)",
+      "g": -20.5,
+      "br": "luke",
+      "r": "Named in Luke 3:36",
+      "p": [
+        "arphaxad"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 36,
+          "e": 36,
+          "l": "Luke 3:36"
+        }
+      ],
+      "note": "Luke 3:36 (following the Septuagint of Gen 11:12-13) places Cainan between Arphaxad and Shelah; the Masoretic Hebrew text of Genesis 11:12 and 1 Chronicles 1:24 goes directly from Arphaxad to Shelah.",
+      "ni": 332
+    },
+    {
+      "id": "shelah",
+      "n": "Shelah",
+      "g": -20,
+      "br": "anc",
+      "r": "Ancestor of Abraham",
+      "p": [
+        "arphaxad",
+        "cainan-luke"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 11,
+          "v": 12,
+          "e": 15,
+          "l": "Genesis 11:12–15"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 24,
+          "e": 24,
+          "l": "1 Chronicles 1:24"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 35,
+          "e": 36,
+          "l": "Luke 3:35–36"
+        }
+      ],
+      "note": "Son of Arphaxad in Genesis 11:12 and 1 Chronicles 1:24; son of Cainan in Luke 3:35-36."
+    },
+    {
+      "id": "eber",
+      "n": "Eber",
+      "g": -19,
+      "br": "anc",
+      "r": "Ancestor of the Hebrews",
+      "p": [
+        "shelah"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 11,
+          "v": 14,
+          "e": 17,
+          "l": "Genesis 11:14–17"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 25,
+          "e": 25,
+          "l": "1 Chronicles 1:25"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 35,
+          "e": 35,
+          "l": "Luke 3:35"
+        }
+      ],
+      "ni": 211
+    },
+    {
+      "id": "peleg",
+      "n": "Peleg",
+      "g": -18,
+      "br": "anc",
+      "r": "Son of Eber",
+      "p": [
+        "eber"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 11,
+          "v": 16,
+          "e": 19,
+          "l": "Genesis 11:16–19"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 25,
+          "e": 25,
+          "l": "1 Chronicles 1:25"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 35,
+          "e": 35,
+          "l": "Luke 3:35"
+        }
+      ],
+      "ni": 317
+    },
+    {
+      "id": "reu",
+      "n": "Reu",
+      "g": -17,
+      "br": "anc",
+      "r": "Son of Peleg",
+      "p": [
+        "peleg"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 11,
+          "v": 18,
+          "e": 21,
+          "l": "Genesis 11:18–21"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 25,
+          "e": 25,
+          "l": "1 Chronicles 1:25"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 35,
+          "e": 35,
+          "l": "Luke 3:35"
+        }
+      ],
+      "ni": 399
+    },
+    {
+      "id": "serug",
+      "n": "Serug",
+      "g": -16,
+      "br": "anc",
+      "r": "Son of Reu",
+      "p": [
+        "reu"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 11,
+          "v": 20,
+          "e": 23,
+          "l": "Genesis 11:20–23"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 26,
+          "e": 26,
+          "l": "1 Chronicles 1:26"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 35,
+          "e": 35,
+          "l": "Luke 3:35"
+        }
+      ],
+      "ni": 402
+    },
+    {
+      "id": "nahor",
+      "n": "Nahor",
+      "g": -15,
+      "br": "anc",
+      "r": "Grandfather of Abraham",
+      "p": [
+        "serug"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 11,
+          "v": 22,
+          "e": 25,
+          "l": "Genesis 11:22–25"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 26,
+          "e": 26,
+          "l": "1 Chronicles 1:26"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 34,
+          "e": 34,
+          "l": "Luke 3:34"
+        }
+      ],
+      "ni": 242
+    },
+    {
+      "id": "terah",
+      "n": "Terah",
+      "g": -14,
+      "br": "anc",
+      "r": "Father of Abraham",
+      "p": [
+        "nahor"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 11,
+          "v": 24,
+          "e": 26,
+          "l": "Genesis 11:24–26"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 26,
+          "e": 26,
+          "l": "1 Chronicles 1:26"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 34,
+          "e": 34,
+          "l": "Luke 3:34"
+        }
+      ],
+      "ni": 269
+    },
+    {
+      "id": "abraham",
+      "n": "Abraham",
+      "g": -13,
+      "br": "anc",
+      "r": "Father of Israel",
+      "p": [
+        "terah"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 11,
+          "v": 26,
+          "e": 26,
+          "l": "Genesis 11:26"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 27,
+          "e": 27,
+          "l": "1 Chronicles 1:27"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 1,
+          "e": 2,
+          "l": "Matthew 1:1–2"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 34,
+          "e": 34,
+          "l": "Luke 3:34"
+        }
+      ],
+      "ni": 8
+    },
+    {
+      "id": "isaac",
+      "n": "Isaac",
+      "g": -12,
+      "br": "anc",
+      "r": "Son of promise",
+      "p": [
+        "abraham"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 21,
+          "v": 1,
+          "e": 3,
+          "l": "Genesis 21:1–3"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 34,
+          "e": 34,
+          "l": "1 Chronicles 1:34"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 2,
+          "e": 2,
+          "l": "Matthew 1:2"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 34,
+          "e": 34,
+          "l": "Luke 3:34"
+        }
+      ],
+      "ni": 17
+    },
+    {
+      "id": "jacob",
+      "n": "Jacob (Israel)",
+      "g": -11,
+      "br": "anc",
+      "r": "Father of the twelve tribes",
+      "p": [
+        "isaac"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 25,
+          "v": 26,
+          "e": 26,
+          "l": "Genesis 25:26"
+        },
+        {
+          "b": 12,
+          "c": 1,
+          "v": 34,
+          "e": 34,
+          "l": "1 Chronicles 1:34"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 2,
+          "e": 2,
+          "l": "Matthew 1:2"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 34,
+          "e": 34,
+          "l": "Luke 3:34"
+        }
+      ],
+      "ni": 1096
+    },
+    {
+      "id": "judah",
+      "n": "Judah",
+      "g": -10,
+      "br": "anc",
+      "r": "Royal tribe of Israel",
+      "p": [
+        "jacob"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 29,
+          "v": 35,
+          "e": 35,
+          "l": "Genesis 29:35"
+        },
+        {
+          "b": 12,
+          "c": 2,
+          "v": 1,
+          "e": 4,
+          "l": "1 Chronicles 2:1–4"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 2,
+          "e": 3,
+          "l": "Matthew 1:2–3"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 33,
+          "e": 33,
+          "l": "Luke 3:33"
+        }
+      ],
+      "ni": 5
+    },
+    {
+      "id": "tamar-anc",
+      "n": "Tamar (mother of Perez)",
+      "g": -10,
+      "br": "anc",
+      "r": "Named in Matt 1:3",
+      "p": [],
+      "sp": [
+        "judah"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 38,
+          "v": 27,
+          "e": 30,
+          "l": "Genesis 38:27–30"
+        },
+        {
+          "b": 12,
+          "c": 2,
+          "v": 4,
+          "e": 4,
+          "l": "1 Chronicles 2:4"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 3,
+          "e": 3,
+          "l": "Matthew 1:3"
+        }
+      ],
+      "ni": 204
+    },
+    {
+      "id": "perez",
+      "n": "Perez",
+      "g": -9,
+      "br": "anc",
+      "r": "Son of Judah & Tamar",
+      "p": [
+        "judah",
+        "tamar-anc"
+      ],
+      "refs": [
+        {
+          "b": 0,
+          "c": 38,
+          "v": 29,
+          "e": 29,
+          "l": "Genesis 38:29"
+        },
+        {
+          "b": 7,
+          "c": 4,
+          "v": 18,
+          "e": 18,
+          "l": "Ruth 4:18"
+        },
+        {
+          "b": 12,
+          "c": 2,
+          "v": 4,
+          "e": 5,
+          "l": "1 Chronicles 2:4–5"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 3,
+          "e": 3,
+          "l": "Matthew 1:3"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 33,
+          "e": 33,
+          "l": "Luke 3:33"
+        }
+      ]
+    },
+    {
+      "id": "hezron",
+      "n": "Hezron",
+      "g": -8,
+      "br": "anc",
+      "r": "Son of Perez",
+      "p": [
+        "perez"
+      ],
+      "refs": [
+        {
+          "b": 7,
+          "c": 4,
+          "v": 18,
+          "e": 19,
+          "l": "Ruth 4:18–19"
+        },
+        {
+          "b": 12,
+          "c": 2,
+          "v": 5,
+          "e": 9,
+          "l": "1 Chronicles 2:5–9"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 3,
+          "e": 3,
+          "l": "Matthew 1:3"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 33,
+          "e": 33,
+          "l": "Luke 3:33"
+        }
+      ],
+      "ni": 198
+    },
+    {
+      "id": "ram",
+      "n": "Ram (Arni)",
+      "g": -7,
+      "br": "anc",
+      "r": "Son of Hezron",
+      "p": [
+        "hezron"
+      ],
+      "refs": [
+        {
+          "b": 7,
+          "c": 4,
+          "v": 19,
+          "e": 19,
+          "l": "Ruth 4:19"
+        },
+        {
+          "b": 12,
+          "c": 2,
+          "v": 9,
+          "e": 10,
+          "l": "1 Chronicles 2:9–10"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 3,
+          "e": 4,
+          "l": "Matthew 1:3–4"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 33,
+          "e": 33,
+          "l": "Luke 3:33"
+        }
+      ],
+      "note": "Luke 3:33 reads 'Admin, son of Arni' between Amminadab and Hezron (textual variant of Ram/Aram).",
+      "ni": 397
+    },
+    {
+      "id": "amminadab",
+      "n": "Amminadab",
+      "g": -6,
+      "br": "anc",
+      "r": "Son of Ram",
+      "p": [
+        "ram"
+      ],
+      "refs": [
+        {
+          "b": 7,
+          "c": 4,
+          "v": 19,
+          "e": 20,
+          "l": "Ruth 4:19–20"
+        },
+        {
+          "b": 12,
+          "c": 2,
+          "v": 10,
+          "e": 10,
+          "l": "1 Chronicles 2:10"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 4,
+          "e": 4,
+          "l": "Matthew 1:4"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 33,
+          "e": 33,
+          "l": "Luke 3:33"
+        }
+      ],
+      "ni": 228
+    },
+    {
+      "id": "nahshon",
+      "n": "Nahshon",
+      "g": -5,
+      "br": "anc",
+      "r": "Leader of Judah",
+      "p": [
+        "amminadab"
+      ],
+      "refs": [
+        {
+          "b": 7,
+          "c": 4,
+          "v": 20,
+          "e": 20,
+          "l": "Ruth 4:20"
+        },
+        {
+          "b": 12,
+          "c": 2,
+          "v": 10,
+          "e": 11,
+          "l": "1 Chronicles 2:10–11"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 4,
+          "e": 4,
+          "l": "Matthew 1:4"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 32,
+          "e": 32,
+          "l": "Luke 3:32"
+        }
+      ]
+    },
+    {
+      "id": "salmon",
+      "n": "Salmon",
+      "g": -4,
+      "br": "anc",
+      "r": "Father of Boaz",
+      "p": [
+        "nahshon"
+      ],
+      "refs": [
+        {
+          "b": 7,
+          "c": 4,
+          "v": 20,
+          "e": 21,
+          "l": "Ruth 4:20–21"
+        },
+        {
+          "b": 12,
+          "c": 2,
+          "v": 11,
+          "e": 11,
+          "l": "1 Chronicles 2:11"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 4,
+          "e": 5,
+          "l": "Matthew 1:4–5"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 32,
+          "e": 32,
+          "l": "Luke 3:32"
+        }
+      ],
+      "ni": 401
+    },
+    {
+      "id": "rahab",
+      "n": "Rahab",
+      "g": -4,
+      "br": "anc",
+      "r": "Mother of Boaz (Matt 1:5)",
+      "p": [],
+      "sp": [
+        "salmon"
+      ],
+      "refs": [
+        {
+          "b": 39,
+          "c": 1,
+          "v": 5,
+          "e": 5,
+          "l": "Matthew 1:5"
+        }
+      ],
+      "ni": 318
+    },
+    {
+      "id": "boaz",
+      "n": "Boaz",
+      "g": -3,
+      "br": "anc",
+      "r": "Kinsman-redeemer of Bethlehem",
+      "p": [
+        "salmon",
+        "rahab"
+      ],
+      "refs": [
+        {
+          "b": 7,
+          "c": 4,
+          "v": 13,
+          "e": 21,
+          "l": "Ruth 4:13–21"
+        },
+        {
+          "b": 12,
+          "c": 2,
+          "v": 11,
+          "e": 12,
+          "l": "1 Chronicles 2:11–12"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 5,
+          "e": 5,
+          "l": "Matthew 1:5"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 32,
+          "e": 32,
+          "l": "Luke 3:32"
+        }
+      ],
+      "ni": 119
+    },
+    {
+      "id": "ruth",
+      "n": "Ruth",
+      "g": -3,
+      "br": "anc",
+      "r": "Moabitess; great-grandmother of David",
+      "p": [],
+      "sp": [
+        "boaz"
+      ],
+      "refs": [
+        {
+          "b": 7,
+          "c": 4,
+          "v": 13,
+          "e": 17,
+          "l": "Ruth 4:13–17"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 5,
+          "e": 5,
+          "l": "Matthew 1:5"
+        }
+      ],
+      "ni": 203
+    },
+    {
+      "id": "obed",
+      "n": "Obed",
+      "g": -2,
+      "br": "anc",
+      "r": "Grandfather of David",
+      "p": [
+        "boaz",
+        "ruth"
+      ],
+      "refs": [
+        {
+          "b": 7,
+          "c": 4,
+          "v": 17,
+          "e": 22,
+          "l": "Ruth 4:17–22"
+        },
+        {
+          "b": 12,
+          "c": 2,
+          "v": 12,
+          "e": 12,
+          "l": "1 Chronicles 2:12"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 5,
+          "e": 5,
+          "l": "Matthew 1:5"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 32,
+          "e": 32,
+          "l": "Luke 3:32"
+        }
+      ],
+      "ni": 393
+    },
+    {
+      "id": "jesse",
+      "n": "Jesse",
+      "g": -1,
+      "br": "anc",
+      "r": "Father of David, of Bethlehem",
+      "p": [
+        "obed"
+      ],
+      "refs": [
+        {
+          "b": 7,
+          "c": 4,
+          "v": 17,
+          "e": 22,
+          "l": "Ruth 4:17–22"
+        },
+        {
+          "b": 8,
+          "c": 16,
+          "v": 1,
+          "e": 13,
+          "l": "1 Samuel 16:1–13"
+        },
+        {
+          "b": 12,
+          "c": 2,
+          "v": 12,
+          "e": 15,
+          "l": "1 Chronicles 2:12–15"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 5,
+          "e": 6,
+          "l": "Matthew 1:5–6"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 32,
+          "e": 32,
+          "l": "Luke 3:32"
+        }
+      ],
+      "note": "1 Samuel 16:10-11 and 17:12 mention eight sons of Jesse; 1 Chronicles 2:13-15 lists seven.",
+      "ni": 62
+    },
+    {
+      "id": "david",
+      "n": "King David",
+      "g": 0,
+      "br": "david",
+      "r": "King of Israel (40-year reign)",
+      "p": [
+        "jesse"
+      ],
+      "sp": [
+        "michal",
+        "ahinoam",
+        "abigail",
+        "maacah",
+        "haggith",
+        "abital",
+        "eglah",
+        "bathsheba"
+      ],
+      "refs": [
+        {
+          "b": 8,
+          "c": 16,
+          "v": 12,
+          "e": 13,
+          "l": "1 Samuel 16:12–13"
+        },
+        {
+          "b": 9,
+          "c": 5,
+          "v": 4,
+          "e": 5,
+          "l": "2 Samuel 5:4–5"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 1,
+          "e": 9,
+          "l": "1 Chronicles 3:1–9"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 6,
+          "e": 6,
+          "l": "Matthew 1:6"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 31,
+          "e": 31,
+          "l": "Luke 3:31"
+        }
+      ],
+      "note": "Anointed king over Judah at age 30; reigned 7 years and 6 months in Hebron and 33 years in Jerusalem (2 Samuel 5:4-5). Both Matthew 1 (via Solomon) and Luke 3 (via Nathan) trace Jesus' lineage through David.",
+      "ni": 2
+    },
+    {
+      "id": "michal",
+      "n": "Michal",
+      "g": 0,
+      "br": "house",
+      "r": "Daughter of Saul; wife of David",
+      "p": [],
+      "sp": [
+        "david"
+      ],
+      "refs": [
+        {
+          "b": 8,
+          "c": 18,
+          "v": 27,
+          "e": 27,
+          "l": "1 Samuel 18:27"
+        },
+        {
+          "b": 9,
+          "c": 6,
+          "v": 20,
+          "e": 23,
+          "l": "2 Samuel 6:20–23"
+        }
+      ],
+      "note": "2 Samuel 6:23 notes Michal had no children to the day of her death.",
+      "ni": 163
+    },
+    {
+      "id": "ahinoam",
+      "n": "Ahinoam of Jezreel",
+      "g": 0,
+      "br": "house",
+      "r": "Wife of David",
+      "p": [],
+      "sp": [
+        "david"
+      ],
+      "refs": [
+        {
+          "b": 8,
+          "c": 25,
+          "v": 43,
+          "e": 43,
+          "l": "1 Samuel 25:43"
+        },
+        {
+          "b": 9,
+          "c": 3,
+          "v": 2,
+          "e": 2,
+          "l": "2 Samuel 3:2"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 1,
+          "e": 1,
+          "l": "1 Chronicles 3:1"
+        }
+      ],
+      "ni": 359
+    },
+    {
+      "id": "abigail",
+      "n": "Abigail of Carmel",
+      "g": 0,
+      "br": "house",
+      "r": "Wife of David",
+      "p": [],
+      "sp": [
+        "david"
+      ],
+      "refs": [
+        {
+          "b": 8,
+          "c": 25,
+          "v": 39,
+          "e": 42,
+          "l": "1 Samuel 25:39–42"
+        },
+        {
+          "b": 9,
+          "c": 3,
+          "v": 3,
+          "e": 3,
+          "l": "2 Samuel 3:3"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 1,
+          "e": 1,
+          "l": "1 Chronicles 3:1"
+        }
+      ],
+      "ni": 180
+    },
+    {
+      "id": "maacah",
+      "n": "Maacah of Geshur",
+      "g": 0,
+      "br": "house",
+      "r": "Wife of David; daughter of King Talmai",
+      "p": [],
+      "sp": [
+        "david"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 3,
+          "v": 3,
+          "e": 3,
+          "l": "2 Samuel 3:3"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 2,
+          "e": 2,
+          "l": "1 Chronicles 3:2"
+        }
+      ],
+      "ni": 313
+    },
+    {
+      "id": "haggith",
+      "n": "Haggith",
+      "g": 0,
+      "br": "house",
+      "r": "Wife of David",
+      "p": [],
+      "sp": [
+        "david"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 3,
+          "v": 4,
+          "e": 4,
+          "l": "2 Samuel 3:4"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 2,
+          "e": 2,
+          "l": "1 Chronicles 3:2"
+        }
+      ],
+      "ni": 450
+    },
+    {
+      "id": "abital",
+      "n": "Abital",
+      "g": 0,
+      "br": "house",
+      "r": "Wife of David",
+      "p": [],
+      "sp": [
+        "david"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 3,
+          "v": 4,
+          "e": 4,
+          "l": "2 Samuel 3:4"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 3,
+          "e": 3,
+          "l": "1 Chronicles 3:3"
+        }
+      ],
+      "ni": 834
+    },
+    {
+      "id": "eglah",
+      "n": "Eglah",
+      "g": 0,
+      "br": "house",
+      "r": "Wife of David",
+      "p": [],
+      "sp": [
+        "david"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 3,
+          "v": 5,
+          "e": 5,
+          "l": "2 Samuel 3:5"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 3,
+          "e": 3,
+          "l": "1 Chronicles 3:3"
+        }
+      ],
+      "ni": 954
+    },
+    {
+      "id": "bathsheba",
+      "n": "Bathsheba",
+      "g": 0,
+      "br": "house",
+      "r": "Wife of David; mother of Solomon & Nathan",
+      "p": [],
+      "sp": [
+        "david"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 11,
+          "v": 3,
+          "e": 3,
+          "l": "2 Samuel 11:3"
+        },
+        {
+          "b": 9,
+          "c": 12,
+          "v": 24,
+          "e": 24,
+          "l": "2 Samuel 12:24"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 5,
+          "e": 5,
+          "l": "1 Chronicles 3:5"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 6,
+          "e": 6,
+          "l": "Matthew 1:6"
+        }
+      ]
+    },
+    {
+      "id": "amnon",
+      "n": "Amnon",
+      "g": 1,
+      "br": "house",
+      "r": "Firstborn son (Hebron)",
+      "p": [
+        "david",
+        "ahinoam"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 3,
+          "v": 2,
+          "e": 2,
+          "l": "2 Samuel 3:2"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 1,
+          "e": 1,
+          "l": "1 Chronicles 3:1"
+        },
+        {
+          "b": 9,
+          "c": 13,
+          "v": 1,
+          "e": 29,
+          "l": "2 Samuel 13:1–29"
+        }
+      ],
+      "ni": 125
+    },
+    {
+      "id": "chileab",
+      "n": "Chileab (Daniel)",
+      "g": 1,
+      "br": "house",
+      "r": "Second son (Hebron)",
+      "p": [
+        "david",
+        "abigail"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 3,
+          "v": 3,
+          "e": 3,
+          "l": "2 Samuel 3:3"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 1,
+          "e": 1,
+          "l": "1 Chronicles 3:1"
+        }
+      ],
+      "note": "Called Chileab in 2 Samuel 3:3 and Daniel in 1 Chronicles 3:1.",
+      "ni": 937
+    },
+    {
+      "id": "absalom",
+      "n": "Absalom",
+      "g": 1,
+      "br": "house",
+      "r": "Third son (Hebron)",
+      "p": [
+        "david",
+        "maacah"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 3,
+          "v": 3,
+          "e": 3,
+          "l": "2 Samuel 3:3"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 2,
+          "e": 2,
+          "l": "1 Chronicles 3:2"
+        },
+        {
+          "b": 9,
+          "c": 15,
+          "v": 1,
+          "e": 14,
+          "l": "2 Samuel 15:1–14"
+        },
+        {
+          "b": 9,
+          "c": 18,
+          "v": 14,
+          "e": 15,
+          "l": "2 Samuel 18:14–15"
+        }
+      ],
+      "ni": 24
+    },
+    {
+      "id": "adonijah",
+      "n": "Adonijah",
+      "g": 1,
+      "br": "house",
+      "r": "Fourth son (Hebron)",
+      "p": [
+        "david",
+        "haggith"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 3,
+          "v": 4,
+          "e": 4,
+          "l": "2 Samuel 3:4"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 2,
+          "e": 2,
+          "l": "1 Chronicles 3:2"
+        },
+        {
+          "b": 10,
+          "c": 1,
+          "v": 5,
+          "e": 10,
+          "l": "1 Kings 1:5–10"
+        }
+      ],
+      "ni": 107
+    },
+    {
+      "id": "shephatiah",
+      "n": "Shephatiah",
+      "g": 1,
+      "br": "house",
+      "r": "Fifth son (Hebron)",
+      "p": [
+        "david",
+        "abital"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 3,
+          "v": 4,
+          "e": 4,
+          "l": "2 Samuel 3:4"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 3,
+          "e": 3,
+          "l": "1 Chronicles 3:3"
+        }
+      ],
+      "ni": 792
+    },
+    {
+      "id": "ithream",
+      "n": "Ithream",
+      "g": 1,
+      "br": "house",
+      "r": "Sixth son (Hebron)",
+      "p": [
+        "david",
+        "eglah"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 3,
+          "v": 5,
+          "e": 5,
+          "l": "2 Samuel 3:5"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 3,
+          "e": 3,
+          "l": "1 Chronicles 3:3"
+        }
+      ],
+      "ni": 1089
+    },
+    {
+      "id": "tamar-dau",
+      "n": "Tamar (daughter)",
+      "g": 1,
+      "br": "house",
+      "r": "Daughter of David; sister of Absalom",
+      "p": [
+        "david",
+        "maacah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 9,
+          "e": 9,
+          "l": "1 Chronicles 3:9"
+        },
+        {
+          "b": 9,
+          "c": 13,
+          "v": 1,
+          "e": 20,
+          "l": "2 Samuel 13:1–20"
+        }
+      ],
+      "ni": 204
+    },
+    {
+      "id": "shimea",
+      "n": "Shimea (Shammua)",
+      "g": 1,
+      "br": "house",
+      "r": "Son by Bathsheba (Jerusalem)",
+      "p": [
+        "david",
+        "bathsheba"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 5,
+          "e": 5,
+          "l": "1 Chronicles 3:5"
+        },
+        {
+          "b": 9,
+          "c": 5,
+          "v": 14,
+          "e": 14,
+          "l": "2 Samuel 5:14"
+        }
+      ],
+      "ni": 783
+    },
+    {
+      "id": "shobab",
+      "n": "Shobab",
+      "g": 1,
+      "br": "house",
+      "r": "Son by Bathsheba (Jerusalem)",
+      "p": [
+        "david",
+        "bathsheba"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 5,
+          "e": 5,
+          "l": "1 Chronicles 3:5"
+        },
+        {
+          "b": 9,
+          "c": 5,
+          "v": 14,
+          "e": 14,
+          "l": "2 Samuel 5:14"
+        }
+      ],
+      "ni": 798
+    },
+    {
+      "id": "nathan-son",
+      "n": "Nathan",
+      "g": 1,
+      "br": "luke",
+      "r": "Son by Bathsheba; head of Luke 3 line",
+      "p": [
+        "david",
+        "bathsheba"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 5,
+          "v": 14,
+          "e": 14,
+          "l": "2 Samuel 5:14"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 5,
+          "e": 5,
+          "l": "1 Chronicles 3:5"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 31,
+          "e": 31,
+          "l": "Luke 3:31"
+        }
+      ],
+      "note": "Luke 3:31 traces Jesus' ancestry through David's son Nathan, whereas Matthew 1:6 traces the royal line through Solomon.",
+      "ni": 86
+    },
+    {
+      "id": "solomon",
+      "n": "Solomon",
+      "g": 1,
+      "br": "judah",
+      "r": "King of Israel; head of Matthew 1 line",
+      "p": [
+        "david",
+        "bathsheba"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 12,
+          "v": 24,
+          "e": 25,
+          "l": "2 Samuel 12:24–25"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 5,
+          "e": 5,
+          "l": "1 Chronicles 3:5"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 10,
+          "e": 10,
+          "l": "1 Chronicles 3:10"
+        },
+        {
+          "b": 10,
+          "c": 1,
+          "v": 39,
+          "e": 39,
+          "l": "1 Kings 1:39"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 6,
+          "e": 7,
+          "l": "Matthew 1:6–7"
+        }
+      ],
+      "ni": 9
+    },
+    {
+      "id": "ibhar",
+      "n": "Ibhar",
+      "g": 1,
+      "br": "house",
+      "r": "Son of David (Jerusalem)",
+      "p": [
+        "david"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 5,
+          "v": 15,
+          "e": 15,
+          "l": "2 Samuel 5:15"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 6,
+          "e": 6,
+          "l": "1 Chronicles 3:6"
+        }
+      ],
+      "ni": 714
+    },
+    {
+      "id": "elishua",
+      "n": "Elishua",
+      "g": 1,
+      "br": "house",
+      "r": "Son of David (Jerusalem)",
+      "p": [
+        "david"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 5,
+          "v": 15,
+          "e": 15,
+          "l": "2 Samuel 5:15"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 6,
+          "e": 6,
+          "l": "1 Chronicles 3:6"
+        }
+      ],
+      "ni": 687
+    },
+    {
+      "id": "eliphelet1",
+      "n": "Eliphelet (I)",
+      "g": 1,
+      "br": "house",
+      "r": "Son of David (1 Chr 3:6)",
+      "p": [
+        "david"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 6,
+          "e": 6,
+          "l": "1 Chronicles 3:6"
+        }
+      ],
+      "note": "1 Chronicles 3:6-8 lists thirteen sons born in Jerusalem (including two named Eliphelet and Nogah); 2 Samuel 5:14-16 lists eleven.",
+      "ni": 684
+    },
+    {
+      "id": "nogah",
+      "n": "Nogah",
+      "g": 1,
+      "br": "house",
+      "r": "Son of David (1 Chr 3:7)",
+      "p": [
+        "david"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 7,
+          "e": 7,
+          "l": "1 Chronicles 3:7"
+        }
+      ],
+      "ni": 1241
+    },
+    {
+      "id": "nepheg",
+      "n": "Nepheg",
+      "g": 1,
+      "br": "house",
+      "r": "Son of David (Jerusalem)",
+      "p": [
+        "david"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 5,
+          "v": 15,
+          "e": 15,
+          "l": "2 Samuel 5:15"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 7,
+          "e": 7,
+          "l": "1 Chronicles 3:7"
+        }
+      ],
+      "ni": 766
+    },
+    {
+      "id": "japhia",
+      "n": "Japhia",
+      "g": 1,
+      "br": "house",
+      "r": "Son of David (Jerusalem)",
+      "p": [
+        "david"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 5,
+          "v": 15,
+          "e": 15,
+          "l": "2 Samuel 5:15"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 7,
+          "e": 7,
+          "l": "1 Chronicles 3:7"
+        }
+      ],
+      "ni": 722
+    },
+    {
+      "id": "elishama",
+      "n": "Elishama",
+      "g": 1,
+      "br": "house",
+      "r": "Son of David (Jerusalem)",
+      "p": [
+        "david"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 5,
+          "v": 16,
+          "e": 16,
+          "l": "2 Samuel 5:16"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 8,
+          "e": 8,
+          "l": "1 Chronicles 3:8"
+        }
+      ],
+      "ni": 371
+    },
+    {
+      "id": "eliada",
+      "n": "Eliada (Beeliada)",
+      "g": 1,
+      "br": "house",
+      "r": "Son of David (Jerusalem)",
+      "p": [
+        "david"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 5,
+          "v": 16,
+          "e": 16,
+          "l": "2 Samuel 5:16"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 8,
+          "e": 8,
+          "l": "1 Chronicles 3:8"
+        },
+        {
+          "b": 12,
+          "c": 14,
+          "v": 7,
+          "e": 7,
+          "l": "1 Chronicles 14:7"
+        }
+      ],
+      "ni": 681
+    },
+    {
+      "id": "eliphelet2",
+      "n": "Eliphelet (II)",
+      "g": 1,
+      "br": "house",
+      "r": "Son of David (Jerusalem)",
+      "p": [
+        "david"
+      ],
+      "refs": [
+        {
+          "b": 9,
+          "c": 5,
+          "v": 16,
+          "e": 16,
+          "l": "2 Samuel 5:16"
+        },
+        {
+          "b": 12,
+          "c": 3,
+          "v": 8,
+          "e": 8,
+          "l": "1 Chronicles 3:8"
+        }
+      ],
+      "ni": 684
+    },
+    {
+      "id": "rehoboam",
+      "n": "Rehoboam",
+      "g": 2,
+      "br": "judah",
+      "r": "King of Judah",
+      "p": [
+        "solomon"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 10,
+          "e": 10,
+          "l": "1 Chronicles 3:10"
+        },
+        {
+          "b": 10,
+          "c": 11,
+          "v": 43,
+          "e": 43,
+          "l": "1 Kings 11:43"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 7,
+          "e": 7,
+          "l": "Matthew 1:7"
+        }
+      ],
+      "ni": 64
+    },
+    {
+      "id": "abijah",
+      "n": "Abijah",
+      "g": 3,
+      "br": "judah",
+      "r": "King of Judah",
+      "p": [
+        "rehoboam"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 10,
+          "e": 10,
+          "l": "1 Chronicles 3:10"
+        },
+        {
+          "b": 10,
+          "c": 14,
+          "v": 31,
+          "e": 31,
+          "l": "1 Kings 14:31"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 7,
+          "e": 7,
+          "l": "Matthew 1:7"
+        }
+      ],
+      "ni": 132
+    },
+    {
+      "id": "asa",
+      "n": "Asa",
+      "g": 4,
+      "br": "judah",
+      "r": "King of Judah",
+      "p": [
+        "abijah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 10,
+          "e": 10,
+          "l": "1 Chronicles 3:10"
+        },
+        {
+          "b": 10,
+          "c": 15,
+          "v": 8,
+          "e": 8,
+          "l": "1 Kings 15:8"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 7,
+          "e": 8,
+          "l": "Matthew 1:7–8"
+        }
+      ],
+      "ni": 44
+    },
+    {
+      "id": "jehoshaphat",
+      "n": "Jehoshaphat",
+      "g": 5,
+      "br": "judah",
+      "r": "King of Judah",
+      "p": [
+        "asa"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 10,
+          "e": 10,
+          "l": "1 Chronicles 3:10"
+        },
+        {
+          "b": 10,
+          "c": 15,
+          "v": 24,
+          "e": 24,
+          "l": "1 Kings 15:24"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 8,
+          "e": 8,
+          "l": "Matthew 1:8"
+        }
+      ],
+      "ni": 38
+    },
+    {
+      "id": "joram",
+      "n": "Joram (Jehoram)",
+      "g": 6,
+      "br": "judah",
+      "r": "King of Judah",
+      "p": [
+        "jehoshaphat"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 11,
+          "e": 11,
+          "l": "1 Chronicles 3:11"
+        },
+        {
+          "b": 11,
+          "c": 8,
+          "v": 16,
+          "e": 16,
+          "l": "2 Kings 8:16"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 8,
+          "e": 8,
+          "l": "Matthew 1:8"
+        }
+      ],
+      "ni": 142
+    },
+    {
+      "id": "ahaziah",
+      "n": "Ahaziah",
+      "g": 7,
+      "br": "judah",
+      "r": "King of Judah (omitted in Matt 1)",
+      "p": [
+        "joram"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 11,
+          "e": 11,
+          "l": "1 Chronicles 3:11"
+        },
+        {
+          "b": 11,
+          "c": 8,
+          "v": 25,
+          "e": 25,
+          "l": "2 Kings 8:25"
+        }
+      ],
+      "note": "Matthew 1:8 skips three generations between Joram and Uzziah (Ahaziah, Joash, and Amaziah) to arrange the genealogy into three sets of fourteen.",
+      "ni": 97
+    },
+    {
+      "id": "joash",
+      "n": "Joash",
+      "g": 8,
+      "br": "judah",
+      "r": "King of Judah (omitted in Matt 1)",
+      "p": [
+        "ahaziah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 11,
+          "e": 11,
+          "l": "1 Chronicles 3:11"
+        },
+        {
+          "b": 11,
+          "c": 11,
+          "v": 2,
+          "e": 12,
+          "l": "2 Kings 11:2–12"
+        }
+      ],
+      "note": "Skipped in Matthew 1:8 between Joram and Uzziah.",
+      "ni": 102
+    },
+    {
+      "id": "amaziah",
+      "n": "Amaziah",
+      "g": 9,
+      "br": "judah",
+      "r": "King of Judah (omitted in Matt 1)",
+      "p": [
+        "joash"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 12,
+          "e": 12,
+          "l": "1 Chronicles 3:12"
+        },
+        {
+          "b": 11,
+          "c": 14,
+          "v": 1,
+          "e": 2,
+          "l": "2 Kings 14:1–2"
+        }
+      ],
+      "note": "Skipped in Matthew 1:8 between Joram and Uzziah.",
+      "ni": 77
+    },
+    {
+      "id": "uzziah",
+      "n": "Uzziah (Azariah)",
+      "g": 10,
+      "br": "judah",
+      "r": "King of Judah",
+      "p": [
+        "amaziah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 12,
+          "e": 12,
+          "l": "1 Chronicles 3:12"
+        },
+        {
+          "b": 11,
+          "c": 15,
+          "v": 1,
+          "e": 2,
+          "l": "2 Kings 15:1–2"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 8,
+          "e": 9,
+          "l": "Matthew 1:8–9"
+        }
+      ],
+      "ni": 81
+    },
+    {
+      "id": "jotham",
+      "n": "Jotham",
+      "g": 11,
+      "br": "judah",
+      "r": "King of Judah",
+      "p": [
+        "uzziah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 12,
+          "e": 12,
+          "l": "1 Chronicles 3:12"
+        },
+        {
+          "b": 11,
+          "c": 15,
+          "v": 32,
+          "e": 32,
+          "l": "2 Kings 15:32"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 9,
+          "e": 9,
+          "l": "Matthew 1:9"
+        }
+      ],
+      "ni": 136
+    },
+    {
+      "id": "ahaz",
+      "n": "Ahaz",
+      "g": 12,
+      "br": "judah",
+      "r": "King of Judah",
+      "p": [
+        "jotham"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 13,
+          "e": 13,
+          "l": "1 Chronicles 3:13"
+        },
+        {
+          "b": 11,
+          "c": 16,
+          "v": 1,
+          "e": 2,
+          "l": "2 Kings 16:1–2"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 9,
+          "e": 9,
+          "l": "Matthew 1:9"
+        }
+      ],
+      "ni": 71
+    },
+    {
+      "id": "hezekiah",
+      "n": "Hezekiah",
+      "g": 13,
+      "br": "judah",
+      "r": "King of Judah",
+      "p": [
+        "ahaz"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 13,
+          "e": 13,
+          "l": "1 Chronicles 3:13"
+        },
+        {
+          "b": 11,
+          "c": 18,
+          "v": 1,
+          "e": 2,
+          "l": "2 Kings 18:1–2"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 9,
+          "e": 10,
+          "l": "Matthew 1:9–10"
+        }
+      ],
+      "ni": 20
+    },
+    {
+      "id": "manasseh",
+      "n": "Manasseh",
+      "g": 14,
+      "br": "judah",
+      "r": "King of Judah",
+      "p": [
+        "hezekiah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 13,
+          "e": 13,
+          "l": "1 Chronicles 3:13"
+        },
+        {
+          "b": 11,
+          "c": 21,
+          "v": 1,
+          "e": 1,
+          "l": "2 Kings 21:1"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 10,
+          "e": 10,
+          "l": "Matthew 1:10"
+        }
+      ],
+      "ni": 22
+    },
+    {
+      "id": "amon",
+      "n": "Amon",
+      "g": 15,
+      "br": "judah",
+      "r": "King of Judah",
+      "p": [
+        "manasseh"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 14,
+          "e": 14,
+          "l": "1 Chronicles 3:14"
+        },
+        {
+          "b": 11,
+          "c": 21,
+          "v": 19,
+          "e": 19,
+          "l": "2 Kings 21:19"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 10,
+          "e": 10,
+          "l": "Matthew 1:10"
+        }
+      ],
+      "ni": 169
+    },
+    {
+      "id": "josiah",
+      "n": "Josiah",
+      "g": 16,
+      "br": "judah",
+      "r": "King of Judah",
+      "p": [
+        "amon"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 14,
+          "e": 15,
+          "l": "1 Chronicles 3:14–15"
+        },
+        {
+          "b": 11,
+          "c": 22,
+          "v": 1,
+          "e": 2,
+          "l": "2 Kings 22:1–2"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 10,
+          "e": 11,
+          "l": "Matthew 1:10–11"
+        }
+      ],
+      "ni": 52
+    },
+    {
+      "id": "johanan-jos",
+      "n": "Johanan",
+      "g": 17,
+      "br": "judah",
+      "r": "Firstborn of Josiah",
+      "p": [
+        "josiah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 15,
+          "e": 15,
+          "l": "1 Chronicles 3:15"
+        }
+      ],
+      "ni": 173
+    },
+    {
+      "id": "jehoiakim",
+      "n": "Jehoiakim",
+      "g": 17,
+      "br": "judah",
+      "r": "King of Judah (omitted in Matt 1)",
+      "p": [
+        "josiah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 15,
+          "e": 16,
+          "l": "1 Chronicles 3:15–16"
+        },
+        {
+          "b": 11,
+          "c": 23,
+          "v": 34,
+          "e": 36,
+          "l": "2 Kings 23:34–36"
+        }
+      ],
+      "note": "Matthew 1:11 skips Jehoiakim and names Josiah as the ancestor of Jeconiah and his brothers at the exile.",
+      "ni": 74
+    },
+    {
+      "id": "zedekiah",
+      "n": "Zedekiah",
+      "g": 17,
+      "br": "judah",
+      "r": "Last king of Judah before exile",
+      "p": [
+        "josiah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 15,
+          "e": 15,
+          "l": "1 Chronicles 3:15"
+        },
+        {
+          "b": 11,
+          "c": 24,
+          "v": 17,
+          "e": 18,
+          "l": "2 Kings 24:17–18"
+        }
+      ],
+      "ni": 42
+    },
+    {
+      "id": "shallum",
+      "n": "Shallum (Jehoahaz)",
+      "g": 17,
+      "br": "judah",
+      "r": "King of Judah (3 months)",
+      "p": [
+        "josiah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 15,
+          "e": 15,
+          "l": "1 Chronicles 3:15"
+        },
+        {
+          "b": 11,
+          "c": 23,
+          "v": 30,
+          "e": 31,
+          "l": "2 Kings 23:30–31"
+        }
+      ],
+      "ni": 487
+    },
+    {
+      "id": "jeconiah",
+      "n": "Jeconiah (Jehoiachin)",
+      "g": 18,
+      "br": "judah",
+      "r": "Captive king of Judah",
+      "p": [
+        "jehoiakim"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 16,
+          "e": 17,
+          "l": "1 Chronicles 3:16–17"
+        },
+        {
+          "b": 11,
+          "c": 24,
+          "v": 8,
+          "e": 12,
+          "l": "2 Kings 24:8–12"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 11,
+          "e": 12,
+          "l": "Matthew 1:11–12"
+        }
+      ],
+      "ni": 121
+    },
+    {
+      "id": "shealtiel",
+      "n": "Shealtiel",
+      "g": 19,
+      "br": "chr",
+      "r": "Son of Jeconiah",
+      "p": [
+        "jeconiah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 17,
+          "e": 17,
+          "l": "1 Chronicles 3:17"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 12,
+          "e": 12,
+          "l": "Matthew 1:12"
+        }
+      ],
+      "note": "1 Chronicles 3:17-19 lists Zerubbabel as son of Pedaiah (Shealtiel's brother), while Matthew 1:12 and Ezra 3:2 call Zerubbabel son of Shealtiel (often explained via levirate marriage). Luke 3:27 also names a Shealtiel and Zerubbabel in Nathan's line.",
+      "ni": 2791
+    },
+    {
+      "id": "malchiram",
+      "n": "Malchiram",
+      "g": 19,
+      "br": "chr",
+      "r": "Son of Jeconiah",
+      "p": [
+        "jeconiah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 18,
+          "e": 18,
+          "l": "1 Chronicles 3:18"
+        }
+      ],
+      "ni": 2490
+    },
+    {
+      "id": "pedaiah",
+      "n": "Pedaiah",
+      "g": 19,
+      "br": "chr",
+      "r": "Son of Jeconiah; father of Zerubbabel (1 Chr 3:19)",
+      "p": [
+        "jeconiah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 18,
+          "e": 19,
+          "l": "1 Chronicles 3:18–19"
+        }
+      ],
+      "ni": 1256
+    },
+    {
+      "id": "shenazzar",
+      "n": "Shenazzar",
+      "g": 19,
+      "br": "chr",
+      "r": "Son of Jeconiah",
+      "p": [
+        "jeconiah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 18,
+          "e": 18,
+          "l": "1 Chronicles 3:18"
+        }
+      ],
+      "ni": 2908
+    },
+    {
+      "id": "jekamiah",
+      "n": "Jekamiah",
+      "g": 19,
+      "br": "chr",
+      "r": "Son of Jeconiah",
+      "p": [
+        "jeconiah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 18,
+          "e": 18,
+          "l": "1 Chronicles 3:18"
+        }
+      ],
+      "ni": 2245
+    },
+    {
+      "id": "hoshama",
+      "n": "Hoshama",
+      "g": 19,
+      "br": "chr",
+      "r": "Son of Jeconiah",
+      "p": [
+        "jeconiah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 18,
+          "e": 18,
+          "l": "1 Chronicles 3:18"
+        }
+      ],
+      "ni": 2078
+    },
+    {
+      "id": "nedabiah",
+      "n": "Nedabiah",
+      "g": 19,
+      "br": "chr",
+      "r": "Son of Jeconiah",
+      "p": [
+        "jeconiah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 18,
+          "e": 18,
+          "l": "1 Chronicles 3:18"
+        }
+      ],
+      "ni": 2632
+    },
+    {
+      "id": "zerubbabel",
+      "n": "Zerubbabel",
+      "g": 20,
+      "br": "chr",
+      "r": "Governor of Judah after exile",
+      "p": [
+        "shealtiel",
+        "pedaiah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 19,
+          "e": 19,
+          "l": "1 Chronicles 3:19"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 12,
+          "e": 13,
+          "l": "Matthew 1:12–13"
+        }
+      ],
+      "note": "Called son of Pedaiah in 1 Chronicles 3:19 and son of Shealtiel in Matthew 1:12 and Ezra 3:2. Both Matthew 1:13 (via Abiud) and 1 Chronicles 3:19-24 (via Hananiah) continue from him.",
+      "ni": 3143
+    },
+    {
+      "id": "shimei-chr",
+      "n": "Shimei",
+      "g": 20,
+      "br": "chr",
+      "r": "Son of Pedaiah",
+      "p": [
+        "pedaiah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 19,
+          "e": 19,
+          "l": "1 Chronicles 3:19"
+        }
+      ],
+      "ni": 178
+    },
+    {
+      "id": "meshullam",
+      "n": "Meshullam",
+      "g": 21,
+      "br": "chr",
+      "r": "Son of Zerubbabel",
+      "p": [
+        "zerubbabel"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 19,
+          "e": 19,
+          "l": "1 Chronicles 3:19"
+        }
+      ],
+      "ni": 753
+    },
+    {
+      "id": "hananiah",
+      "n": "Hananiah",
+      "g": 21,
+      "br": "chr",
+      "r": "Son of Zerubbabel",
+      "p": [
+        "zerubbabel"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 19,
+          "e": 21,
+          "l": "1 Chronicles 3:19–21"
+        }
+      ],
+      "ni": 305
+    },
+    {
+      "id": "shelomith",
+      "n": "Shelomith",
+      "g": 21,
+      "br": "chr",
+      "r": "Daughter of Zerubbabel",
+      "p": [
+        "zerubbabel"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 19,
+          "e": 19,
+          "l": "1 Chronicles 3:19"
+        }
+      ],
+      "ni": 787
+    },
+    {
+      "id": "hashubah",
+      "n": "Hashubah",
+      "g": 21,
+      "br": "chr",
+      "r": "Son of Zerubbabel",
+      "p": [
+        "zerubbabel"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 20,
+          "e": 20,
+          "l": "1 Chronicles 3:20"
+        }
+      ],
+      "ni": 2023
+    },
+    {
+      "id": "ohel",
+      "n": "Ohel",
+      "g": 21,
+      "br": "chr",
+      "r": "Son of Zerubbabel",
+      "p": [
+        "zerubbabel"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 20,
+          "e": 20,
+          "l": "1 Chronicles 3:20"
+        }
+      ],
+      "ni": 2674
+    },
+    {
+      "id": "berechiah",
+      "n": "Berechiah",
+      "g": 21,
+      "br": "chr",
+      "r": "Son of Zerubbabel",
+      "p": [
+        "zerubbabel"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 20,
+          "e": 20,
+          "l": "1 Chronicles 3:20"
+        }
+      ],
+      "ni": 663
+    },
+    {
+      "id": "hasadiah",
+      "n": "Hasadiah",
+      "g": 21,
+      "br": "chr",
+      "r": "Son of Zerubbabel",
+      "p": [
+        "zerubbabel"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 20,
+          "e": 20,
+          "l": "1 Chronicles 3:20"
+        }
+      ],
+      "ni": 2008
+    },
+    {
+      "id": "jushab-hesed",
+      "n": "Jushab-hesed",
+      "g": 21,
+      "br": "chr",
+      "r": "Son of Zerubbabel",
+      "p": [
+        "zerubbabel"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 20,
+          "e": 20,
+          "l": "1 Chronicles 3:20"
+        }
+      ],
+      "ni": 2400
+    },
+    {
+      "id": "pelatiah",
+      "n": "Pelatiah",
+      "g": 22,
+      "br": "chr",
+      "r": "Descendant of Hananiah",
+      "p": [
+        "hananiah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 21,
+          "e": 21,
+          "l": "1 Chronicles 3:21"
+        }
+      ],
+      "ni": 1258
+    },
+    {
+      "id": "jeshaiah",
+      "n": "Jeshaiah",
+      "g": 22,
+      "br": "chr",
+      "r": "Descendant of Hananiah",
+      "p": [
+        "hananiah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 21,
+          "e": 21,
+          "l": "1 Chronicles 3:21"
+        }
+      ],
+      "ni": 1128
+    },
+    {
+      "id": "shecaniah",
+      "n": "Shecaniah",
+      "g": 22,
+      "br": "chr",
+      "r": "Post-exile descendant",
+      "p": [
+        "hananiah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 21,
+          "e": 22,
+          "l": "1 Chronicles 3:21–22"
+        }
+      ],
+      "note": "1 Chronicles 3:21 also lists the sons of Rephaiah, Arnan, and Obadiah alongside Shecaniah.",
+      "ni": 1315
+    },
+    {
+      "id": "shemaiah-chr",
+      "n": "Shemaiah",
+      "g": 23,
+      "br": "chr",
+      "r": "Son of Shecaniah",
+      "p": [
+        "shecaniah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 22,
+          "e": 22,
+          "l": "1 Chronicles 3:22"
+        }
+      ],
+      "ni": 491
+    },
+    {
+      "id": "hattush",
+      "n": "Hattush",
+      "g": 24,
+      "br": "chr",
+      "r": "Son of Shemaiah",
+      "p": [
+        "shemaiah-chr"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 22,
+          "e": 22,
+          "l": "1 Chronicles 3:22"
+        }
+      ],
+      "ni": 1043
+    },
+    {
+      "id": "igal",
+      "n": "Igal",
+      "g": 24,
+      "br": "chr",
+      "r": "Son of Shemaiah",
+      "p": [
+        "shemaiah-chr"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 22,
+          "e": 22,
+          "l": "1 Chronicles 3:22"
+        }
+      ],
+      "ni": 2101
+    },
+    {
+      "id": "bariah",
+      "n": "Bariah",
+      "g": 24,
+      "br": "chr",
+      "r": "Son of Shemaiah",
+      "p": [
+        "shemaiah-chr"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 22,
+          "e": 22,
+          "l": "1 Chronicles 3:22"
+        }
+      ],
+      "ni": 1655
+    },
+    {
+      "id": "neariah",
+      "n": "Neariah",
+      "g": 24,
+      "br": "chr",
+      "r": "Son of Shemaiah",
+      "p": [
+        "shemaiah-chr"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 22,
+          "e": 23,
+          "l": "1 Chronicles 3:22–23"
+        }
+      ],
+      "ni": 1230
+    },
+    {
+      "id": "shaphat-chr",
+      "n": "Shaphat",
+      "g": 24,
+      "br": "chr",
+      "r": "Son of Shemaiah",
+      "p": [
+        "shemaiah-chr"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 22,
+          "e": 22,
+          "l": "1 Chronicles 3:22"
+        }
+      ],
+      "ni": 605
+    },
+    {
+      "id": "elioenai",
+      "n": "Elioenai",
+      "g": 25,
+      "br": "chr",
+      "r": "Son of Neariah",
+      "p": [
+        "neariah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 23,
+          "e": 24,
+          "l": "1 Chronicles 3:23–24"
+        }
+      ],
+      "ni": 968
+    },
+    {
+      "id": "hizkiah",
+      "n": "Hizkiah",
+      "g": 25,
+      "br": "chr",
+      "r": "Son of Neariah",
+      "p": [
+        "neariah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 23,
+          "e": 23,
+          "l": "1 Chronicles 3:23"
+        }
+      ],
+      "ni": 20
+    },
+    {
+      "id": "azrikam",
+      "n": "Azrikam",
+      "g": 25,
+      "br": "chr",
+      "r": "Son of Neariah",
+      "p": [
+        "neariah"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 23,
+          "e": 23,
+          "l": "1 Chronicles 3:23"
+        }
+      ],
+      "ni": 901
+    },
+    {
+      "id": "hodaviah",
+      "n": "Hodaviah",
+      "g": 26,
+      "br": "chr",
+      "r": "Son of Elioenai (1 Chr 3:24)",
+      "p": [
+        "elioenai"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 24,
+          "e": 24,
+          "l": "1 Chronicles 3:24"
+        }
+      ],
+      "ni": 709
+    },
+    {
+      "id": "eliashib",
+      "n": "Eliashib",
+      "g": 26,
+      "br": "chr",
+      "r": "Son of Elioenai (1 Chr 3:24)",
+      "p": [
+        "elioenai"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 24,
+          "e": 24,
+          "l": "1 Chronicles 3:24"
+        }
+      ],
+      "ni": 533
+    },
+    {
+      "id": "pelaiah",
+      "n": "Pelaiah",
+      "g": 26,
+      "br": "chr",
+      "r": "Son of Elioenai (1 Chr 3:24)",
+      "p": [
+        "elioenai"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 24,
+          "e": 24,
+          "l": "1 Chronicles 3:24"
+        }
+      ],
+      "ni": 1257
+    },
+    {
+      "id": "akkub",
+      "n": "Akkub",
+      "g": 26,
+      "br": "chr",
+      "r": "Son of Elioenai (1 Chr 3:24)",
+      "p": [
+        "elioenai"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 24,
+          "e": 24,
+          "l": "1 Chronicles 3:24"
+        }
+      ],
+      "ni": 421
+    },
+    {
+      "id": "johanan-chr",
+      "n": "Johanan",
+      "g": 26,
+      "br": "chr",
+      "r": "Son of Elioenai (1 Chr 3:24)",
+      "p": [
+        "elioenai"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 24,
+          "e": 24,
+          "l": "1 Chronicles 3:24"
+        }
+      ],
+      "ni": 173
+    },
+    {
+      "id": "delaiah",
+      "n": "Delaiah",
+      "g": 26,
+      "br": "chr",
+      "r": "Son of Elioenai (1 Chr 3:24)",
+      "p": [
+        "elioenai"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 24,
+          "e": 24,
+          "l": "1 Chronicles 3:24"
+        }
+      ],
+      "ni": 945
+    },
+    {
+      "id": "anani",
+      "n": "Anani",
+      "g": 26,
+      "br": "chr",
+      "r": "Son of Elioenai (1 Chr 3:24)",
+      "p": [
+        "elioenai"
+      ],
+      "refs": [
+        {
+          "b": 12,
+          "c": 3,
+          "v": 24,
+          "e": 24,
+          "l": "1 Chronicles 3:24"
+        }
+      ],
+      "ni": 1540
+    },
+    {
+      "id": "abiud",
+      "n": "Abiud",
+      "g": 21,
+      "br": "matt",
+      "r": "Matthew 1 line",
+      "p": [
+        "zerubbabel"
+      ],
+      "refs": [
+        {
+          "b": 39,
+          "c": 1,
+          "v": 13,
+          "e": 13,
+          "l": "Matthew 1:13"
+        }
+      ],
+      "ni": 1440
+    },
+    {
+      "id": "eliakim-m",
+      "n": "Eliakim",
+      "g": 22,
+      "br": "matt",
+      "r": "Matthew 1 line",
+      "p": [
+        "abiud"
+      ],
+      "refs": [
+        {
+          "b": 39,
+          "c": 1,
+          "v": 13,
+          "e": 13,
+          "l": "Matthew 1:13"
+        }
+      ],
+      "ni": 279
+    },
+    {
+      "id": "azor",
+      "n": "Azor",
+      "g": 23,
+      "br": "matt",
+      "r": "Matthew 1 line",
+      "p": [
+        "eliakim-m"
+      ],
+      "refs": [
+        {
+          "b": 39,
+          "c": 1,
+          "v": 13,
+          "e": 14,
+          "l": "Matthew 1:13–14"
+        }
+      ],
+      "ni": 900
+    },
+    {
+      "id": "zadok-m",
+      "n": "Zadok",
+      "g": 24,
+      "br": "matt",
+      "r": "Matthew 1 line",
+      "p": [
+        "azor"
+      ],
+      "refs": [
+        {
+          "b": 39,
+          "c": 1,
+          "v": 14,
+          "e": 14,
+          "l": "Matthew 1:14"
+        }
+      ],
+      "ni": 2790
+    },
+    {
+      "id": "achim",
+      "n": "Achim",
+      "g": 25,
+      "br": "matt",
+      "r": "Matthew 1 line",
+      "p": [
+        "zadok-m"
+      ],
+      "refs": [
+        {
+          "b": 39,
+          "c": 1,
+          "v": 14,
+          "e": 14,
+          "l": "Matthew 1:14"
+        }
+      ],
+      "ni": 1441
+    },
+    {
+      "id": "eliud",
+      "n": "Eliud",
+      "g": 26,
+      "br": "matt",
+      "r": "Matthew 1 line",
+      "p": [
+        "achim"
+      ],
+      "refs": [
+        {
+          "b": 39,
+          "c": 1,
+          "v": 14,
+          "e": 15,
+          "l": "Matthew 1:14–15"
+        }
+      ],
+      "ni": 972
+    },
+    {
+      "id": "eleazar-m",
+      "n": "Eleazar",
+      "g": 27,
+      "br": "matt",
+      "r": "Matthew 1 line",
+      "p": [
+        "eliud"
+      ],
+      "refs": [
+        {
+          "b": 39,
+          "c": 1,
+          "v": 15,
+          "e": 15,
+          "l": "Matthew 1:15"
+        }
+      ],
+      "ni": 39
+    },
+    {
+      "id": "matthan",
+      "n": "Matthan",
+      "g": 28,
+      "br": "matt",
+      "r": "Matthew 1 line",
+      "p": [
+        "eleazar-m"
+      ],
+      "refs": [
+        {
+          "b": 39,
+          "c": 1,
+          "v": 15,
+          "e": 15,
+          "l": "Matthew 1:15"
+        }
+      ],
+      "ni": 2522
+    },
+    {
+      "id": "jacob-m",
+      "n": "Jacob (father of Joseph)",
+      "g": 29,
+      "br": "matt",
+      "r": "Matthew 1 line",
+      "p": [
+        "matthan"
+      ],
+      "refs": [
+        {
+          "b": 39,
+          "c": 1,
+          "v": 15,
+          "e": 16,
+          "l": "Matthew 1:15–16"
+        }
+      ],
+      "ni": 1096
+    },
+    {
+      "id": "mattatha",
+      "n": "Mattatha",
+      "g": 1.75,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "nathan-son"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 31,
+          "e": 31,
+          "l": "Luke 3:31"
+        }
+      ],
+      "ni": 2515
+    },
+    {
+      "id": "menna",
+      "n": "Menna",
+      "g": 2.47,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "mattatha"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 31,
+          "e": 31,
+          "l": "Luke 3:31"
+        }
+      ]
+    },
+    {
+      "id": "melea",
+      "n": "Melea",
+      "g": 3.2,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "menna"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 31,
+          "e": 31,
+          "l": "Luke 3:31"
+        }
+      ],
+      "ni": 2536
+    },
+    {
+      "id": "eliakim-l",
+      "n": "Eliakim",
+      "g": 3.92,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "melea"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 30,
+          "e": 30,
+          "l": "Luke 3:30"
+        }
+      ],
+      "ni": 279
+    },
+    {
+      "id": "jonam",
+      "n": "Jonam",
+      "g": 4.64,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "eliakim-l"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 30,
+          "e": 30,
+          "l": "Luke 3:30"
+        }
+      ]
+    },
+    {
+      "id": "joseph-l1",
+      "n": "Joseph",
+      "g": 5.37,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "jonam"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 30,
+          "e": 30,
+          "l": "Luke 3:30"
+        }
+      ],
+      "ni": 10
+    },
+    {
+      "id": "judah-l",
+      "n": "Judah",
+      "g": 6.09,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "joseph-l1"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 30,
+          "e": 30,
+          "l": "Luke 3:30"
+        }
+      ],
+      "ni": 5
+    },
+    {
+      "id": "simeon-l",
+      "n": "Simeon",
+      "g": 6.82,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "judah-l"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 30,
+          "e": 30,
+          "l": "Luke 3:30"
+        }
+      ],
+      "ni": 63
+    },
+    {
+      "id": "levi-l1",
+      "n": "Levi",
+      "g": 7.54,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "simeon-l"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 29,
+          "e": 29,
+          "l": "Luke 3:29"
+        }
+      ],
+      "ni": 33
+    },
+    {
+      "id": "matthat-l1",
+      "n": "Matthat",
+      "g": 8.26,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "levi-l1"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 29,
+          "e": 29,
+          "l": "Luke 3:29"
+        }
+      ],
+      "ni": 2523
+    },
+    {
+      "id": "jorim",
+      "n": "Jorim",
+      "g": 8.99,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "matthat-l1"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 29,
+          "e": 29,
+          "l": "Luke 3:29"
+        }
+      ],
+      "ni": 2361
+    },
+    {
+      "id": "eliezer-l",
+      "n": "Eliezer",
+      "g": 9.71,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "jorim"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 29,
+          "e": 29,
+          "l": "Luke 3:29"
+        }
+      ],
+      "ni": 534
+    },
+    {
+      "id": "joshua-l",
+      "n": "Joshua (Jose)",
+      "g": 10.43,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "eliezer-l"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 29,
+          "e": 29,
+          "l": "Luke 3:29"
+        }
+      ],
+      "ni": 11
+    },
+    {
+      "id": "er-l",
+      "n": "Er",
+      "g": 11.16,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "joshua-l"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 28,
+          "e": 28,
+          "l": "Luke 3:28"
+        }
+      ],
+      "ni": 372
+    },
+    {
+      "id": "elmadam",
+      "n": "Elmadam",
+      "g": 11.88,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "er-l"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 28,
+          "e": 28,
+          "l": "Luke 3:28"
+        }
+      ]
+    },
+    {
+      "id": "cosam",
+      "n": "Cosam",
+      "g": 12.61,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "elmadam"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 28,
+          "e": 28,
+          "l": "Luke 3:28"
+        }
+      ],
+      "ni": 1757
+    },
+    {
+      "id": "addi",
+      "n": "Addi",
+      "g": 13.33,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "cosam"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 28,
+          "e": 28,
+          "l": "Luke 3:28"
+        }
+      ],
+      "ni": 1451
+    },
+    {
+      "id": "melchi-l1",
+      "n": "Melchi",
+      "g": 14.05,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "addi"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 28,
+          "e": 28,
+          "l": "Luke 3:28"
+        }
+      ],
+      "ni": 2534
+    },
+    {
+      "id": "neri",
+      "n": "Neri",
+      "g": 14.78,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "melchi-l1"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 27,
+          "e": 27,
+          "l": "Luke 3:27"
+        }
+      ],
+      "ni": 2641
+    },
+    {
+      "id": "shealtiel-l",
+      "n": "Shealtiel (Luke 3:27)",
+      "g": 15.5,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "neri"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 27,
+          "e": 27,
+          "l": "Luke 3:27"
+        }
+      ],
+      "note": "Luke 3:27 lists Shealtiel as son of Neri in Nathan's line, whereas 1 Chronicles 3:17 and Matthew 1:12 list Shealtiel as son of Jeconiah in Solomon's royal line.",
+      "ni": 246
+    },
+    {
+      "id": "zerubbabel-l",
+      "n": "Zerubbabel (Luke 3:27)",
+      "g": 16.22,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "shealtiel-l"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 27,
+          "e": 27,
+          "l": "Luke 3:27"
+        }
+      ],
+      "note": "Listed in Luke 3:27 as son of Shealtiel and father of Rhesa; Matthew 1:12-13 traces through Abiud and 1 Chronicles 3:19 through Hananiah.",
+      "ni": 96
+    },
+    {
+      "id": "rhesa",
+      "n": "Rhesa",
+      "g": 16.95,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "zerubbabel-l"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 27,
+          "e": 27,
+          "l": "Luke 3:27"
+        }
+      ],
+      "ni": 2782
+    },
+    {
+      "id": "joanan",
+      "n": "Joanan",
+      "g": 17.67,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "rhesa"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 27,
+          "e": 27,
+          "l": "Luke 3:27"
+        }
+      ]
+    },
+    {
+      "id": "joda",
+      "n": "Joda",
+      "g": 18.39,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "joanan"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 26,
+          "e": 26,
+          "l": "Luke 3:26"
+        }
+      ],
+      "ni": 2324
+    },
+    {
+      "id": "josech",
+      "n": "Josech",
+      "g": 19.12,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "joda"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 26,
+          "e": 26,
+          "l": "Luke 3:26"
+        }
+      ],
+      "ni": 2364
+    },
+    {
+      "id": "semein",
+      "n": "Semein",
+      "g": 19.84,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "josech"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 26,
+          "e": 26,
+          "l": "Luke 3:26"
+        }
+      ]
+    },
+    {
+      "id": "mattathias-l1",
+      "n": "Mattathias",
+      "g": 20.57,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "semein"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 26,
+          "e": 26,
+          "l": "Luke 3:26"
+        }
+      ],
+      "ni": 2517
+    },
+    {
+      "id": "maath",
+      "n": "Maath",
+      "g": 21.29,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "mattathias-l1"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 26,
+          "e": 26,
+          "l": "Luke 3:26"
+        }
+      ],
+      "ni": 2461
+    },
+    {
+      "id": "naggai",
+      "n": "Naggai",
+      "g": 22.01,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "maath"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 25,
+          "e": 25,
+          "l": "Luke 3:25"
+        }
+      ]
+    },
+    {
+      "id": "esli",
+      "n": "Esli",
+      "g": 22.74,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "naggai"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 25,
+          "e": 25,
+          "l": "Luke 3:25"
+        }
+      ],
+      "ni": 1899
+    },
+    {
+      "id": "nahum-l",
+      "n": "Nahum",
+      "g": 23.46,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "esli"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 25,
+          "e": 25,
+          "l": "Luke 3:25"
+        }
+      ],
+      "ni": 2621
+    },
+    {
+      "id": "amos-l",
+      "n": "Amos",
+      "g": 24.18,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "nahum-l"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 25,
+          "e": 25,
+          "l": "Luke 3:25"
+        }
+      ],
+      "ni": 330
+    },
+    {
+      "id": "mattathias-l2",
+      "n": "Mattathias",
+      "g": 24.91,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "amos-l"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 25,
+          "e": 25,
+          "l": "Luke 3:25"
+        }
+      ],
+      "ni": 2517
+    },
+    {
+      "id": "joseph-l2",
+      "n": "Joseph",
+      "g": 25.63,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "mattathias-l2"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 24,
+          "e": 24,
+          "l": "Luke 3:24"
+        }
+      ],
+      "ni": 10
+    },
+    {
+      "id": "jannai",
+      "n": "Jannai",
+      "g": 26.36,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "joseph-l2"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 24,
+          "e": 24,
+          "l": "Luke 3:24"
+        }
+      ]
+    },
+    {
+      "id": "melchi-l2",
+      "n": "Melchi",
+      "g": 27.08,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "jannai"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 24,
+          "e": 24,
+          "l": "Luke 3:24"
+        }
+      ],
+      "ni": 2534
+    },
+    {
+      "id": "levi-l2",
+      "n": "Levi",
+      "g": 27.8,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "melchi-l2"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 24,
+          "e": 24,
+          "l": "Luke 3:24"
+        }
+      ],
+      "ni": 33
+    },
+    {
+      "id": "matthat-l2",
+      "n": "Matthat",
+      "g": 28.53,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "levi-l2"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 24,
+          "e": 24,
+          "l": "Luke 3:24"
+        }
+      ],
+      "ni": 2523
+    },
+    {
+      "id": "heli",
+      "n": "Heli",
+      "g": 29.25,
+      "br": "luke",
+      "r": "Luke 3 line (via Nathan)",
+      "p": [
+        "matthat-l2"
+      ],
+      "refs": [
+        {
+          "b": 41,
+          "c": 3,
+          "v": 23,
+          "e": 23,
+          "l": "Luke 3:23"
+        }
+      ],
+      "note": "Named in Luke 3:23 as father (or father-in-law via Mary) of Joseph; Matthew 1:16 names Jacob.",
+      "ni": 2039
+    },
+    {
+      "id": "joseph",
+      "n": "Joseph",
+      "g": 30,
+      "br": "matt",
+      "r": "Husband of Mary; legal father of Jesus",
+      "p": [
+        "jacob-m",
+        "heli"
+      ],
+      "sp": [
+        "mary"
+      ],
+      "refs": [
+        {
+          "b": 39,
+          "c": 1,
+          "v": 16,
+          "e": 16,
+          "l": "Matthew 1:16"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 23,
+          "e": 23,
+          "l": "Luke 3:23"
+        }
+      ],
+      "note": "Matthew 1:16 names Jacob as Joseph's father (through Solomon); Luke 3:23 names Heli (through Nathan), often understood as Mary's lineage or levirate succession.",
+      "ni": 10
+    },
+    {
+      "id": "mary",
+      "n": "Mary",
+      "g": 30,
+      "br": "luke",
+      "r": "Mother of Jesus",
+      "p": [],
+      "sp": [
+        "joseph"
+      ],
+      "refs": [
+        {
+          "b": 39,
+          "c": 1,
+          "v": 16,
+          "e": 16,
+          "l": "Matthew 1:16"
+        },
+        {
+          "b": 41,
+          "c": 1,
+          "v": 26,
+          "e": 33,
+          "l": "Luke 1:26–33"
+        }
+      ],
+      "ni": 137
+    },
+    {
+      "id": "jesus",
+      "n": "Jesus Christ",
+      "g": 31,
+      "br": "david",
+      "r": "Son of David, Son of Abraham",
+      "p": [
+        "joseph",
+        "mary"
+      ],
+      "refs": [
+        {
+          "b": 39,
+          "c": 1,
+          "v": 1,
+          "e": 1,
+          "l": "Matthew 1:1"
+        },
+        {
+          "b": 39,
+          "c": 1,
+          "v": 16,
+          "e": 16,
+          "l": "Matthew 1:16"
+        },
+        {
+          "b": 41,
+          "c": 3,
+          "v": 23,
+          "e": 23,
+          "l": "Luke 3:23"
+        }
+      ],
+      "note": "Both Matthew 1 (royal line through Solomon) and Luke 3 (line through Nathan) converge on Jesus as the promised Son of David.",
+      "ni": 1
+    }
+  ]
+}
